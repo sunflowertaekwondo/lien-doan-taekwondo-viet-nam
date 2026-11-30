@@ -294,6 +294,9 @@
         { "hc": "B", "ten": "Huế", "donVi": "Huế", "ma": "THUE", "doiHinh": "Nguyễn Thị Huỳnh Sương + Hồ Thị Thanh Thảo + Trần Thị Ni + Đỗ Thị Thanh Ngân" },
         { "hc": "D", "ten": "Khánh Hòa", "donVi": "Khánh Hòa", "ma": "KHOA", "doiHinh": "Trần Ngọc Đoan Trang + Nguyễn Thị Kiều Oanh + Võ Lê Hồng Ánh + Nguyễn Phước Hạ Vy" },
         { "hc": "D", "ten": "Nghệ An", "donVi": "Nghệ An", "ma": "NGAN", "doiHinh": "Đặng Khánh Nhi + Nguyễn Thị Uyên + Lương Thị Thu Thủy + Nguyễn Thị Thảo" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-dong-doi-nu-1", "w": 1600, "h": 615, "wl": 2000, "hl": 1125, "ratio": 2.6, "pos": "50% 50%", "alt": "Đà Nẵng – Huy chương Vàng Đối kháng Đồng đội nữ – Lễ trao huy chương" }
       ]
     },
     {
@@ -303,6 +306,9 @@
         { "hc": "B", "ten": "Công an nhân dân", "donVi": "Công an nhân dân", "ma": "CAND", "doiHinh": "Đặng Thành Công + Đỗ Đức Hiếu + Nguyễn Văn Nhật + Nguyễn Ngọc Long" },
         { "hc": "D", "ten": "Quân Đội", "donVi": "Quân Đội", "ma": "QDOI", "doiHinh": "Trần Nhật Hào + Hồ Văn Nghĩa + Lại Ngọc Hưng + Nguyễn Khánh Linh" },
         { "hc": "D", "ten": "Hưng Yên", "donVi": "Hưng Yên", "ma": "HYEN", "doiHinh": "Nguyễn Thành Long + Trần Công Anh + Trần Ngọc Tuân + Trần Khánh Duy" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-dong-doi-nam-1", "w": 1600, "h": 615, "wl": 2000, "hl": 1125, "ratio": 2.6, "pos": "50% 50%", "alt": "TP. Hồ Chí Minh – Huy chương Vàng Đối kháng Đồng đội nam – Lễ trao huy chương" }
       ]
     },
     {
@@ -312,6 +318,9 @@
         { "hc": "B", "ten": "Hà Nội", "donVi": "Hà Nội", "ma": "HNOI", "doiHinh": "Vũ Như Phương + Nguyễn Đoàn Quân + Nguyễn Hữu Việt + Nguyễn Thị Thùy Linh" },
         { "hc": "D", "ten": "Đồng Tháp", "donVi": "Đồng Tháp", "ma": "DTHA", "doiHinh": "Trần Thị Thanh Tuyền + Lê Tấn Tài + Huỳnh Thị Thu Diễm + Nguyễn Tuấn Tú" },
         { "hc": "D", "ten": "Thanh Hóa", "donVi": "Thanh Hóa", "ma": "THOA", "doiHinh": "Lê Khánh Huyền + Lê Văn Hai + Nguyễn Văn Đại + Lang Thị Yến Nhi" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-dong-doi-hon-hop-1", "w": 1600, "h": 615, "wl": 2000, "hl": 1333, "ratio": 2.6, "pos": "50% 50%", "alt": "Vĩnh Long – Huy chương Vàng Đối kháng Đồng đội hỗn hợp – Lễ trao huy chương" }
       ]
     }
   ]
