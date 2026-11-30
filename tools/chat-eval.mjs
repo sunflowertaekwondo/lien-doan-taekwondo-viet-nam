@@ -143,6 +143,14 @@ export const CASES = [
   ['Giải vô địch Châu Á cadet junior 2027 tổ chức ở đâu?', ['/lich-thi-dau'], 'Chuncheon'],
   ['Kỳ thi thăng đẳng Kukkiwon đặc biệt năm 2027 khi nào?', ['/lich-thi-dau'], 'Kukkiwon'],
   ['Giải vô địch Taekwondo quốc gia 2027 tổ chức ở đâu?', ['/lich-thi-dau'], 'Đà Lạt'],
+  // Ket qua thi dau Dai hoi X (24 noi dung)
+  ['Ai giành huy chương vàng đối kháng nữ dưới 49kg ở Đại hội Thể thao toàn quốc?', [DH], 'Nguyễn Thị Mai'],
+  ['Kết quả đối kháng nam dưới 63kg Đại hội X', [DH], 'Lê Tuấn'],
+  ['Huy chương vàng đối kháng nam dưới 87kg Đại hội Thể thao toàn quốc lần thứ X', [DH], 'Trần Hồ Nhân Văn'],
+  ['Kết quả đối kháng đồng đội nam Đại hội X', [DH], 'Võ Minh Mẫn'],
+  ['Đội nào vô địch đối kháng đồng đội hỗn hợp?', [DH], 'Vĩnh Long'],
+  ['Kết quả quyền cá nhân nữ Đại hội Thể thao toàn quốc', [DH], 'Nguyễn Phan Khánh Hân'],
+  ['Bảng tổng sắp huy chương môn Taekwondo Đại hội X', [DH], 'Bảng tổng sắp'],
 ];
 
 export function runEval(dist, { k = 5, verbose = false } = {}) {

@@ -1,13 +1,13 @@
 {
-  "_ghi_chu": "Ket qua thi dau mon Taekwondo - Dai hoi The thao toan quoc lan thu X. Moi noi dung co ket qua thi them mot muc vao 'noiDung' (theo thu tu hien thi); bang tong sap huy chuong, so lieu tren dau muc tu tinh tu day. hc: V = vang, B = bac, D = dong, TG = tham gia (khong tinh huy chuong). Anh: tep goc 'file' + '.jpg' (khung hien thi) va 'file' + '-full.jpg' (ban lon khi bam xem). Nho doi ngayCapNhatNoiDung trong data/site.json.",
-  "capNhat": "2026-11-27",
+  "_ghi_chu": "Ket qua thi dau mon Taekwondo - Dai hoi The thao toan quoc lan thu X. Moi noi dung co ket qua thi them mot muc vao 'noiDung' (theo thu tu hien thi); bang tong sap huy chuong, so lieu tren dau muc tu tinh tu day. hc: V = vang, B = bac, D = dong, TG = tham gia (khong tinh huy chuong). Anh: tep goc 'file' + '.jpg' (khung hien thi) va 'file' + '-full.jpg' (ban lon khi bam xem). 'maBaoCao' = ma noi dung trong bao cao cua BTC (de doi chieu); 'doiHinh' (noi dung dong doi) = danh sach VDV theo bao cao, hien trong bang ket qua; 'anh' co the bo trong (noi dung chua co anh). Nho doi ngayCapNhatNoiDung trong data/site.json.",
+  "capNhat": "2026-11-30",
   "tongNoiDung": 24,
-  "nguon": "Báo cáo thành tích của Ban Tổ chức (tkdvn1996.net), Start List ngày 24/11/2026 và Danh sách huy chương Đại hội ngày 26/11/2026",
+  "nguon": "Báo cáo thành tích của Ban Tổ chức (tkdvn1996.net, đối chiếu ngày 30/11/2026), Start List ngày 24/11/2026 và Danh sách huy chương Đại hội",
   "anhLienKet": "https://www.facebook.com/sunflowertkd",
   "anhCredit": "Liên đoàn Taekwondo Việt Nam",
   "noiDung": [
     {
-      "id": "quyen-ca-nhan-nam", "ten": "Quyền Cá nhân nam", "tenAnh": "Poomsae Individual – Male Individual", "loai": "vdv",
+      "id": "quyen-ca-nhan-nam", "ten": "Quyền Cá nhân nam", "tenAnh": "Poomsae Individual – Male Individual", "maBaoCao": "Poomsae Individual - Male Individual", "loai": "vdv",
       "ketQua": [
         { "hc": "V", "ten": "Nguyễn Xuân Thành", "donVi": "Hà Nội", "ma": "HNOI" },
         { "hc": "B", "ten": "Lưu Quyền Phước", "donVi": "Gia Lai", "ma": "GLAI" },
@@ -19,12 +19,12 @@
       ]
     },
     {
-      "id": "quyen-ca-nhan-nu", "ten": "Quyền Cá nhân nữ", "tenAnh": "Poomsae Individual – Female Individual", "loai": "vdv",
+      "id": "quyen-ca-nhan-nu", "ten": "Quyền Cá nhân nữ", "tenAnh": "Poomsae Individual – Female Individual", "maBaoCao": "Poomsae Individual - Female Individual", "loai": "vdv",
       "ketQua": [
         { "hc": "V", "ten": "Nguyễn Phan Khánh Hân", "donVi": "Vĩnh Long", "ma": "VLON" },
         { "hc": "B", "ten": "Châu Ngọc Tuyết Sang", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
         { "hc": "D", "ten": "Huỳnh Thị Hoàng Thắm", "donVi": "Lâm Đồng", "ma": "LDON" },
-        { "hc": "D", "ten": "Đặng Thị Trúc Hào", "donVi": "Cần Thơ", "ma": "CTHO" }
+        { "hc": "D", "ten": "Đặng Thị Trúc Hảo", "donVi": "Cần Thơ", "ma": "CTHO" }
       ],
       "anh": [
         { "file": "dai-hoi-x-2026-ket-qua-quyen-ca-nhan-nu-1", "w": 1600, "h": 596, "wl": 2000, "hl": 1125, "pos": "55% 50%", "alt": "Nguyễn Phan Khánh Hân (Vĩnh Long) – Huy chương Vàng Quyền Cá nhân nữ – Phần thi quyền sáng tạo" },
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "id": "quyen-doi-nam-nu", "ten": "Quyền Đôi nam nữ", "tenAnh": "Poomsae Pair – Senior Division", "loai": "vdv",
+      "id": "quyen-doi-nam-nu", "ten": "Quyền Đôi nam nữ", "tenAnh": "Poomsae Pair – Senior Division", "maBaoCao": "Poomsae Pair - Senior Division", "loai": "vdv",
       "ketQua": [
         { "hc": "V", "ten": "Châu Tuyết Vân + Hồ Thanh Ân", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
         { "hc": "B", "ten": "Nguyễn Thùy Trâm + Đặng Thành Long", "donVi": "Hà Nội", "ma": "HNOI" },
@@ -46,26 +46,26 @@
       ]
     },
     {
-      "id": "quyen-dong-doi-nam", "ten": "Quyền Đồng đội nam", "tenAnh": "Male Team Under 50", "loai": "doi",
+      "id": "quyen-dong-doi-nam", "ten": "Quyền Đồng đội nam", "tenAnh": "Male Team Under 50", "maBaoCao": "Poomsae Team - Male Team", "loai": "doi",
       "ketQua": [
-        { "hc": "V", "ten": "An Giang", "donVi": "An Giang" },
-        { "hc": "B", "ten": "TP. Hồ Chí Minh", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
-        { "hc": "D", "ten": "Hà Nội", "donVi": "Hà Nội", "ma": "HNOI" },
-        { "hc": "D", "ten": "Lâm Đồng", "donVi": "Lâm Đồng", "ma": "LDON" },
-        { "hc": "TG", "ten": "Quân Đội", "donVi": "Quân Đội" },
-        { "hc": "TG", "ten": "Quảng Ngãi", "donVi": "Quảng Ngãi" }
+        { "hc": "V", "ten": "An Giang", "donVi": "An Giang", "ma": "AGIA", "doiHinh": "Hứa Văn Huy + Ngô Văn Thông + Võ Quang Vinh" },
+        { "hc": "B", "ten": "TP. Hồ Chí Minh", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI", "doiHinh": "Nông Thạch Khiêm + Trần Đăng Khoa + Nguyễn Thiên Phụng" },
+        { "hc": "D", "ten": "Hà Nội", "donVi": "Hà Nội", "ma": "HNOI", "doiHinh": "Nguyễn Phạm Thành Nguyên + Phạm Quốc Việt + Nguyễn Thái Hà Anh" },
+        { "hc": "D", "ten": "Lâm Đồng", "donVi": "Lâm Đồng", "ma": "LDON", "doiHinh": "Nguyễn Tấn Phát + Lại Đình Quý + Trần Minh Tú" },
+        { "hc": "TG", "ten": "Quân Đội", "donVi": "Quân Đội", "ma": "QDOI" },
+        { "hc": "TG", "ten": "Quảng Ngãi", "donVi": "Quảng Ngãi", "ma": "QNGA" }
       ],
       "anh": [
         { "file": "dai-hoi-x-2026-ket-qua-quyen-dong-doi-nam-1", "w": 1600, "h": 597, "wl": 2000, "hl": 1111, "ratio": 2.6, "pos": "50% 50%", "alt": "An Giang – Huy chương Vàng Quyền Đồng đội nam – Lễ trao huy chương" }
       ]
     },
     {
-      "id": "quyen-dong-doi-nu", "ten": "Quyền Đồng đội nữ", "tenAnh": "Female Team Under 50", "loai": "doi",
+      "id": "quyen-dong-doi-nu", "ten": "Quyền Đồng đội nữ", "tenAnh": "Female Team Under 50", "maBaoCao": "Poomsae Team - Female Team", "loai": "doi",
       "ketQua": [
-        { "hc": "V", "ten": "Lâm Đồng", "donVi": "Lâm Đồng", "ma": "LDON" },
-        { "hc": "B", "ten": "Quân Đội", "donVi": "Quân Đội", "ma": "QDOI" },
-        { "hc": "D", "ten": "An Giang", "donVi": "An Giang" },
-        { "hc": "D", "ten": "Hưng Yên", "donVi": "Hưng Yên" }
+        { "hc": "V", "ten": "Lâm Đồng", "donVi": "Lâm Đồng", "ma": "LDON", "doiHinh": "Trần Phương Nhung + Nguyễn Thị Kim Hà + Nguyễn Thị Lệ Kim" },
+        { "hc": "B", "ten": "Quân Đội", "donVi": "Quân Đội", "ma": "QDOI", "doiHinh": "Lê Song Khang + Đặng Thị Nguyệt + Nguyễn Thị Y Bình" },
+        { "hc": "D", "ten": "An Giang", "donVi": "An Giang", "ma": "AGIA", "doiHinh": "Huỳnh Thúy Vy + Lê Trần Kim Uyên + Cù Thị Hồng Tươi" },
+        { "hc": "D", "ten": "Hưng Yên", "donVi": "Hưng Yên", "ma": "HYEN", "doiHinh": "Trần Thị Tú Quyên + Đào Thị Thùy Dương + Nguyễn Hoài Chinh" }
       ],
       "anh": [
         { "file": "dai-hoi-x-2026-ket-qua-quyen-dong-doi-nu-1", "w": 1600, "h": 788, "wl": 2000, "hl": 1334, "pos": "50% 45%", "alt": "Lâm Đồng – Huy chương Vàng Quyền Đồng đội nữ – Lễ trao huy chương" },
@@ -74,77 +74,244 @@
       ]
     },
     {
-      "id": "doi-khang-nu-46kg", "ten": "Đối kháng Cá nhân nữ dưới 46kg", "tenAnh": "Kyorugi Individual – F-46kg", "loai": "vdv",
+      "id": "doi-khang-nu-46kg", "ten": "Đối kháng Cá nhân nữ dưới 46kg", "tenAnh": "Kyorugi Individual – F-46kg", "maBaoCao": "Kyorugi Individual - F-46kg", "loai": "vdv",
       "ketQua": [
-        {"hc": "V", "ten": "Phạm Thị Kim Chi", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI"},
-        {"hc": "B", "ten": "Lê Thị Ngọc Phương", "donVi": "An Giang", "ma": "AGIA"},
-        {"hc": "D", "ten": "Nguyễn Bảo An", "donVi": "Khánh Hòa", "ma": "KHOA"},
-        {"hc": "D", "ten": "Phạm Ngọc Ánh", "donVi": "Quảng Ninh", "ma": "QNIN"}
+        { "hc": "V", "ten": "Phạm Thị Kim Chi", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
+        { "hc": "B", "ten": "Lê Thị Ngọc Phương", "donVi": "An Giang", "ma": "AGIA" },
+        { "hc": "D", "ten": "Nguyễn Bảo An", "donVi": "Khánh Hòa", "ma": "KHOA" },
+        { "hc": "D", "ten": "Phạm Ngọc Ánh", "donVi": "Quảng Ninh", "ma": "QNIN" }
       ],
       "anh": [
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-46kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Phạm Thị Kim Chi (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 46kg – Lễ trao huy chương"}
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-46kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Phạm Thị Kim Chi (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 46kg – Lễ trao huy chương" }
       ]
     },
     {
-      "id": "doi-khang-nu-57kg", "ten": "Đối kháng Cá nhân nữ dưới 57kg", "tenAnh": "Kyorugi Individual – F-57kg", "loai": "vdv",
+      "id": "doi-khang-nu-49kg", "ten": "Đối kháng Cá nhân nữ dưới 49kg", "tenAnh": "Kyorugi Individual – F-49kg", "maBaoCao": "Kyorugi Individual - F-49kg", "loai": "vdv",
       "ketQua": [
-        {"hc": "V", "ten": "Vũ Thị Dung", "donVi": "Hà Nội", "ma": "HNOI"},
-        {"hc": "B", "ten": "Phạm Ngọc Châm", "donVi": "Thanh Hóa", "ma": "THOA"},
-        {"hc": "D", "ten": "Nguyễn Yến Nhi", "donVi": "Cà Mau", "ma": "CMAU"},
-        {"hc": "D", "ten": "Huỳnh Thị Ái Nhi", "donVi": "Gia Lai", "ma": "GLAI"}
+        { "hc": "V", "ten": "Nguyễn Thị Mai", "donVi": "Gia Lai", "ma": "GLAI" },
+        { "hc": "B", "ten": "Lường Thị Thanh Trang", "donVi": "Lai Châu", "ma": "LCHA" },
+        { "hc": "D", "ten": "Nguyễn Thị Hoa Phương", "donVi": "Hải Phòng", "ma": "HPHO" },
+        { "hc": "D", "ten": "Ngô Thị Hồng Nhung", "donVi": "Đồng Nai", "ma": "DNAI" }
       ],
       "anh": [
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-57kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "alt": "Vũ Thị Dung (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 57kg – Lễ trao huy chương"},
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-57kg-2", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "cap": "Các VĐV đoạt giải", "alt": "Vũ Thị Dung (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 57kg – Các VĐV đoạt giải"}
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-49kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "70% 50%", "alt": "Nguyễn Thị Mai (Gia Lai) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 49kg – Trận chung kết (Nguyễn Thị Mai mang giáp đỏ)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-49kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1125, "pos": "60% 50%", "cap": "Lễ trao huy chương", "alt": "Nguyễn Thị Mai (Gia Lai) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 49kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-49kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Nguyễn Thị Mai (Gia Lai) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 49kg – Các VĐV đoạt giải" }
       ]
     },
     {
-      "id": "doi-khang-nu-73kg", "ten": "Đối kháng Cá nhân nữ dưới 73kg", "tenAnh": "Kyorugi Individual – F-73kg", "loai": "vdv",
+      "id": "doi-khang-nu-53kg", "ten": "Đối kháng Cá nhân nữ dưới 53kg", "tenAnh": "Kyorugi Individual – F-53kg", "maBaoCao": "Kyorugi Individual - F-53kg", "loai": "vdv",
       "ketQua": [
-        {"hc": "V", "ten": "Nguyễn Thị Mỹ Dung", "donVi": "Đà Nẵng", "ma": "DNAN"},
-        {"hc": "B", "ten": "Nguyễn Thúy Hằng", "donVi": "Đồng Tháp", "ma": "DTHA"},
-        {"hc": "D", "ten": "Nguyễn Thị Hương", "donVi": "Thanh Hóa", "ma": "THOA"},
-        {"hc": "D", "ten": "Ma Ngọc Diệp", "donVi": "Thái Nguyên", "ma": "TNGU"}
+        { "hc": "V", "ten": "Nguyễn Thị Loan", "donVi": "Gia Lai", "ma": "GLAI" },
+        { "hc": "B", "ten": "Nguyễn Kim Ngân", "donVi": "Công an nhân dân", "ma": "CAND" },
+        { "hc": "D", "ten": "Điêu Tuyết Băng", "donVi": "Sơn La", "ma": "SOLA" },
+        { "hc": "D", "ten": "Dương Thị Thanh Thảo", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" }
       ],
       "anh": [
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-73kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Nguyễn Thị Mỹ Dung (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 73kg – Lễ trao huy chương"}
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-53kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "57% 50%", "alt": "Nguyễn Thị Loan (Gia Lai) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 53kg – Trận chung kết (Nguyễn Thị Loan mang giáp xanh)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-53kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1200, "pos": "35% 50%", "cap": "Lễ trao huy chương", "alt": "Nguyễn Thị Loan (Gia Lai) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 53kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-53kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Nguyễn Thị Loan (Gia Lai) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 53kg – Các VĐV đoạt giải" }
       ]
     },
     {
-      "id": "doi-khang-nam-54kg", "ten": "Đối kháng Cá nhân nam dưới 54kg", "tenAnh": "Kyorugi Individual – M-54kg", "loai": "vdv",
+      "id": "doi-khang-nu-57kg", "ten": "Đối kháng Cá nhân nữ dưới 57kg", "tenAnh": "Kyorugi Individual – F-57kg", "maBaoCao": "Kyorugi Individual - F-57kg", "loai": "vdv",
       "ketQua": [
-        {"hc": "V", "ten": "Nguyễn Hồng Trọng", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI"},
-        {"hc": "B", "ten": "Ngô Trường Nguyên Đại", "donVi": "Đà Nẵng", "ma": "DNAN"},
-        {"hc": "D", "ten": "Tưởng Hoàng Thống", "donVi": "Đồng Tháp", "ma": "DTHA"},
-        {"hc": "D", "ten": "Hoàng Đức Anh", "donVi": "Cần Thơ", "ma": "CTHO"}
+        { "hc": "V", "ten": "Vũ Thị Dung", "donVi": "Hà Nội", "ma": "HNOI" },
+        { "hc": "B", "ten": "Phạm Ngọc Châm", "donVi": "Thanh Hóa", "ma": "THOA" },
+        { "hc": "D", "ten": "Nguyễn Yến Nhi", "donVi": "Cà Mau", "ma": "CMAU" },
+        { "hc": "D", "ten": "Huỳnh Thị Ái Nhi", "donVi": "Gia Lai", "ma": "GLAI" }
       ],
       "anh": [
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-54kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Nguyễn Hồng Trọng (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 54kg – Lễ trao huy chương"}
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-57kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "alt": "Vũ Thị Dung (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 57kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-57kg-2", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "cap": "Các VĐV đoạt giải", "alt": "Vũ Thị Dung (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 57kg – Các VĐV đoạt giải" }
       ]
     },
     {
-      "id": "doi-khang-nam-68kg", "ten": "Đối kháng Cá nhân nam dưới 68kg", "tenAnh": "Kyorugi Individual – M-68kg", "loai": "vdv",
+      "id": "doi-khang-nu-62kg", "ten": "Đối kháng Cá nhân nữ dưới 62kg", "tenAnh": "Kyorugi Individual – F-62kg", "maBaoCao": "Kyorugi Individual - F-62kg", "loai": "vdv",
       "ketQua": [
-        {"hc": "V", "ten": "Phạm Đăng Quang", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI"},
-        {"hc": "B", "ten": "Nguyễn Trần Tấn Sang", "donVi": "Quân Đội", "ma": "QDOI"},
-        {"hc": "D", "ten": "Nguyễn Trung Hiếu", "donVi": "Đồng Nai", "ma": "DNAI"},
-        {"hc": "D", "ten": "Trương Văn Hiếu", "donVi": "Gia Lai", "ma": "GLAI"}
+        { "hc": "V", "ten": "Trần Thị Ánh Tuyết", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "B", "ten": "Hoàng Thị Tân Nhàn", "donVi": "Lào Cai", "ma": "LCAI" },
+        { "hc": "D", "ten": "Lêm Thị Thảo", "donVi": "Sơn La", "ma": "SOLA" },
+        { "hc": "D", "ten": "Kim Thị Thuỳ Trang", "donVi": "Vĩnh Long", "ma": "VLON" }
       ],
       "anh": [
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-68kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Phạm Đăng Quang (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 68kg – Lễ trao huy chương"}
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-62kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "69% 50%", "alt": "Trần Thị Ánh Tuyết (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 62kg – Trận chung kết (Trần Thị Ánh Tuyết mang giáp xanh)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-62kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1176, "pos": "65% 50%", "cap": "Lễ trao huy chương", "alt": "Trần Thị Ánh Tuyết (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 62kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-62kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Trần Thị Ánh Tuyết (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 62kg – Các VĐV đoạt giải" }
       ]
     },
     {
-      "id": "doi-khang-nam-tren-87kg", "ten": "Đối kháng Cá nhân nam trên 87kg", "tenAnh": "Kyorugi Individual – M+87kg", "loai": "vdv",
+      "id": "doi-khang-nu-67kg", "ten": "Đối kháng Cá nhân nữ dưới 67kg", "tenAnh": "Kyorugi Individual – F-67kg", "maBaoCao": "Kyorugi Individual - F-67kg", "loai": "vdv",
       "ketQua": [
-        {"hc": "V", "ten": "Lê Phi Hùng", "donVi": "Hà Nội", "ma": "HNOI"},
-        {"hc": "B", "ten": "Nguyễn Trường Chinh", "donVi": "Lâm Đồng", "ma": "LDON"},
-        {"hc": "D", "ten": "Vũ Tùng Quân", "donVi": "Quảng Ninh", "ma": "QNIN"},
-        {"hc": "D", "ten": "Nguyễn Thanh Trí", "donVi": "Vĩnh Long", "ma": "VLON"}
+        { "hc": "V", "ten": "Bạc Thị Khiêm", "donVi": "Sơn La", "ma": "SOLA" },
+        { "hc": "B", "ten": "Lương Ngọc Nhi", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
+        { "hc": "D", "ten": "Hoàng Khánh Huyền", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "D", "ten": "Huỳnh Diệp Uyên Trang", "donVi": "Đồng Tháp", "ma": "DTHA" }
       ],
       "anh": [
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-tren-87kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "alt": "Lê Phi Hùng (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nam trên 87kg – Lễ trao huy chương"},
-        {"file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-tren-87kg-2", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "cap": "Các VĐV đoạt giải", "alt": "Lê Phi Hùng (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nam trên 87kg – Các VĐV đoạt giải"}
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-67kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "57% 50%", "alt": "Bạc Thị Khiêm (Sơn La) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 67kg – Trận chung kết (Bạc Thị Khiêm mang giáp xanh)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-67kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1125, "pos": "50% 50%", "cap": "Lễ trao huy chương", "alt": "Bạc Thị Khiêm (Sơn La) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 67kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-67kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Bạc Thị Khiêm (Sơn La) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 67kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nu-73kg", "ten": "Đối kháng Cá nhân nữ dưới 73kg", "tenAnh": "Kyorugi Individual – F-73kg", "maBaoCao": "Kyorugi Individual - F-73kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Nguyễn Thị Mỹ Dung", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "B", "ten": "Nguyễn Thúy Hằng", "donVi": "Đồng Tháp", "ma": "DTHA" },
+        { "hc": "D", "ten": "Nguyễn Thị Hương", "donVi": "Thanh Hóa", "ma": "THOA" },
+        { "hc": "D", "ten": "Ma Ngọc Diệp", "donVi": "Thái Nguyên", "ma": "TNGU" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-73kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Nguyễn Thị Mỹ Dung (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nữ dưới 73kg – Lễ trao huy chương" }
+      ]
+    },
+    {
+      "id": "doi-khang-nu-tren-73kg", "ten": "Đối kháng Cá nhân nữ trên 73kg", "tenAnh": "Kyorugi Individual – F+73kg", "maBaoCao": "Kyorugi Individual - F+73kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Trần Nguyễn Ánh Ngân", "donVi": "Vĩnh Long", "ma": "VLON" },
+        { "hc": "B", "ten": "Võ Thị Thanh Lan", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "D", "ten": "Trần Thị Thảo Ngân", "donVi": "Đồng Tháp", "ma": "DTHA" },
+        { "hc": "D", "ten": "Nguyễn Lê Thúy Lộc", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-tren-73kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "57% 50%", "alt": "Trần Nguyễn Ánh Ngân (Vĩnh Long) – Huy chương Vàng Đối kháng Cá nhân nữ trên 73kg – Trận chung kết (Trần Nguyễn Ánh Ngân mang giáp xanh)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-tren-73kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1194, "pos": "45% 50%", "cap": "Lễ trao huy chương", "alt": "Trần Nguyễn Ánh Ngân (Vĩnh Long) – Huy chương Vàng Đối kháng Cá nhân nữ trên 73kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nu-tren-73kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1379, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Trần Nguyễn Ánh Ngân (Vĩnh Long) – Huy chương Vàng Đối kháng Cá nhân nữ trên 73kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-54kg", "ten": "Đối kháng Cá nhân nam dưới 54kg", "tenAnh": "Kyorugi Individual – M-54kg", "maBaoCao": "Kyorugi Individual - M-54kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Nguyễn Hồng Trọng", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
+        { "hc": "B", "ten": "Ngô Trường Nguyên Đại", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "D", "ten": "Tưởng Hoàng Thống", "donVi": "Đồng Tháp", "ma": "DTHA" },
+        { "hc": "D", "ten": "Hoàng Đức Anh", "donVi": "Cần Thơ", "ma": "CTHO" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-54kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Nguyễn Hồng Trọng (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 54kg – Lễ trao huy chương" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-58kg", "ten": "Đối kháng Cá nhân nam dưới 58kg", "tenAnh": "Kyorugi Individual – M-58kg", "maBaoCao": "Kyorugi Individual - M-58kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Đinh Công Khoa", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
+        { "hc": "B", "ten": "Hoàng Quang Huân", "donVi": "Hưng Yên", "ma": "HYEN" },
+        { "hc": "D", "ten": "Huỳnh Đăng Khoa", "donVi": "Cà Mau", "ma": "CMAU" },
+        { "hc": "D", "ten": "Nguyễn Lê Chinh", "donVi": "Gia Lai", "ma": "GLAI" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-58kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "40% 50%", "alt": "Đinh Công Khoa (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 58kg – Niềm vui chiến thắng sau trận chung kết" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-58kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1125, "pos": "55% 50%", "cap": "Lễ trao huy chương", "alt": "Đinh Công Khoa (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 58kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-58kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Đinh Công Khoa (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 58kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-63kg", "ten": "Đối kháng Cá nhân nam dưới 63kg", "tenAnh": "Kyorugi Individual – M-63kg", "maBaoCao": "Kyorugi Individual - M-63kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Lê Tuấn", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
+        { "hc": "B", "ten": "Hồ Sỹ Đức", "donVi": "Gia Lai", "ma": "GLAI" },
+        { "hc": "D", "ten": "Phan Văn Quốc", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "D", "ten": "Trần Trịnh Trọng", "donVi": "Hà Nội", "ma": "HNOI" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-63kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1334, "pos": "57% 50%", "alt": "Lê Tuấn (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 63kg – Trận chung kết (Lê Tuấn mang giáp đỏ)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-63kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1241, "pos": "70% 50%", "cap": "Lễ trao huy chương", "alt": "Lê Tuấn (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 63kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-63kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1334, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Lê Tuấn (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 63kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-68kg", "ten": "Đối kháng Cá nhân nam dưới 68kg", "tenAnh": "Kyorugi Individual – M-68kg", "maBaoCao": "Kyorugi Individual - M-68kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Phạm Đăng Quang", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" },
+        { "hc": "B", "ten": "Nguyễn Trần Tấn Sang", "donVi": "Quân Đội", "ma": "QDOI" },
+        { "hc": "D", "ten": "Nguyễn Trung Hiếu", "donVi": "Đồng Nai", "ma": "DNAI" },
+        { "hc": "D", "ten": "Trương Văn Hiếu", "donVi": "Gia Lai", "ma": "GLAI" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-68kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "ratio": 2.2, "pos": "50% 85%", "alt": "Phạm Đăng Quang (TP. Hồ Chí Minh) – Huy chương Vàng Đối kháng Cá nhân nam dưới 68kg – Lễ trao huy chương" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-74kg", "ten": "Đối kháng Cá nhân nam dưới 74kg", "tenAnh": "Kyorugi Individual – M-74kg", "maBaoCao": "Kyorugi Individual - M-74kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Hoàng Thanh Long", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "B", "ten": "Đỗ Anh Tuấn", "donVi": "Hà Nội", "ma": "HNOI" },
+        { "hc": "D", "ten": "Nguyễn Ngọc Minh", "donVi": "Quảng Ninh", "ma": "QNIN" },
+        { "hc": "D", "ten": "Đoàn Vĩ Tân", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-74kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "57% 50%", "alt": "Hoàng Thanh Long (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nam dưới 74kg – Trận chung kết (Hoàng Thanh Long mang giáp xanh)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-74kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1125, "pos": "50% 50%", "cap": "Lễ trao huy chương", "alt": "Hoàng Thanh Long (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nam dưới 74kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-74kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Hoàng Thanh Long (Đà Nẵng) – Huy chương Vàng Đối kháng Cá nhân nam dưới 74kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-80kg", "ten": "Đối kháng Cá nhân nam dưới 80kg", "tenAnh": "Kyorugi Individual – M-80kg", "maBaoCao": "Kyorugi Individual - M-80kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Phạm Minh Bảo Kha", "donVi": "Đồng Tháp", "ma": "DTHA" },
+        { "hc": "B", "ten": "Nguyễn Việt Anh", "donVi": "Quảng Ninh", "ma": "QNIN" },
+        { "hc": "D", "ten": "Nguyễn Đặng Vũ Chương", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "D", "ten": "Nguyễn Quốc Việt", "donVi": "Khánh Hòa", "ma": "KHOA" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-80kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1333, "pos": "43% 50%", "alt": "Phạm Minh Bảo Kha (Đồng Tháp) – Huy chương Vàng Đối kháng Cá nhân nam dưới 80kg – Trận chung kết (Phạm Minh Bảo Kha mang giáp xanh)" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-80kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1125, "pos": "55% 50%", "cap": "Lễ trao huy chương", "alt": "Phạm Minh Bảo Kha (Đồng Tháp) – Huy chương Vàng Đối kháng Cá nhân nam dưới 80kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-80kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1334, "pos": "50% 50%", "cap": "Các VĐV đoạt giải", "alt": "Phạm Minh Bảo Kha (Đồng Tháp) – Huy chương Vàng Đối kháng Cá nhân nam dưới 80kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-87kg", "ten": "Đối kháng Cá nhân nam dưới 87kg", "tenAnh": "Kyorugi Individual – M-87kg", "maBaoCao": "Kyorugi Individual - M-87kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Trần Hồ Nhân Văn", "donVi": "Lâm Đồng", "ma": "LDON" },
+        { "hc": "B", "ten": "Phan Phú Quý", "donVi": "Đà Nẵng", "ma": "DNAN" },
+        { "hc": "D", "ten": "Nguyễn Hữu Thế Vinh", "donVi": "Quảng Ninh", "ma": "QNIN" },
+        { "hc": "D", "ten": "Trần Văn Bắc", "donVi": "Nghệ An", "ma": "NGAN" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-87kg-1", "w": 1600, "h": 728, "wl": 2000, "hl": 1334, "pos": "57% 50%", "alt": "Trần Hồ Nhân Văn (Lâm Đồng) – Huy chương Vàng Đối kháng Cá nhân nam dưới 87kg – Niềm vui chiến thắng sau trận chung kết" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-87kg-2", "w": 1600, "h": 1200, "wl": 2000, "hl": 1244, "pos": "65% 50%", "cap": "Lễ trao huy chương", "alt": "Trần Hồ Nhân Văn (Lâm Đồng) – Huy chương Vàng Đối kháng Cá nhân nam dưới 87kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-87kg-3", "w": 1600, "h": 1200, "wl": 2000, "hl": 1333, "pos": "55% 50%", "cap": "Các VĐV đoạt giải", "alt": "Trần Hồ Nhân Văn (Lâm Đồng) – Huy chương Vàng Đối kháng Cá nhân nam dưới 87kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-nam-tren-87kg", "ten": "Đối kháng Cá nhân nam trên 87kg", "tenAnh": "Kyorugi Individual – M+87kg", "maBaoCao": "Kyorugi Individual - M+87kg", "loai": "vdv",
+      "ketQua": [
+        { "hc": "V", "ten": "Lê Phi Hùng", "donVi": "Hà Nội", "ma": "HNOI" },
+        { "hc": "B", "ten": "Nguyễn Trường Chinh", "donVi": "Lâm Đồng", "ma": "LDON" },
+        { "hc": "D", "ten": "Vũ Tùng Quân", "donVi": "Quảng Ninh", "ma": "QNIN" },
+        { "hc": "D", "ten": "Nguyễn Thanh Trí", "donVi": "Vĩnh Long", "ma": "VLON" }
+      ],
+      "anh": [
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-tren-87kg-1", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "alt": "Lê Phi Hùng (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nam trên 87kg – Lễ trao huy chương" },
+        { "file": "dai-hoi-x-2026-ket-qua-doi-khang-nam-tren-87kg-2", "w": 1600, "h": 900, "wl": 2000, "hl": 1125, "pos": "50% 85%", "cap": "Các VĐV đoạt giải", "alt": "Lê Phi Hùng (Hà Nội) – Huy chương Vàng Đối kháng Cá nhân nam trên 87kg – Các VĐV đoạt giải" }
+      ]
+    },
+    {
+      "id": "doi-khang-dong-doi-nu", "ten": "Đối kháng Đồng đội nữ", "tenAnh": "Kyorugi Team – Female Team (FT)", "maBaoCao": "FT", "loai": "doi",
+      "ketQua": [
+        { "hc": "V", "ten": "Đà Nẵng", "donVi": "Đà Nẵng", "ma": "DNAN", "doiHinh": "Trương Thị Nhớ + Phạm Thị Thu Hiền + Trần Thị Mỹ Khanh + Nguyễn Thị Mỹ Hạnh" },
+        { "hc": "B", "ten": "Huế", "donVi": "Huế", "ma": "THUE", "doiHinh": "Nguyễn Thị Huỳnh Sương + Hồ Thị Thanh Thảo + Trần Thị Ni + Đỗ Thị Thanh Ngân" },
+        { "hc": "D", "ten": "Khánh Hòa", "donVi": "Khánh Hòa", "ma": "KHOA", "doiHinh": "Trần Ngọc Đoan Trang + Nguyễn Thị Kiều Oanh + Võ Lê Hồng Ánh + Nguyễn Phước Hạ Vy" },
+        { "hc": "D", "ten": "Nghệ An", "donVi": "Nghệ An", "ma": "NGAN", "doiHinh": "Đặng Khánh Nhi + Nguyễn Thị Uyên + Lương Thị Thu Thủy + Nguyễn Thị Thảo" }
+      ]
+    },
+    {
+      "id": "doi-khang-dong-doi-nam", "ten": "Đối kháng Đồng đội nam", "tenAnh": "Kyorugi Team – Male Team (MT)", "maBaoCao": "MT", "loai": "doi",
+      "ketQua": [
+        { "hc": "V", "ten": "TP. Hồ Chí Minh", "donVi": "TP. Hồ Chí Minh", "ma": "HCMI", "doiHinh": "Võ Minh Mẫn + Lê Minh Vương + Lý Hồng Phúc + Đỗ Thế Phi Long" },
+        { "hc": "B", "ten": "Công an nhân dân", "donVi": "Công an nhân dân", "ma": "CAND", "doiHinh": "Đặng Thành Công + Đỗ Đức Hiếu + Nguyễn Văn Nhật + Nguyễn Ngọc Long" },
+        { "hc": "D", "ten": "Quân Đội", "donVi": "Quân Đội", "ma": "QDOI", "doiHinh": "Trần Nhật Hào + Hồ Văn Nghĩa + Lại Ngọc Hưng + Nguyễn Khánh Linh" },
+        { "hc": "D", "ten": "Hưng Yên", "donVi": "Hưng Yên", "ma": "HYEN", "doiHinh": "Nguyễn Thành Long + Trần Công Anh + Trần Ngọc Tuân + Trần Khánh Duy" }
+      ]
+    },
+    {
+      "id": "doi-khang-dong-doi-hon-hop", "ten": "Đối kháng Đồng đội hỗn hợp", "tenAnh": "Kyorugi Team – Mixed Team (MIT)", "maBaoCao": "MIT", "loai": "doi",
+      "ketQua": [
+        { "hc": "V", "ten": "Vĩnh Long", "donVi": "Vĩnh Long", "ma": "VLON", "doiHinh": "Nguyễn Quang Minh + Trương Thị Kim Tuyền + Đỗ Nguyễn Thúy Lan + Dương Hữu Đạt" },
+        { "hc": "B", "ten": "Hà Nội", "donVi": "Hà Nội", "ma": "HNOI", "doiHinh": "Vũ Như Phương + Nguyễn Đoàn Quân + Nguyễn Hữu Việt + Nguyễn Thị Thùy Linh" },
+        { "hc": "D", "ten": "Đồng Tháp", "donVi": "Đồng Tháp", "ma": "DTHA", "doiHinh": "Trần Thị Thanh Tuyền + Lê Tấn Tài + Huỳnh Thị Thu Diễm + Nguyễn Tuấn Tú" },
+        { "hc": "D", "ten": "Thanh Hóa", "donVi": "Thanh Hóa", "ma": "THOA", "doiHinh": "Lê Khánh Huyền + Lê Văn Hai + Nguyễn Văn Đại + Lang Thị Yến Nhi" }
       ]
     }
   ]

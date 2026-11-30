@@ -570,6 +570,60 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   check('Toàn văn Điều lệ trên web khớp từng từ với văn bản PDF', diff < 0, diff < 0 ? `${a.length} từ` : `lệch tại từ ${diff}: web="${a.slice(diff, diff + 5).join(' ')}" pdf="${w.slice(diff, diff + 5).join(' ')}"`);
   await ctx.close();
 }
+// muc Ket qua thi dau (data/ket-qua-dai-hoi-x.json): du noi dung, tung dong huy chuong, bang tong sap, anh dung noi dung va khong dung lai
+{
+  const KQ = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'ket-qua-dai-hoi-x.json'), 'utf8'));
+  const NHAN = { V: 'HCV', B: 'HCB', D: 'HCĐ', TG: 'Tham gia' };
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.route(/kaspersky-labs|kis\.v2\.scr/, r => r.abort());
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/dai-hoi-the-thao-toan-quoc-2026', { waitUntil: 'load' });
+  const got = await page.evaluate(() => {
+    const txt = c => { const t = c.cloneNode(true); t.querySelectorAll('br').forEach(x => x.replaceWith(' | ')); return t.textContent.replace(/\s+/g, ' ').trim(); };
+    return {
+      ev: [...document.querySelectorAll('#ket-qua .kq-ev')].map(e => ({
+        id: e.id, ten: e.querySelector('h3').textContent.trim(), gal: e.querySelectorAll('.kq-gal').length,
+        rows: [...e.querySelectorAll('.kq-tb tbody tr')].map(tr => [...tr.cells].map(txt)),
+        gold: txt(e.querySelector('.kq-pod-col.gold .kq-pod-name')),
+        imgs: [...e.querySelectorAll('.kq-ph img')].map(i => ({ src: i.getAttribute('src'), full: i.closest('a').getAttribute('href'), alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height') })),
+      })),
+      nav: [...document.querySelectorAll('#ket-qua .kq-nav a')].map(a => a.getAttribute('href').slice(1)),
+      stats: [...document.querySelectorAll('#ket-qua .kq-stat b')].map(x => Number(x.textContent)),
+      tab: [...document.querySelectorAll('#ket-qua .kq-mt tbody tr')].map(tr => [...tr.cells].map(c => c.textContent.replace(/\s+/g, ' ').trim())),
+      ids: [...document.querySelectorAll('[id]')].map(e => e.id),
+    };
+  });
+  const bad = [];
+  KQ.noiDung.forEach((e, i) => {
+    const g = got.ev[i];
+    if (!g || g.id !== e.id) { bad.push(`thứ tự/thiếu ${e.id}`); return; }
+    if (g.ten !== e.ten) bad.push(`${e.id}: tên`);
+    const coDH = e.ketQua.some(r => r.doiHinh);
+    const want = e.ketQua.map(r => [NHAN[r.hc], r.doiHinh ? r.doiHinh.replace(/ \+ /g, ' | ') : coDH ? '—' : r.ten.replace(/ \+ /g, ' | + '), `${r.donVi}${r.ma ? ' ' + r.ma : ''}`]);
+    if (JSON.stringify(g.rows) !== JSON.stringify(want)) bad.push(`${e.id}: bảng kết quả ${JSON.stringify(g.rows).slice(0, 90)}`);
+    const c = h => e.ketQua.filter(r => r.hc === h).length, v = e.ketQua.find(r => r.hc === 'V');
+    if (c('V') !== 1 || c('B') !== 1 || c('D') !== 2) bad.push(`${e.id}: số huy chương ${c('V')}-${c('B')}-${c('D')}`);
+    if (g.gold !== v.ten.replace(/ \+ /g, ' | + ')) bad.push(`${e.id}: bục vàng "${g.gold}"`);
+    const anh = (e.anh || []).slice(0, 3);
+    if (g.gal !== (anh.length ? 1 : 0) || g.imgs.length !== anh.length) bad.push(`${e.id}: số ảnh ${g.imgs.length}/${anh.length}`);
+    // anh dung noi dung: ten tep bat dau bang id noi dung, mo ta co ten VDV/doi vo dich va ten noi dung
+    anh.forEach((a, k) => { const im = g.imgs[k] || {}; if (!a.file.startsWith(`dai-hoi-x-2026-ket-qua-${e.id}-`) || im.src !== `/img/${a.file}.jpg` || im.full !== `/img/${a.file}-full.jpg` || im.alt !== a.alt || !a.alt.includes(v.ten) || !a.alt.includes(e.ten) || Number(im.w) !== a.w || Number(im.h) !== a.h) bad.push(`${e.id}: ảnh ${k + 1}`); });
+  });
+  const files = KQ.noiDung.flatMap(e => (e.anh || []).map(a => a.file));
+  const dem = h => KQ.noiDung.reduce((s, e) => s + e.ketQua.filter(r => r.hc === h).length, 0);
+  check(`Kết quả thi đấu: ${KQ.noiDung.length}/${KQ.tongNoiDung} nội dung đúng thứ tự, từng dòng huy chương và đội hình khớp dữ liệu, mỗi nội dung 1 vàng – 1 bạc – 2 đồng`, bad.length === 0 && got.ev.length === KQ.noiDung.length && KQ.noiDung.length <= KQ.tongNoiDung && JSON.stringify(got.nav) === JSON.stringify(KQ.noiDung.map(e => e.id)) && JSON.stringify(got.stats) === JSON.stringify([KQ.noiDung.length, dem('V'), dem('B'), dem('D')]), bad.slice(0, 3).join(' / ') || JSON.stringify(got.stats));
+  // anh: khong dung lai mot anh cho hai noi dung, tep hien thi + tep lon deu tai duoc
+  const urls = files.flatMap(f => [`/img/${f}.jpg`, `/img/${f}-full.jpg`]), dead = [];
+  for (let i = 0; i < urls.length; i += 12) await Promise.all(urls.slice(i, i + 12).map(async u => { const r = await fetch(BASE + u, { method: 'HEAD' }); if (r.status !== 200 || !/^image\/jpeg/.test(r.headers.get('content-type') || '')) dead.push(`${u} ${r.status}`); }));
+  check(`Kết quả thi đấu: ${files.length} ảnh ráp đúng nội dung (tên tệp theo nội dung, mô tả có tên nhà vô địch), không ảnh nào dùng hai lần, ảnh hiển thị và ảnh lớn đều tải được`, new Set(files).size === files.length && dead.length === 0 && new Set(got.ids).size === got.ids.length, dead.slice(0, 3).join(', ') || `${urls.length} tệp`);
+  // bang tong sap tu tinh: so huy chuong tung don vi khop du lieu, tong = so huy chuong da trao
+  const m = new Map();
+  for (const e of KQ.noiDung) for (const r of e.ketQua) if (NHAN[r.hc] && r.hc !== 'TG') { const u = m.get(r.donVi) || { V: 0, B: 0, D: 0 }; u[r.hc]++; m.set(r.donVi, u); }
+  const tabOk = got.tab.length === m.size && got.tab.every(t => { const u = m.get(t[1].replace(/ [A-Z]{4}$/, '')); return u && Number(t[2]) === u.V && Number(t[3]) === u.B && Number(t[4]) === u.D && Number(t[5]) === u.V + u.B + u.D; })
+    && got.tab.every((t, i) => i === 0 || Number(got.tab[i - 1][2]) > Number(t[2]) || (got.tab[i - 1][2] === t[2] && (Number(got.tab[i - 1][3]) > Number(t[3]) || (got.tab[i - 1][3] === t[3] && Number(got.tab[i - 1][4]) >= Number(t[4])))));
+  check(`Bảng tổng sắp huy chương: ${m.size} đơn vị, số vàng – bạc – đồng khớp dữ liệu và xếp đúng thứ tự`, tabOk && got.tab.reduce((s, t) => s + Number(t[5]), 0) === dem('V') + dem('B') + dem('D'), JSON.stringify(got.tab.slice(0, 3)));
+  await ctx.close();
+}
 // ban build khong chua tai nguyen cua World Taekwondo; token DESIGN.md khop CSS
 {
   const dist = path.join(HERE, 'dist');

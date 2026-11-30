@@ -90,3 +90,6 @@
   .kq-hero, .kq-pod-step, .kq-medal, .kq-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .kq-ev, .kq-side { break-inside: avoid; } .kq-side { position: static; } .kq-lb { display: none; }
 }
+/* doi hinh cua noi dung dong doi trong bang ket qua: moi VDV mot dong */
+.kq-lineup { display: block; line-height: 1.55; }
+.kq-tb td { vertical-align: top; }

@@ -44,18 +44,23 @@ export function renderKetQua({ KQ, esc, src, viDate }) {
   };
   const bac = (e, h) => e.ketQua.filter(r => r.hc === h);
   const col = (e, h, cls) => `<div class="kq-pod-col ${cls}"><div class="kq-pod-people">${bac(e, h).map(r => `<div class="kq-pod-p"><div class="kq-pod-name">${ten(r.ten)}</div>${e.loai === 'vdv' ? `<div class="kq-pod-unit">${esc(r.donVi)}</div>` : ''}</div>`).join('')}</div><div class="kq-pod-step"><span class="kq-medal ${cls}" aria-hidden="true">${HC[h].so}</span></div></div>`;
-  const event = e => `
+  // noi dung dong doi co 'doiHinh' (danh sach VDV theo bao cao cua BTC): bang ket qua mo san, cot giua la doi hinh, moi VDV mot dong
+  const doiHinh = r => `<span class="kq-lineup">${esc(r.doiHinh).replace(/ \+ /g, '<br>')}</span>`;
+  const event = e => {
+    const coDoiHinh = e.ketQua.some(r => r.doiHinh);
+    return `
   <article class="kq-ev" id="${esc(e.id)}" aria-labelledby="h-${esc(e.id)}">
     <header class="kq-ev-h">
       <div><h3 id="h-${esc(e.id)}">${esc(e.ten)}</h3><p class="kq-en" lang="en">${esc(e.tenAnh)}</p></div>
       <span class="kq-status done">Đã có kết quả</span>
     </header>
-    ${gal(e)}
+    ${e.anh && e.anh.length ? gal(e) : ''}
     <div class="kq-pod">${col(e, 'B', 'silver')}${col(e, 'V', 'gold')}${col(e, 'D', 'bronze')}</div>
-    <details class="kq-list"><summary>Xem bảng kết quả</summary>
-      <table class="kq-tb"><thead><tr><th scope="col">Huy chương</th><th scope="col">${e.loai === 'doi' ? 'Đội' : 'VĐV / Đội hình'}</th><th scope="col">Đơn vị</th></tr></thead><tbody>${e.ketQua.map(r => `<tr><td>${chip(r.hc)}</td><td>${ten(r.ten)}</td><td>${esc(r.donVi)}${code(r)}</td></tr>`).join('')}</tbody></table>
+    <details class="kq-list"${coDoiHinh ? ' open' : ''}><summary>${coDoiHinh ? 'Bảng kết quả và đội hình' : 'Xem bảng kết quả'}</summary>
+      <table class="kq-tb"><thead><tr><th scope="col">Huy chương</th><th scope="col">${coDoiHinh ? 'Đội hình' : e.loai === 'doi' ? 'Đội' : 'VĐV / Đội hình'}</th><th scope="col">Đơn vị</th></tr></thead><tbody>${e.ketQua.map(r => `<tr><td>${chip(r.hc)}</td><td>${r.doiHinh ? doiHinh(r) : coDoiHinh ? '—' : ten(r.ten)}</td><td>${esc(r.donVi)}${code(r)}</td></tr>`).join('')}</tbody></table>
     </details>
   </article>`;
+  };
   const th = (c, t, ky) => `<th scope="col" class="${c}"><span aria-hidden="true">${ky}</span><span class="sr">${t}</span></th>`;
   return `<div class="kq-dhx">
   <div class="kq-hero">
