@@ -269,109 +269,109 @@
     "danhSach": [
      {
       "tt": 1,
-      "ten": "Ông Trần Nguyễn Trường Trí",
+      "ten": "Trần Nguyễn Trường Trí",
       "donVi": "Tây Ninh",
       "ghiChu": "Phụ trách công tác trọng tài"
      },
      {
       "tt": 2,
-      "ten": "Ông Trần Quang Thuận",
+      "ten": "Trần Quang Thuận",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": ""
      },
      {
       "tt": 3,
-      "ten": "Ông Lý Hữu Thiện",
+      "ten": "Lý Hữu Thiện",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": ""
      },
      {
       "tt": 4,
-      "ten": "Ông Đặng Long Bảo Hậu",
+      "ten": "Đặng Long Bảo Hậu",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": ""
      },
      {
       "tt": 5,
-      "ten": "Ông Nguyễn Hoàng Long",
+      "ten": "Nguyễn Hoàng Long",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": "Phụ trách hệ thống điện tử"
      },
      {
       "tt": 6,
-      "ten": "Bà Lê Ngọc Thuyền",
+      "ten": "Lê Ngọc Thuyền",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": ""
      },
      {
       "tt": 7,
-      "ten": "Bà Nguyễn Thị Diệu Linh",
+      "ten": "Nguyễn Thị Diệu Linh",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": ""
      },
      {
       "tt": 8,
-      "ten": "Ông Nguyễn Văn Lợi",
+      "ten": "Nguyễn Văn Lợi",
       "donVi": "Tây Ninh",
       "ghiChu": ""
      },
      {
       "tt": 9,
-      "ten": "Ông Sỳ Thiên Đại",
+      "ten": "Sỳ Thiên Đại",
       "donVi": "Đồng Nai",
       "ghiChu": ""
      },
      {
       "tt": 10,
-      "ten": "Ông Trần Tuấn Anh",
+      "ten": "Trần Tuấn Anh",
       "donVi": "Đồng Tháp",
       "ghiChu": ""
      },
      {
       "tt": 11,
-      "ten": "Ông Nguyễn Văn Thịnh",
+      "ten": "Nguyễn Văn Thịnh",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      },
      {
       "tt": 12,
-      "ten": "Bà Nguyễn Thị Mộng Trinh",
+      "ten": "Nguyễn Thị Mộng Trinh",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      },
      {
       "tt": 13,
-      "ten": "Bà Nguyễn Ngọc Thủy Tiên",
+      "ten": "Nguyễn Ngọc Thủy Tiên",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      },
      {
       "tt": 14,
-      "ten": "Bà Ngô Thị Thùy Dung",
+      "ten": "Ngô Thị Thùy Dung",
       "donVi": "VTF",
       "ghiChu": "Quan chức kỹ thuật/TD"
      },
      {
       "tt": 15,
-      "ten": "Bà Nguyễn Thị Kim Đồng",
+      "ten": "Nguyễn Thị Kim Đồng",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      },
      {
       "tt": 16,
-      "ten": "Ông Nguyễn Hoàng Khang",
+      "ten": "Nguyễn Hoàng Khang",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      },
      {
       "tt": 17,
-      "ten": "Bà Nguyễn Thị Quỳnh Như",
+      "ten": "Nguyễn Thị Quỳnh Như",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      },
      {
       "tt": 18,
-      "ten": "Ông Nguyễn Phạm Thái Bảo",
+      "ten": "Nguyễn Phạm Thái Bảo",
       "donVi": "Vĩnh Long",
       "ghiChu": ""
      }
@@ -397,43 +397,43 @@
     "danhSach": [
      {
       "tt": 1,
-      "ten": "Ông Trần Quang Thuận",
+      "ten": "Trần Quang Thuận",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": "Trọng tài"
      },
      {
       "tt": 2,
-      "ten": "Ông Nguyễn Hoàng Long",
+      "ten": "Nguyễn Hoàng Long",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": "Trọng tài"
      },
      {
       "tt": 3,
-      "ten": "Ông Nguyễn Văn Thịnh",
+      "ten": "Nguyễn Văn Thịnh",
       "donVi": "Vĩnh Long",
       "ghiChu": "Trọng tài"
      },
      {
       "tt": 4,
-      "ten": "Ông Sỳ Thiên Đại",
+      "ten": "Sỳ Thiên Đại",
       "donVi": "Đồng Nai",
       "ghiChu": "Trọng tài"
      },
      {
       "tt": 5,
-      "ten": "Bà Lê Ngọc Thuyền",
+      "ten": "Lê Ngọc Thuyền",
       "donVi": "TP. Hồ Chí Minh",
       "ghiChu": "Trọng tài"
      },
      {
       "tt": 6,
-      "ten": "Bà Ngô Thị Thùy Dung",
+      "ten": "Ngô Thị Thùy Dung",
       "donVi": "",
       "ghiChu": "Giám sát"
      },
      {
       "tt": 7,
-      "ten": "Bà Nguyễn Thanh Hiền Linh",
+      "ten": "Nguyễn Thanh Hiền Linh",
       "donVi": "",
       "ghiChu": "Thư ký"
      }

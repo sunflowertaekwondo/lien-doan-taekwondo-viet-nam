@@ -347,14 +347,14 @@
  "tieuBan": {
   "tieuDe": "Tiểu ban Kiểm tra Doping",
   "thanhVien": [
-   ["Trưởng Tiểu ban", "Ông Lê Minh Hà", "Giám đốc Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
-   ["Phó Trưởng Tiểu ban", "Ông Nguyễn Anh Quân", "Phó Giám đốc Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
-   ["Phó Trưởng Tiểu ban", "Bà Trần Mai Thúy Hồng", "Phó Trưởng Phòng Thể dục thể thao, Sở Văn hóa và Thể thao thành phố Hồ Chí Minh"],
-   ["Thành viên", "Ông Nguyễn Quang Vinh", "Trưởng phòng Kiểm soát doping, Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
-   ["Thành viên", "Ông Vũ Trọng Hải", "Phó Trưởng phòng Kiểm soát doping, Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
-   ["Thành viên", "Ông Ngô Đức Công", "Phó Trưởng phòng Hành chính, Tổng hợp, Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
-   ["Thành viên", "Bà Trần Mai Anh", "Kế toán trưởng Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
-   ["Thành viên", "Ông Phạm Thanh Nghị", "Trưởng phòng Khoa học - Y học Thể thao, Trung tâm Huấn luyện và Thi đấu Thể dục thể thao thành phố Hồ Chí Minh"]
+   ["Trưởng Tiểu ban", "Lê Minh Hà", "Giám đốc Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
+   ["Phó Trưởng Tiểu ban", "Nguyễn Anh Quân", "Phó Giám đốc Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
+   ["Phó Trưởng Tiểu ban", "Trần Mai Thúy Hồng", "Phó Trưởng Phòng Thể dục thể thao, Sở Văn hóa và Thể thao thành phố Hồ Chí Minh"],
+   ["Thành viên", "Nguyễn Quang Vinh", "Trưởng phòng Kiểm soát doping, Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
+   ["Thành viên", "Vũ Trọng Hải", "Phó Trưởng phòng Kiểm soát doping, Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
+   ["Thành viên", "Ngô Đức Công", "Phó Trưởng phòng Hành chính, Tổng hợp, Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
+   ["Thành viên", "Trần Mai Anh", "Kế toán trưởng Trung tâm Phòng chống doping Việt Nam, Cục Thể dục thể thao Việt Nam"],
+   ["Thành viên", "Phạm Thanh Nghị", "Trưởng phòng Khoa học - Y học Thể thao, Trung tâm Huấn luyện và Thi đấu Thể dục thể thao thành phố Hồ Chí Minh"]
   ],
   "thongDiep": {
    "tieuDe": "Thông điệp từ Tiểu ban Kiểm tra Doping",
@@ -366,7 +366,7 @@
     "Chúng tôi kêu gọi mỗi thành viên tham gia Đại hội hãy cùng lan tỏa tinh thần “Thi đấu trung thực – Chiến thắng bằng thực lực – Nói không với doping”; cùng bảo vệ quyền được thi đấu trong một môi trường công bằng và gìn giữ những giá trị cao đẹp của thể thao.",
     "Vì sức khỏe của vận động viên, vì sự công bằng trong thi đấu và vì một nền thể thao Việt Nam trong sạch, phát triển bền vững."
    ],
-   "ky": ["Ông Lê Minh Hà", "Trưởng Tiểu ban Kiểm tra Doping", "Giám đốc Trung tâm Phòng chống Doping Việt Nam"]
+   "ky": ["Lê Minh Hà", "Trưởng Tiểu ban Kiểm tra Doping", "Giám đốc Trung tâm Phòng chống Doping Việt Nam"]
   }
  },
  "chuVietTat": [

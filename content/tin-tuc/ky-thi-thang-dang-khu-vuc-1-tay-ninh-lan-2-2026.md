@@ -17,7 +17,7 @@ summary: Kỳ thi diễn ra ngày 08 tháng 11 năm 2026 tại Nhà thi đấu t
 
 ## Hội đồng Giám khảo
 
-1. Ông Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch Hội đồng Kỹ thuật VTF – Giám sát
-2. Ông Nguyễn Hoàng Huy, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
-3. Ông Thiều Trọng Thanh Tâm, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
-4. Bà Ngô Thị Thùy Dung, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+1. Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch Hội đồng Kỹ thuật VTF – Giám sát
+2. Nguyễn Hoàng Huy, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+3. Thiều Trọng Thanh Tâm, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+4. Ngô Thị Thùy Dung, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo

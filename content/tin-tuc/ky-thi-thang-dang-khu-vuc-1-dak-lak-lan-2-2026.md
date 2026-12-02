@@ -17,7 +17,7 @@ summary: Kỳ thi diễn ra ngày 29 tháng 11 năm 2026 tại Nhà thi đấu T
 
 ## Hội đồng Giám khảo
 
-1. Ông Nguyễn Quốc Hùng – Giám sát
-2. Ông Trần Trung Dũng – Giám khảo
-3. Ông Trương Nhật Hà – Giám khảo
-4. Ông Nguyễn Văn Bình – Giám khảo
+1. Nguyễn Quốc Hùng – Giám sát
+2. Trần Trung Dũng – Giám khảo
+3. Trương Nhật Hà – Giám khảo
+4. Nguyễn Văn Bình – Giám khảo

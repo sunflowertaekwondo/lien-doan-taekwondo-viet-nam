@@ -29,11 +29,11 @@ summary: Kỳ thi diễn ra ngày 6 tháng 12 năm 2026 tại Nhà thi đấu Vi
 
 ## Danh sách Hội đồng Kỹ thuật
 
-1. Ông Nguyễn Văn Bình, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám sát
+1. Nguyễn Văn Bình, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám sát
 2. Nguyễn Thắng Cát Minh, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-3. Bà Châu Tuyết Vân, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+3. Châu Tuyết Vân, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 4. Nguyễn Thiên Phụng, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-5. Ông Trần Quang Thuận, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+5. Trần Quang Thuận, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 6. Lê Văn Thành, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 7. Vũ Đình Hoàng Tùng, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 8. Phan Thanh Phong, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo

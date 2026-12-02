@@ -17,7 +17,7 @@ summary: Kỳ thi diễn ra ngày 8 tháng 11 năm 2026 tại QL14, phường B�
 
 ## Hội đồng Giám khảo
 
-1. Ông Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Thành viên Hội đồng Kỹ thuật VTF – Giám sát
-2. Ông Nguyễn Văn Bình, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
-3. Bà Châu Tuyết Vân, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
+1. Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Thành viên Hội đồng Kỹ thuật VTF – Giám sát
+2. Nguyễn Văn Bình, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
+3. Châu Tuyết Vân, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
 4. Nguyễn Thiên Phụng, 6 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo

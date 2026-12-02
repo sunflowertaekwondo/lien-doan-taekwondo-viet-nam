@@ -25,6 +25,6 @@ summary: Kỳ thi diễn ra ngày 6 tháng 12 năm 2026 tại Trung tâm Huấn 
 ## Danh sách Hội đồng Kỹ thuật
 
 1. Ngô Diệp, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám sát/Giám khảo
-2. Ông Trần Trung Dũng, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+2. Trần Trung Dũng, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 3. Bạch Văn Anh, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 4. Nguyễn Thị Lệ Kim, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo

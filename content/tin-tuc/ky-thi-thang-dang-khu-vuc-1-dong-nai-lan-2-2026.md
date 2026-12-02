@@ -17,8 +17,8 @@ summary: Kỳ thi diễn ra ngày 3 tháng 1 năm 2027 tại Nhà thi đấu Th�
 
 ## Hội đồng Giám khảo
 
-1. Ông Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch Hội đồng Kỹ thuật VTF – Giám sát
-2. Bà Ngô Thị Thùy Dung, 6 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
-3. Ông Nguyễn Văn Bình, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
-4. Ông Nguyễn Hoàng Huy, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
-5. Ông Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
+1. Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch Hội đồng Kỹ thuật VTF – Giám sát
+2. Ngô Thị Thùy Dung, 6 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
+3. Nguyễn Văn Bình, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
+4. Nguyễn Hoàng Huy, 7 đẳng VTF – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
+5. Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Thành viên Hội đồng Kỹ thuật VTF – Giám khảo
