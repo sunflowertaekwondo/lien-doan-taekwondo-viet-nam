@@ -34,11 +34,22 @@ summary: Kỳ thi diễn ra ngày 6 tháng 12 năm 2026 tại CLB Taekwondo Thá
 
 ## Danh sách Hội đồng Kỹ thuật
 
-1. Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch Hội đồng Kỹ thuật – Giám sát
-2. Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-3. Nguyễn Hoàng Huy, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-4. Thiều Trọng Thanh Tâm, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-5. Ngô Thị Thùy Dung, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-6. Trần Tiến Khoa, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-7. Nguyễn Thị Mộng Trinh, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-8. Nguyễn Minh Trí, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+1. Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch/Tổng Thư ký VTF – Giám sát
+2. Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+3. Nguyễn Hoàng Huy, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+4. Thiều Trọng Thanh Tâm, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+5. Nguyễn Minh Trí, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+6. Ngô Thị Thùy Dung, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+7. Võ Dũng Đức, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+8. Nguyễn Thị Mộng Trinh, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+
+## Hoạt động tại kỳ thi
+
+- Lễ Khai mạc kỳ thi
+- Bàn 1: Nội dung thi kỹ thuật 1 đẳng nam
+- Bàn 2: Nội dung thi kỹ thuật 2, 3 đẳng
+- Bàn 3: Nội dung thi kỹ thuật 1 đẳng nữ
+- Bàn 4: Nội dung thi đối luyện, công phá và thể lực 1 đẳng nam
+- Bàn 5: Nội dung thi đối luyện, công phá và thể lực 2, 3 đẳng
+- Bàn 6: Nội dung thi đối luyện, công phá và thể lực 1 đẳng nữ
+- Công bố kết quả kỳ thi online.
