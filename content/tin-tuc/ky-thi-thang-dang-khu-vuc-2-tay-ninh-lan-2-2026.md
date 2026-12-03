@@ -41,3 +41,4 @@ summary: Kỳ thi diễn ra ngày 6 tháng 12 năm 2026 tại CLB Taekwondo Thá
 5. Ngô Thị Thùy Dung, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 6. Trần Tiến Khoa, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
 7. Nguyễn Thị Mộng Trinh, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+8. Nguyễn Minh Trí, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
