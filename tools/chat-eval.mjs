@@ -151,6 +151,15 @@ export const CASES = [
   ['Đội nào vô địch đối kháng đồng đội hỗn hợp?', [DH], 'Vĩnh Long'],
   ['Kết quả quyền cá nhân nữ Đại hội Thể thao toàn quốc', [DH], 'Nguyễn Phan Khánh Hân'],
   ['Bảng tổng sắp huy chương môn Taekwondo Đại hội X', [DH], 'Bảng tổng sắp'],
+  // Hỏi ai vô địch: đoạn kết quả đúng nội dung phải đứng ĐẦU (phần tử thứ 4 = anchor), không bị đoạn trao huy chương / chương trình đè lên
+  ['Ai giành huy chương vàng đối kháng đồng đội nữ tại Đại hội?', [DH], 'Đà Nẵng', 'doi-khang-dong-doi-nu'],
+  ['Đối kháng đồng đội nam đội nào vô địch?', [DH], 'TP. Hồ Chí Minh', 'doi-khang-dong-doi-nam'],
+  ['Đối kháng đồng đội hỗn hợp đội nào giành vàng?', [DH], 'Vĩnh Long', 'doi-khang-dong-doi-hon-hop'],
+  ['Hạng 73kg nữ ai vô địch?', [DH], 'Nguyễn Thị Mỹ Dung', 'doi-khang-nu-73kg'],
+  ['Hạng trên 87kg nam ai vô địch?', [DH], 'Lê Phi Hùng', 'doi-khang-nam-tren-87kg'],
+  ['Ai vô địch quyền cá nhân nam?', [DH], 'Nguyễn Xuân Thành', 'quyen-ca-nhan-nam'],
+  ['Quyền đôi nam nữ ai giành HCV?', [DH], 'Châu Tuyết Vân', 'quyen-doi-nam-nu'],
+  ['quyen dong doi nu don vi nao vo dich?', [DH], 'Lâm Đồng', 'quyen-dong-doi-nu'],
 ];
 
 export function runEval(dist, { k = 5, verbose = false } = {}) {
@@ -158,9 +167,9 @@ export function runEval(dist, { k = 5, verbose = false } = {}) {
   const index = buildIndex(kb);
   const fails = [];
   let hit = 0;
-  for (const [q, pages, must] of CASES) {
+  for (const [q, pages, must, first] of CASES) {
     const top = search(index, q, { k });
-    const ok = top.some(r => pages.includes(r.c.p) && (!must || r.c.t.toLowerCase().includes(must.toLowerCase())));
+    const ok = (!first || top[0]?.c.a === first) && top.some(r => pages.includes(r.c.p) && (!must || r.c.t.toLowerCase().includes(must.toLowerCase())));
     if (ok) hit++; else fails.push(`${q} -> ${top.map(r => r.c.p + '#' + r.c.a).join(' | ')}`);
     if (verbose) console.log(ok ? 'OK  ' : 'FAIL', q, '=>', top.map(r => `${r.c.p}#${r.c.a}(${r.score.toFixed(1)})`).join(' '));
   }

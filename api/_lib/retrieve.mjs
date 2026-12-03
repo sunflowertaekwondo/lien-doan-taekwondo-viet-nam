@@ -37,6 +37,7 @@ const SYN = [
   [/ky niem chuong|vinh danh|tri an|huy chuong/, 'ky niem chuong tri an ton vinh vinh danh'],
   [/quyen han|nhiem vu|chuc nang/, 'quyen han nhiem vu'],
   [/doi tuyen|van dong vien|vdv|tuyen chon/, 'doi tuyen van dong vien tuyen chon'],
+  [/\bha (noi|tinh|giang|nam)\b/, 'ha'],   // "Hà" trong dia danh trung voi tu dem "hả" (nam trong STOP)
   [/bo cuoc|rut lui|\bmuon the\b|cho muon the|ky cuong|nhuong diem|dan xep|truat quyen|\b263\b|cmkt/, 'ky cuong ky luat thi dau bo cuoc rut lui the dai hoi xu ly vi pham van ban giai trinh'],
   // duong vao nha thi dau (video 3 loi vao): "cua" (cua/cua) la tu bo qua; moi nhom di mot loi nen goi y theo nhom de dung tuyen len truoc
   [/\bloi vao\b|\bcua vao\b|\bvao cua\b|\bcong (chinh|phu)\b|\bvao (nha thi dau|khuon vien|khan dai)\b|\b(vao|di) (bang )?(cua|cong|loi|duong)\b/, 'loi vao nha thi dau cong chinh'],
@@ -78,6 +79,55 @@ const INTENT = [
   [/\bdang nhap\b|\btai khoan\b|\bmat khau\b/, /Tên đăng nhập/, 10],
 ];
 
+// Hoi KET QUA mot noi dung thi dau ("ai vo dich", "ai gianh HCV", "doi nao thang"): doan ket qua rat ngan va ghi "HCV" nen thua
+// cac doan huong dan trao thuong / chuong trinh lap lai nhieu chu "huy chuong", "doi khang". Nhan ra noi dung duoc hoi roi day dung doan len dau.
+const ASK_RESULT = /\bket qua\b|\bvo dich\b|\bgianh\b|\bdoat\b|\bhc ?[vbd]\b|\bhuy chuong\b|\b(ai|doi nao|don vi nao|tinh nao|nguoi nao)\b.*\b(thang|nhat)\b/;
+const NOT_RESULT = /\b(quy trinh|thu tu|kich ban|huong dan|nghi thuc|le trao|nguoi trao|ai trao|khu vuc cho|doping|may gio|khi nao|bao gio|ngay nao|lich|to chuc o dau)\b|\btrao\b.*\blinh vat\b|\bgiai\b.{0,25}\bvo dich\b|\b202[7-9]\b/;
+const FOLLOW_UP = /^(con|the con|vay con|the|vay)\b|\bthi sao\b/;
+const RESULT_BOOST = 40;
+
+// dac diem cua mot noi dung thi, doc tu cau hoi hoac tu tieu de doan ket qua
+function eventOf(text) {
+  // "năm" bo dau thanh "nam": loai truoc khi xet gioi tinh
+  const f = fold(String(text).normalize('NFC').toLowerCase().replace(/năm/g, ' ').replace(/việt nam|viet nam/g, ' ').replace(/\bnam (20\d\d|nay|ngoai|sau|truoc)\b/g, ' '));
+  const e = {};
+  const w = /(tren ?|\+ ?)?\b(\d{2}) ?kg\b/.exec(f) || /\bhang(?: can)? (tren ?|\+ ?)?(\d{2})\b/.exec(f);
+  if (w) { e.kg = w[2]; if (w[1]) e.over = true; else if (/\bduoi\b|-\d{2} ?kg/.test(f)) e.over = false; }
+  if (/\bquyen\b|\bp[ou]+msae\b/.test(f)) e.kind = 'quyen';
+  else if (w || /\bdoi khang\b|\bkyorugi\b/.test(f)) e.kind = 'doikhang';
+  if (/\bhon hop\b/.test(f)) { e.team = 'namnu'; e.mixed = true; }
+  else if (/\bnam nu\b/.test(f)) e.team = 'namnu';
+  else if (/\bdong doi\b|\bteam\b|\bdoi (nam|nu)\b/.test(f)) e.team = 'team';
+  else if (/\bca nhan\b/.test(f)) e.team = 'solo';
+  const nu = /\bnu\b/.test(f), nam = /\bnam\b/.test(f);
+  if (e.team !== 'namnu' && nu !== nam) e.gender = nu ? 'nu' : 'nam';
+  return e;
+}
+
+// noi dung dang duoc hoi ket qua (gom ca cau hoi tiep kieu "con dong doi nam thi sao?"); null neu khong phai
+function resultAsk(question, history) {
+  let ask = null;
+  for (const q of [...history.filter(m => m.role === 'user').map(m => m.content).slice(-3), question]) {
+    const f = fold(q), e = eventOf(q), follow = FOLLOW_UP.test(f) || tokens(q).length <= 3;
+    if (NOT_RESULT.test(f)) ask = null;
+    else if (!follow) ask = ASK_RESULT.test(f) ? e : null;
+    else if (ask && Object.keys(e).length) {
+      const keep = { ...ask };
+      if (e.kg || e.team || e.kind === 'quyen') { delete keep.kg; delete keep.over; delete keep.team; delete keep.mixed; }
+      if (e.team === 'namnu') delete keep.gender;
+      ask = { ...keep, ...e };
+    } else ask = ASK_RESULT.test(f) ? e : null;
+  }
+  return ask && (ask.kg || ask.team || (ask.kind && ask.gender)) ? ask : null;
+}
+
+function sameEvent(ask, ev) {
+  if (['kind', 'gender', 'kg'].some(k => ask[k] !== undefined && ask[k] !== ev[k])) return false;
+  if (ask.over !== undefined && ask.over !== ev.over) return false;
+  // "dong doi" khong noi nam hay nu thi gom ca dong doi hon hop
+  return ask.team === undefined || ask.team === ev.team || (ask.team === 'team' && !ask.gender && ev.mixed === true);
+}
+
 export function buildIndex(kb) {
   const docs = kb.chunks.map(c => {
     const body = tokens(c.t), head = tokens(`${c.pt} ${c.h}`);
@@ -85,7 +135,8 @@ export function buildIndex(kb) {
     for (const t of body) tf.set(t, (tf.get(t) || 0) + 1);
     for (const t of head) tf.set(t, (tf.get(t) || 0) + 3);   // tieu de trang/muc co trong so cao
     const dieu = new Set([...c.t.matchAll(/(?:^|\n)Điều (\d+)\./g)].map(m => m[1]));   // cac "Điều N." co dong tieu de trong doan
-    return { c, tf, dieu, len: body.length + head.length * 3, flat: ' ' + [...head, ...body].join(' ') + ' ' };
+    const ev = c.t.includes('Huy chương |') ? eventOf(c.h) : null;   // doan co bang huy chuong cua mot noi dung thi
+    return { c, tf, dieu, ev, len: body.length + head.length * 3, flat: ' ' + [...head, ...body].join(' ') + ' ' };
   });
   const df = new Map();
   for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
@@ -119,6 +170,7 @@ export function search(index, question, { k = 6, history = [] } = {}) {
   for (const m of fq.matchAll(/\b(\d{1,2})\s*[\/.-]\s*(\d{1,2})\b/g)) dates.add(`${+m[1]}/${+m[2]}`);
   for (const m of fq.matchAll(/\bngay\s*(\d{1,2})\s*thang\s*(\d{1,2})\b/g)) dates.add(`${+m[1]}/${+m[2]}`);
   const dateRes = [...dates].map(d => { const [dd, mm] = d.split('/'); return new RegExp(`(?<!\\d)0?${dd}\\s*/\\s*0?${mm}(?!\\d)|ngày 0?${dd} tháng 0?${mm}(?!\\d)`); });
+  const result = resultAsk(question, history);
   const k1 = 1.4, b = 0.75;
   const scored = [];
   for (const d of index.docs) {
@@ -134,6 +186,7 @@ export function search(index, question, { k = 6, history = [] } = {}) {
     if (dm && d.dieu.has(dm[1])) s += 25;
     if (s > 0 && dateRes.length && dateRes.some(re => re.test(d.c.t))) s += 8;
     if (s > 0) for (const [qre, dre, w] of INTENT) if (qre.test(fq) && dre.test(d.c.t)) s += w;
+    if (result && d.ev && sameEvent(result, d.ev)) s += RESULT_BOOST;
     if (s > 0) scored.push({ c: d.c, score: s });
   }
   scored.sort((x, y) => y.score - x.score);
