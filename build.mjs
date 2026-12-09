@@ -1562,7 +1562,7 @@ fs.writeFileSync(path.join(DIST, '.nojekyll'), '', 'utf8');
 }
 
 // ban dung cho khoahlv.tkdai.vn: thay trang chu bang trang khoa HLV (sau khi da dung xong co so kien thuc LinhKate)
-// lien ket <a href="/..."> (menu, Trang chu, chan trang) tro ve tkdai.vn; tep tinh (css, js, anh, font) van lay tai cho
-if (KHOA_HLV_SITE) fs.writeFileSync(path.join(DIST, 'index.html'), fs.readFileSync(path.join(DIST, 'khoa-hlv-2026.html'), 'utf8').replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, '$1https://tkdai.vn/'), 'utf8');
+// lien ket <a href="/..."> (menu, Trang chu, chan trang) tro ve tkdai.vn; tep tinh (css, js, anh, font) van lay tai cho; tro ly LinhKate goi may chu tkdai.vn (CORS trong api/chat.js)
+if (KHOA_HLV_SITE) fs.writeFileSync(path.join(DIST, 'index.html'), fs.readFileSync(path.join(DIST, 'khoa-hlv-2026.html'), 'utf8').replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, '$1https://tkdai.vn/').replace(`src="/${CHAT_FILE}" data-base=""`, `src="/${CHAT_FILE}" data-base="https://tkdai.vn"`), 'utf8');
 
 console.log(JSON.stringify({ out: path.relative(HERE, DIST) || '.', base: BASE || '/', siteUrl: SITE_URL, hash: HASH, pages: built.map(b => b.path), news: news.length }, null, 1));

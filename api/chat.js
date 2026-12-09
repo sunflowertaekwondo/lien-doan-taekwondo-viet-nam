@@ -9,6 +9,8 @@ import { allowedFacts, guardAnswer, snapToCanon } from './_lib/guard.mjs';
 import { plain, clip, tokens } from './_lib/text.mjs';
 
 const ORIGIN_OK = /^https?:\/\/(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|(www\.|khoahlv\.)?tkdai\.vn|lien-doan-taekwondo-viet-nam[a-z0-9-]*\.vercel\.app)$/i;
+// trang khoahlv.tkdai.vn (du an Vercel rieng, khong co khoa API) goi thang /api/chat cua tkdai.vn: chi ten mien nay duoc CORS
+const CORS_OK = /^https:\/\/khoahlv\.tkdai\.vn$/i;
 const HOST_OK = /^(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|(www\.|khoahlv\.)?tkdai\.vn|[a-z0-9-]+\.vercel\.app)$/i;
 const num = (v, d) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : d; };
 const cfg = env => ({
@@ -90,6 +92,13 @@ export function createHandler(deps = {}) {
     const c = cfg(env);
     const origin = req.headers.origin;
     if (origin && !ORIGIN_OK.test(origin)) return send(403, { ok: false, code: 'origin', answer: SAY.origin });
+    if (origin && CORS_OK.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Max-Age', '86400');
+      return res.status(204).end();
+    }
     const paused = now() < pausedUntil;
     if (req.method === 'GET') {
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
