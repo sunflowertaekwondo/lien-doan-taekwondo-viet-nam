@@ -82,11 +82,10 @@ const srcUrl = c => c.p + (c.a ? '#' + c.a : '');
 const textOf = r => { let t = r?.choices?.[0]?.message?.content; if (Array.isArray(t)) t = t.map(p => (typeof p === 'string' ? p : p?.text || '')).join(''); return typeof t === 'string' ? t : ''; };
 // Kira dung vi het gioi han token (finish_reason "length"): cau tra loi bi cat ngang. Khong co ly do dung thi coi la bi cat khi
 // da dung het so token, hoac khi thieu dong NGUON (luon o cuoi) va dung giua chung mot cau.
-const isCut = (data, text, maxTok) => {
-  const f = String(data?.choices?.[0]?.finish_reason ?? '').toLowerCase();
-  if (f) return f === 'length' || f === 'max_tokens';
-  return Number(data?.usage?.completion_tokens) >= maxTok || (!parseAnswer(plain(text)).hasLine && !/[.!?…)\]"'”»*_ạ]\s*$/.test(text));
-};
+const finishOf = data => String(data?.choices?.[0]?.finish_reason ?? '').toLowerCase();
+const hitLimit = (data, maxTok) => { const f = finishOf(data); return f ? f === 'length' || f === 'max_tokens' : Number(data?.usage?.completion_tokens) >= maxTok; };
+const isCut = (data, text, maxTok) => hitLimit(data, maxTok) || (!finishOf(data) && !parseAnswer(plain(text)).hasLine && !/[.!?…)\]"'”»*_ạ]\s*$/.test(text));
+const whyStop = (data, maxTok) => `finish=${finishOf(data) || '-'}, ${data?.usage?.completion_tokens ?? '?'}/${maxTok} token`;   // ghi log de chan doan
 const MORE = '\n\nAnh/chị xem đầy đủ thông tin ở các liên kết bên dưới ạ.';   // noi them khi phai cat bot phan cuoi bi cut
 
 export function createHandler(deps = {}) {
@@ -169,12 +168,18 @@ export function createHandler(deps = {}) {
             continue;
           }
           const text = textOf(data).trim();
-          if (!text) { console.error(`chat: Kira tra noi dung rong (lan ${attempt}, ${model})`); lastErr = { status: 'empty' }; continue; }
+          if (!text) {
+            console.error(`chat: Kira tra noi dung rong (lan ${attempt}, ${model}, ${whyStop(data, tokens)})`);
+            lastErr = { status: 'empty' };
+            // het token ngay khi mo hinh con dang "suy nghi" (chua viet chu nao): hoi lai chinh mo hinh nay voi gioi han gap doi
+            if (hitLimit(data, tokens)) { sticky = model; tokens = Math.min(tokens * 2, Math.max(4096, c.maxTokens)); }
+            continue;
+          }
           // bi cat sau khi da viet xong dong NGUON thi phan tra loi van tron ven
           if (!isCut(data, text, tokens) || parseAnswer(plain(text)).hasLine) { raw = text; usedModel = model; continue; }
           // het gioi han token giua cau tra loi: giu ban cat gon, hoi lai chinh mo hinh nay voi gioi han gap doi
           const kept = trimToSentence(text);
-          console.error(`chat: Kira cat ngang cau tra loi vi het ${tokens} token (lan ${attempt}, ${model}), giu ${kept.length}/${text.length} ky tu`);
+          console.error(`chat: Kira cat ngang cau tra loi (lan ${attempt}, ${model}, ${whyStop(data, tokens)}), giu ${kept.length}/${text.length} ky tu`);
           if (kept.length >= 20 && kept.length > (best?.text.length || 0)) best = { text: kept, model };
           sticky = model; tokens = Math.min(tokens * 2, Math.max(4096, c.maxTokens));
           lastErr = { status: 'length' };

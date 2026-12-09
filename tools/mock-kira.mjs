@@ -33,6 +33,8 @@ export function startMockKira(port = 0) {
       // "CATHET" bi cat ngay cau dau (khong con gi dung duoc); "CATNGUON" bi cat sau dong NGUON; "CATKHONGLYDO" bi cat ma khong bao finish_reason
       const cutReply = (content, finish = 'length') => json(200, { id: 'mock', object: 'chat.completion', model: body.model, choices: [{ index: 0, message: { role: 'assistant', content }, ...(finish ? { finish_reason: finish } : {}) }], usage: { prompt_tokens: 10, completion_tokens: body.max_tokens, total_tokens: 10 + body.max_tokens } });
       const HAN = 'Dạ, hạn chót đăng ký online là 23:00 ngày 17/12/2026 ạ. Sau đó, anh/chị cần hoàn tất';
+      // "RONGHETTOKEN": mo hinh "suy nghi" het token, noi dung rong (finish_reason "length") khi max_tokens < 2000
+      if (/RONGHETTOKEN/.test(q)) return body.max_tokens < 2000 ? cutReply('') : json(200, { choices: [{ message: { role: 'assistant', content: HAN + ' hồ sơ và đóng tiền trước 12:00 ngày 18/12/2026.\nNGUỒN: 1' }, finish_reason: 'stop' }] });
       if (/CATNGANG/.test(q)) return body.max_tokens < 2000 ? cutReply(HAN) : json(200, { choices: [{ message: { role: 'assistant', content: HAN + ' hồ sơ và đóng tiền trước 12:00 ngày 18/12/2026.\nNGUỒN: 1' }, finish_reason: 'stop' }] });
       if (/CATMAI/.test(q)) return cutReply('Dạ, thông tin khóa học như sau:\n- **Hạn đăng ký**: 23:00 ngày 17/12/2026.\n- **Hồ sơ**: nộp trước 12:00 ngày 18/12/2026\n- **Lệ phí**: theo thông b');
       if (/CATHET/.test(q)) return cutReply('Dạ, hạn chót là 23:00 ngày 17 tháng 12 năm 202');

@@ -111,6 +111,10 @@ export async function runApiTests({ dist = 'dist' } = {}) {
     const cn = mock.calls.slice(bc);
     t('Bị cắt vì hết token (finish_reason "length") → hỏi lại cùng mô hình với giới hạn gấp đôi, trả câu trả lời trọn vẹn', r.code === 200 && cn.length === 2 && cn[1].max_tokens === cn[0].max_tokens * 2 && cn[1].model === cn[0].model && /18\/12\/2026\.$/.test(r.body.answer) && !r.body.cut, `${r.code} calls=${cn.length} tokens=${cn.map(x => x.max_tokens)} …${r.body.answer?.slice(-40)}`);
     bc = mock.calls.length;
+    r = await ask(h, `${HLV} RONGHETTOKEN`);
+    const rh = mock.calls.slice(bc);
+    t('Nội dung rỗng vì "suy nghĩ" hết token (finish_reason "length") → hỏi lại cùng mô hình với giới hạn gấp đôi', r.code === 200 && rh.length === 2 && rh[1].model === rh[0].model && rh[1].max_tokens === rh[0].max_tokens * 2 && /18\/12\/2026\.$/.test(r.body.answer), `${r.code} calls=${rh.length} ${rh.map(x => x.model + ':' + x.max_tokens)}`);
+    bc = mock.calls.length;
     r = await ask(h, `${HLV} CATMAI`);
     t('Lần nào cũng bị cắt → bỏ phần câu dở dang, giữ các dòng trọn vẹn, kèm lời mời xem liên kết bên dưới', r.code === 200 && r.body.cut === true && /Hồ sơ\*\*: nộp trước 12:00 ngày 18\/12\/2026/.test(r.body.answer) && !/thông b|Lệ phí/.test(r.body.answer) && /liên kết bên dưới ạ\.$/.test(r.body.answer) && r.body.sources?.length > 0 && mock.calls.length - bc === 3, `calls=${mock.calls.length - bc} ${JSON.stringify(r.body.answer)}`);
     r = await ask(h, `${HLV} CATHET`);
