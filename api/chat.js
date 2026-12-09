@@ -101,7 +101,8 @@ export function createHandler(deps = {}) {
     const c = cfg(env);
     const origin = req.headers.origin;
     if (origin && !ORIGIN_OK.test(origin)) return send(403, { ok: false, code: 'origin', answer: SAY.origin });
-    if (origin && CORS_OK.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
+    res.setHeader('Vary', 'Origin');   // CDN luu tam GET rieng theo trang goi (tkdai.vn / khoahlv.tkdai.vn), khong dua nham ban thieu CORS
+    if (origin && CORS_OK.test(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
     if (req.method === 'OPTIONS') {
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
