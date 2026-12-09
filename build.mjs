@@ -1069,7 +1069,7 @@ const checkInTable = () => {
         <div class="kh-links">${['dsKhoaHlv', 'dsHdkt', 'thi'].map(linkCard).join('')}</div>`, '', 'alt'),
       sec('lich-hoat-dong', 'Lịch hoạt động', `<p class="lv-where">${icon('pin')}<span><strong>${esc(K.diaDiem.ten)}</strong> (${esc(K.diaDiem.diaChi)})</span></p>
         <div class="kh-days">${K.lich.map(d => `<article class="kh-day" id="lich-${d.ngay.slice(8, 10)}-${d.ngay.slice(5, 7)}">
-          <h3 class="kh-day-h"><b>${viDate(d.ngay).slice(0, 5)}</b> <span>${d.ngay.slice(0, 4)}</span> <em>${esc(d.nhom)}</em></h3>
+          <h3 class="kh-day-h"><b>${viDate(d.ngay).slice(0, 5)}</b> <span>${thu(d.ngay)}</span> <em>${esc(d.nhom)}</em></h3>
           <ol class="kh-ssl">${d.dong.map(khDong).join('')}</ol>
         </article>`).join('')}</div>`),
       sec('noi-dung-khoa-hoc', 'Nội dung khóa học', `<div class="grid g2 kh-nd2">

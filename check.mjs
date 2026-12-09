@@ -435,7 +435,12 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   const extOk = urls.every(u => r.ext.some(a => a.href === u)) && r.ext.every(a => urls.includes(a.href) && a.blank && /noopener/.test(a.rel))
     && urls.every(u => /^https:\/\/tkdvn1996\.net\/(dangky\/khoahoc|khoahoc\?id=1[01]|thi)$/.test(u));
   const honor = /(^|[\s(,;])(Ông|Bà|Cô|Thầy) [A-ZĐÂÊÔƠƯ]/.test(r.text);
-  const noWeekday = !/(Thứ [2-7]|Thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|CN|Chủ nhật)/.test(r.dayHeads);
+  // thu trong tuan tinh tu ngay (van ban goc ghi thu theo lich nam 2025: 19/12/2026 la Thu Bay, khong phai Thu 6)
+  const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const thuOf = iso => THU[new Date(iso + 'T00:00:00Z').getUTCDay()];
+  const heads = r.dayHeads.split(' | ');
+  const weekdayOk = thuOf('2026-12-19') === 'Thứ Bảy' && heads.length === K.lich.length
+    && K.lich.every((d, i) => heads[i].startsWith(`${d.ngay.slice(8, 10)}/${d.ngay.slice(5, 7)} ${thuOf(d.ngay)} `));
   const countOk = r.counts.length >= 3 && r.counts.every(c => !c.hidden && /^(Còn \d+ ngày|Hạn chót: (ngày mai|hôm nay)|Đã hết hạn)$/.test(c.t));
   // khoahlv.tkdai.vn la du an Vercel rieng (KHOA_HLV_SITE=1); vercel.json KHONG duoc chuyen huong ten mien nay sang tkdai.vn
   const redirOk = !JSON.stringify(VJ).includes(K.tenMien);
@@ -444,9 +449,9 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   const photosOk = photosMatch && (await Promise.all(r.photos.map(async p => (await page.request.get(BASE + p.src)).ok()))).every(Boolean);
   for (const t of [HA.tieuDe, HA.moTa.replace(/\s*\(bấm vào hình để xem cỡ lớn\)\.?$/, ''), HA.tieuBieu.chuThich, ...HA.thuVien.map(h => h.chuThich)]) if (!r.text.includes(t)) missing.push(t);
   const ok = photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
-    && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && noWeekday && !honor && redirOk && missing.length === 0;
-  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch (không ghi thứ), không có Ông/Bà, ảnh khóa trước, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
-    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, noWeekday, honor, redirOk }));
+    && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && weekdayOk && !honor && redirOk && missing.length === 0;
+  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch đúng thứ theo lịch 2026, không có Ông/Bà, ảnh khóa trước, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
+    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, weekdayOk, honor, redirOk }));
   await ctx.close();
 }
 
