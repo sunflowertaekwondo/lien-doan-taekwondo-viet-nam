@@ -488,6 +488,11 @@ const thu = iso => THU[new Date(iso + 'T00:00:00Z').getUTCDay()];
 const extA = (href, label, cls = 'btn btn-red') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label} ${icon('external')}</a>`;
 const dhRange = `${viDate(DH.batDau).slice(0, 5)}–${viDate(DH.ketThuc)}`;
 const dhLive = BUILD_DATE <= DH.ketThuc; // het Dai hoi thi bo bang thong bao o trang chu
+// khoa dao tao, boi duong HLV toan quoc 2026 (data/khoa-hlv-2026.json): bang thong bao o trang chu + the nhac o Lich thi dau, tu an sau ngay ket thuc
+const KHN = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'khoa-hlv-2026.json'), 'utf8'));
+const KH_PATH = '/khoa-hlv-2026';
+const khLive = BUILD_DATE <= KHN.ketThuc;
+const khRangeTop = `${viDate(KHN.batDau).slice(0, 5)}–${viDate(KHN.ketThuc)}`;
 const pdfCard = (href, title, sub) => docCard(href, title, sub);
 const mb = kb => `${Math.round(kb / 100) / 10} MB`;
 // van ban Dai hoi theo thu tu ban hanh - dung o trang Dai hoi (Tai lieu) va trang Van ban phap ly
@@ -599,6 +604,11 @@ const purposes = [
     </section>`,
     // nen cac muc xen ke trang/xam tu dong (muc Tin moi chi co khi da dang tin)
     body: [
+      khLive && (c => sec('khoa-hlv', 'Khóa đào tạo, bồi dưỡng HLV toàn quốc 2026', `<div class="dh-banner" data-end="${KHN.ketThuc}T23:59:59+07:00">
+          <div class="dh-date"><b>${khRangeTop}</b><span>Khóa HLV toàn quốc</span></div>
+          <div class="dh-text"><p><strong>${esc(KHN.diaDiem.ten)}</strong><br>${esc(KHN.diaDiem.diaChi)}</p><p>${esc(KHN.tieuDePhu)}.</p><p>Hạn đăng ký online: ${esc(KHN.dangKy.buoc[0].hanChu)}; hoàn tất hồ sơ, đóng tiền trước ${esc(KHN.dangKy.buoc[1].hanChu)}.</p></div>
+          <div class="btns"><a class="btn btn-red" href="${KH_PATH}">Xem thông tin khóa học ${icon('arrow-right')}</a></div>
+        </div>`, '', c)),
       dhLive && (c => sec('dai-hoi', `${DH.tenNgan} – ${DH.batDau.slice(0, 4)}`, `<div class="dh-banner" data-end="${DH.ketThuc}T23:59:59+07:00">
           <div class="dh-date"><b>${dhRange}</b><span>Môn ${esc(DH.mon)}</span></div>
           <div class="dh-text"><p><strong>${esc(DH.diaDiemTen)}</strong><br>${esc(DH.diaChi)}</p><p>Check-in: ${esc(DH.checkIn.gio)}. Hạn đăng ký khung giờ check-in và email schema: ${esc(DH.schema.hanChotChu)}.</p><p>Quan trọng: đọc <a href="${DH_PATH}#phong-chong-doping">Sổ tay phòng chống doping</a> trước khi đến Đại hội.</p><p>Đường vào nhà thi đấu: xem <a href="${DH_PATH}#loi-vao-nha-thi-dau">hướng dẫn 3 lối vào</a> (video và bản đồ).</p><p>Lễ Khai mạc ngày ${viDate(DH.leKhaiMac.ngay)}: xem <a href="${DH_PATH}#le-khai-mac">lịch trình, chỗ ngồi và sơ đồ khu vực</a>.</p></div>
@@ -651,7 +661,9 @@ const purposes = [
         ? `Lịch giải đấu, kỳ thi và khóa đào tạo của Taekwondo Việt Nam năm ${l.nam}, kèm các giải quốc tế lớn ở nước ngoài. Các giải tổ chức tại Việt Nam theo Công văn số ${nw(l.nguon.so)} của Liên đoàn gửi ${esc(l.nguon.kinhGui)}.`
         : `Lịch thi đấu các giải Taekwondo quốc gia và quốc tế năm ${l.nam} Liên đoàn báo cáo ${esc(l.nguon.kinhGui)}, đề nghị tổng hợp vào Hệ thống giải thi đấu thể thao năm ${l.nam}.`);
       // Dai hoi 2026 dien ra truoc lich 2027 -> dat len dau; het Dai hoi thi chuyen xuong cuoi
-      return tabs + parts.map((l, i) => (l === 'dh'
+      const khPromo = khLive ? `
+    <div class="container kh-promo"><a class="dp-callout km-callout" href="${KH_PATH}" data-end="${KHN.ketThuc}T23:59:59+07:00">${icon('calendar')}<span><strong>Sắp diễn ra: Khóa đào tạo, bồi dưỡng HLV toàn quốc 2026 (${khRangeTop})</strong><span class="dp-co-t">${esc(KHN.tieuDePhu)}. Hạn đăng ký online: ${esc(KHN.dangKy.buoc[0].hanChu)}.</span></span>${icon('arrow-right')}</a></div>` : '';
+      return khPromo + tabs + parts.map((l, i) => (l === 'dh'
         ? sec(`nam-${nam(l)}`, `Năm ${nam(l)}`, lich2026(), 'Đại hội Thể thao toàn quốc và các giải địa phương có môn Taekwondo. Mỗi giải ghi nguồn văn bản; bấm "Xem schema thi đấu" để xem sơ đồ thi đấu của giải.', i % 2 ? 'alt' : '')
         : sec(`nam-${l.nam}`, `Năm ${l.nam}${duKien(l) ? ' (dự kiến)' : ''}`, lichNam(l), lead(l), i % 2 ? 'alt' : ''))).join('');
     })(),
@@ -1005,7 +1017,7 @@ const checkInTable = () => {
     hero: `    <section class="page-hero kh-hero">
       <div class="container">
         <nav class="crumbs" aria-label="Vị trí"><a href="/">Trang chủ</a>${crumbs.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`).join('')}</nav>
-        <div class="kh-badge" aria-hidden="true"><b>30</b><span>năm<br>1996 – 2026</span></div>
+        <span class="kh-emblem"><img src="/img/vtf-30-nam-bieu-trung.webp" width="640" height="557" alt="Biểu trưng kỷ niệm 30 năm Liên đoàn Taekwondo Việt Nam (1996 – 2026)"></span>
         <p class="kh-eyebrow">${esc(K.kyNiem)}</p>
         <h1>${esc(K.tieuDe)}</h1>
         <p class="lead">${esc(K.tieuDePhu)}</p>

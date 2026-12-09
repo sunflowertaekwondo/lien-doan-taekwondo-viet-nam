@@ -418,9 +418,12 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
       days: [...document.querySelectorAll('.kh-day')].map(x => x.id),
       photos: [...document.querySelectorAll('main .kh-photo img, main .kh-gal-i img')].map(i => ({ src: i.getAttribute('src'), altLen: i.alt.length, w: i.getAttribute('width'), h: i.getAttribute('height') })),
       dayHeads: [...document.querySelectorAll('.kh-day-h')].map(flat).join(' | '),
+      emblem: (() => { const i = document.querySelector('.kh-hero .kh-emblem img'); return i ? { src: i.getAttribute('src'), altLen: i.alt.length } : null; })(),
       text: flat(document.querySelector('main')),
     };
   });
+  // bieu trung ky niem 30 nam (tu tep PDF goc 'logo 30Y.pdf' cua nguoi quan tri) o phan dau trang
+  const emblemOk = Boolean(r.emblem) && r.emblem.src === '/img/vtf-30-nam-bieu-trung.webp' && r.emblem.altLen > 30 && (await page.request.get(BASE + r.emblem.src)).ok();
   const norm = t => String(t).replace(/\s+/g, ' ').trim();
   const nd = x => typeof x === 'string' ? [x] : [x.t, ...x.y];
   const want = [K.tieuDe, K.tieuDePhu, K.kyNiem, K.thoiGian, K.diaDiem.ten, K.diaDiem.diaChi, ...K.doiTuong, ...K.dieuKienChung,
@@ -448,10 +451,15 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   const photosMatch = r.photos.length === photoWant.length && photoWant.every((h, i) => r.photos[i].src === `/img/${h.file}.webp` && r.photos[i].altLen > 60 && r.photos[i].w === String(h.w) && r.photos[i].h === String(h.h));
   const photosOk = photosMatch && (await Promise.all(r.photos.map(async p => (await page.request.get(BASE + p.src)).ok()))).every(Boolean);
   for (const t of [HA.tieuDe, HA.moTa.replace(/\s*\(bấm vào hình để xem cỡ lớn\)\.?$/, ''), HA.tieuBieu.chuThich, ...HA.thuVien.map(h => h.chuThich)]) if (!r.text.includes(t)) missing.push(t);
-  const ok = photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
+  // lien ket toi trang khoa HLV tu trang chu va Lich thi dau (chi khi khoa hoc chua ket thuc theo gio Viet Nam)
+  const homeHtml = await (await page.request.get(BASE + '/')).text(), lichHtml = await (await page.request.get(BASE + '/lich-thi-dau')).text();
+  const vnToday = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+  const khHref = /href="[^"]*\/khoa-hlv-2026"/;
+  const khLinksOk = vnToday > K.ketThuc || (khHref.test(homeHtml) && khHref.test(lichHtml));
+  const ok = emblemOk && khLinksOk && photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
     && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && weekdayOk && !honor && redirOk && missing.length === 0;
-  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch đúng thứ theo lịch 2026, không có Ông/Bà, ảnh khóa trước, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
-    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, weekdayOk, honor, redirOk }));
+  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch đúng thứ theo lịch 2026, không có Ông/Bà, ảnh khóa trước, có liên kết từ trang chủ và Lịch thi đấu, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
+    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ emblemOk, khLinksOk, photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, weekdayOk, honor, redirOk }));
   await ctx.close();
 }
 

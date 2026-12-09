@@ -1172,9 +1172,8 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 .kh-hero h1 { max-width: 22ch; font-size: clamp(28px, 4.6vw, 58px); line-height: 1.12; }
 .kh-hero .lead { max-width: 62ch; font-size: var(--fs-lg); }
 .kh-eyebrow { display: inline-block; margin: 0 0 var(--sp-3); padding: 6px 14px; border-radius: var(--r-pill); background: rgba(244, 180, 0, .16); border: 1px solid rgba(244, 180, 0, .5); color: #ffd75e; font-size: var(--fs-sm); font-weight: 700; letter-spacing: .02em; }
-.kh-badge { position: absolute; right: var(--sp-6); top: var(--sp-16); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 168px; height: 168px; border-radius: 50%; border: 3px solid rgba(244, 180, 0, .7); box-shadow: 0 0 0 14px rgba(244, 180, 0, .08), 0 0 0 30px rgba(244, 180, 0, .04); color: #ffd75e; text-align: center; }
-.kh-badge b { font-size: 64px; font-weight: 900; line-height: .95; }
-.kh-badge span { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffe9a8; }
+.kh-emblem { position: absolute; right: var(--sp-6); top: var(--sp-10); display: grid; place-items: center; width: 290px; height: 290px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0 62%, #f3f5fb 100%); border: 6px solid #f4b400; box-shadow: 0 0 0 10px rgba(244, 180, 0, .18), 0 18px 40px rgba(0, 0, 0, .4); }
+.kh-emblem img { display: block; width: 80%; height: auto; }
 .kh-facts { list-style: none; margin: var(--sp-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-3); }
 .kh-facts li { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); max-width: 560px; }
 .kh-facts .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: #ffd75e; }
@@ -1274,7 +1273,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 .kh-doc-ev { margin: 0 0 var(--sp-4) var(--sp-6); font-weight: 700; color: var(--heading); }
 .kh-sign { text-align: right; color: var(--heading) !important; }
 @media (max-width: 1023px) {
-  .kh-badge { display: none; }
+  .kh-emblem { position: static; width: 150px; height: 150px; margin: 0 0 var(--sp-4); border-width: 4px; box-shadow: 0 0 0 6px rgba(244, 180, 0, .18), 0 10px 24px rgba(0, 0, 0, .35); }
   .kh-events { grid-template-columns: minmax(0, 1fr); }
   .kh-days, .kh-steps { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1307,3 +1306,6 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 @media (max-width: 720px) { .kh-gal { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .kh-gal-i img { transition: none; } }
 @media print { .kh-gal-i, .kh-photo { break-inside: avoid; } }
+/* the nhac khoa HLV o dau trang Lich thi dau (tu an sau ngay ket thuc) */
+.kh-promo { padding-top: var(--sp-6); }
+.kh-promo .dp-callout { margin-bottom: var(--sp-2); }
