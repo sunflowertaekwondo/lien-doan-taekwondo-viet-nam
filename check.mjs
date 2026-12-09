@@ -409,13 +409,14 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
     const secs = [...document.querySelectorAll('main section[id]')].map(x => x.id);
     return {
       h1: flat(document.querySelector('h1')),
-      tabsOk: tabs.length === 8 && secs.filter(s => tabs.includes(s)).join(',') === tabs.join(','),
+      tabsOk: tabs.length === 9 && secs.filter(s => tabs.includes(s)).join(',') === tabs.join(','),
       events: document.querySelectorAll('.kh-ev').length,
       ext: [...document.querySelectorAll('main a[href^="https://tkdvn1996.net/"]')].map(a => ({ href: a.getAttribute('href'), blank: a.target === '_blank', rel: a.rel })),
       lops: [...document.querySelectorAll('.kh-lop')].map(x => x.id),
       fees: [...document.querySelectorAll('.kh-fee tbody tr')].length,
       counts: [...document.querySelectorAll('.kh-count')].map(x => ({ han: x.dataset.han, t: x.textContent.trim(), hidden: x.hidden })),
       days: [...document.querySelectorAll('.kh-day')].map(x => x.id),
+      photos: [...document.querySelectorAll('main .kh-photo img, main .kh-gal-i img')].map(i => ({ src: i.getAttribute('src'), altLen: i.alt.length, w: i.getAttribute('width'), h: i.getAttribute('height') })),
       dayHeads: [...document.querySelectorAll('.kh-day-h')].map(flat).join(' | '),
       text: flat(document.querySelector('main')),
     };
@@ -436,12 +437,16 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   const honor = /(^|[\s(,;])(Ông|Bà|Cô|Thầy) [A-ZĐÂÊÔƠƯ]/.test(r.text);
   const noWeekday = !/(Thứ [2-7]|Thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|CN|Chủ nhật)/.test(r.dayHeads);
   const countOk = r.counts.length >= 3 && r.counts.every(c => !c.hidden && /^(Còn \d+ ngày|Hạn chót: (ngày mai|hôm nay)|Đã hết hạn)$/.test(c.t));
-  const redirect = (VJ.redirects || []).find(x => (x.has || []).some(h => h.type === 'host' && h.value === K.tenMien));
-  const redirOk = Boolean(redirect) && redirect.destination === 'https://tkdai.vn/khoa-hlv-2026' && redirect.permanent === false && redirect.source === '/:path(.*)';
-  const ok = r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
+  // khoahlv.tkdai.vn la du an Vercel rieng (KHOA_HLV_SITE=1); vercel.json KHONG duoc chuyen huong ten mien nay sang tkdai.vn
+  const redirOk = !JSON.stringify(VJ).includes(K.tenMien);
+  const HA = K.hinhAnh, photoWant = [HA.tieuBieu, ...HA.thuVien];
+  const photosMatch = r.photos.length === photoWant.length && photoWant.every((h, i) => r.photos[i].src === `/img/${h.file}.webp` && r.photos[i].altLen > 60 && r.photos[i].w === String(h.w) && r.photos[i].h === String(h.h));
+  const photosOk = photosMatch && (await Promise.all(r.photos.map(async p => (await page.request.get(BASE + p.src)).ok()))).every(Boolean);
+  for (const t of [HA.tieuDe, HA.moTa.replace(/\s*\(bấm vào hình để xem cỡ lớn\)\.?$/, ''), HA.tieuBieu.chuThich, ...HA.thuVien.map(h => h.chuThich)]) if (!r.text.includes(t)) missing.push(t);
+  const ok = photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
     && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && noWeekday && !honor && redirOk && missing.length === 0;
-  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch (không ghi thứ), không có Ông/Bà, khoahlv.tkdai.vn chuyển hướng tới trang', ok,
-    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, noWeekday, honor, redirOk }));
+  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch (không ghi thứ), không có Ông/Bà, ảnh khóa trước, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
+    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, noWeekday, honor, redirOk }));
   await ctx.close();
 }
 

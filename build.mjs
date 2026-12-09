@@ -45,7 +45,9 @@ if (CMS_ENDPOINT && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.
 }
 // dia chi that: SITE_URL > ten mien production cua Vercel (khi Vercel build) > siteUrl trong site.json
 const VERCEL_PROD = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
-const SITE_URL = (process.env.SITE_URL || VERCEL_PROD || cfg.siteUrl || '').replace(/\/$/, '');
+// du an Vercel rieng cho ten mien khoahlv.tkdai.vn: dat bien KHOA_HLV_SITE=1 -> trang chu la trang khoa HLV 2026; dia chi chinh tac giu tkdai.vn (khong nhan doi noi dung)
+const KHOA_HLV_SITE = process.env.KHOA_HLV_SITE === '1';
+const SITE_URL = (process.env.SITE_URL || (KHOA_HLV_SITE ? 'https://tkdai.vn' : '') || VERCEL_PROD || cfg.siteUrl || '').replace(/\/$/, '');
 const BUILD_DATE = process.env.BUILD_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }); // ngay theo gio Viet Nam
 const latest = (...ds) => ds.filter(Boolean).sort().pop() || null;
 const viDate = iso => { const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
@@ -983,7 +985,7 @@ const checkInTable = () => {
   const K = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'khoa-hlv-2026.json'), 'utf8'));
   const KH_PATH = '/khoa-hlv-2026', m = metaFor(KH_PATH);
   const crumbs = [['Lịch thi đấu', '/lich-thi-dau'], ['Khóa HLV toàn quốc 2026', null]];
-  const L = K.lienKet, DK = K.dangKy, VB = K.vanBan, KP = K.kinhPhi;
+  const L = K.lienKet, DK = K.dangKy, VB = K.vanBan, KP = K.kinhPhi, HA = K.hinhAnh;
   const khRange = `${viDate(K.batDau).slice(0, 5)} – ${viDate(K.ketThuc)}`;
   const LINK_IC = { dangKy: 'file', dsKhoaHlv: 'search', dsHdkt: 'search', thi: 'book' };
   const linkCard = k => `<a class="kh-link kh-link-${k}" href="${esc(L[k].url)}" target="_blank" rel="noopener"><span class="kh-link-ic">${icon(LINK_IC[k])}</span><span class="kh-link-t"><strong>${esc(L[k].nhan)}</strong>${L[k].ghiChu ? `<small>${esc(L[k].ghiChu)}</small>` : ''}</span>${icon('external')}</a>`;
@@ -1016,9 +1018,10 @@ const checkInTable = () => {
       </div>
     </section>`,
     body: `
-    <nav class="tabs" aria-label="Trong trang này"><div class="container"><a href="#tong-quan">Tổng quan</a><a href="#doi-tuong">Đối tượng, điều kiện</a><a href="#kinh-phi">Kinh phí</a><a class="hot" href="#dang-ky">Đăng ký, hồ sơ</a><a href="#lich-hoat-dong">Lịch hoạt động</a><a href="#noi-dung-khoa-hoc">Nội dung</a><a href="#giang-vien">Giảng viên</a><a href="#van-ban">Văn bản</a></div></nav>` + [
+    <nav class="tabs" aria-label="Trong trang này"><div class="container"><a href="#tong-quan">Tổng quan</a><a href="#doi-tuong">Đối tượng, điều kiện</a><a href="#kinh-phi">Kinh phí</a><a class="hot" href="#dang-ky">Đăng ký, hồ sơ</a><a href="#lich-hoat-dong">Lịch hoạt động</a><a href="#noi-dung-khoa-hoc">Nội dung</a><a href="#giang-vien">Giảng viên</a><a href="#hinh-anh">Hình ảnh</a><a href="#van-ban">Văn bản</a></div></nav>` + [
       sec('tong-quan', 'Tổng quan', `<p class="kh-intro">${esc(VB.moDau)}</p>
         <ol class="kh-events">${K.suKien.map(s => `<li class="kh-ev"><span class="kh-ev-n" aria-hidden="true">${s.so}</span><h3>${esc(s.ten)}</h3><p class="kh-ev-d">${icon('calendar')}<span>${esc(s.moc)}</span></p><div class="kh-ev-links">${s.lienKet.length ? s.lienKet.map(k => `<a href="${esc(L[k].url)}" target="_blank" rel="noopener">${esc(L[k].ngan)}${icon('external')}</a>`).join('') : `<a href="#lich-hoat-dong">Xem lịch hoạt động${icon('arrow-right')}</a>`}</div></li>`).join('')}</ol>
+        <figure class="kh-photo"><a href="/img/${HA.tieuBieu.file}.webp" target="_blank" rel="noopener"><picture><img src="/img/${HA.tieuBieu.file}.webp" width="${HA.tieuBieu.w}" height="${HA.tieuBieu.h}" alt="${esc(HA.tieuBieu.alt)}" loading="lazy"></picture></a><figcaption>${esc(HA.tieuBieu.chuThich)}</figcaption></figure>
         <ul class="cal-stats">
           <li><b>${khRange}</b><span>thời gian</span></li>
           <li><b>${K.suKien.length}</b><span>sự kiện chuyên môn</span></li>
@@ -1077,6 +1080,7 @@ const checkInTable = () => {
           <div class="card"><h3>Giảng viên mời</h3><ul class="bullets">${K.giangVien.moi.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
           <div class="card"><h3>Giảng viên Liên đoàn</h3><ul class="bullets">${K.giangVien.lienDoan.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
         </div>`),
+      sec('hinh-anh', HA.tieuDe, `<div class="kh-gal">${HA.thuVien.map(h => `<figure class="kh-gal-i"><a href="/img/${h.file}.webp" target="_blank" rel="noopener"><picture><img src="/img/${h.file}.webp" width="${h.w}" height="${h.h}" alt="${esc(h.alt)}" loading="lazy"></picture></a><figcaption>${esc(h.chuThich)}</figcaption></figure>`).join('')}</div>`, esc(HA.moTa), 'alt'),
       sec('van-ban', 'Văn bản', `<article class="kh-doc">
           <p class="kh-doc-so">${esc(VB.loai)} số ${esc(VB.so)} · ${esc(VB.noiBanHanh)}, ngày ${viDate(VB.ngay)}</p>
           <h3>${VB.trichYeu.map(esc).join('<br>')}</h3>
@@ -1088,7 +1092,7 @@ const checkInTable = () => {
           <p class="kh-sign">${esc(VB.kyThay)}<br>${esc(VB.chucVu)}<br><strong>${esc(VB.nguoiKy)}</strong></p>
           <p class="kh-small"><strong>Nơi nhận:</strong> ${VB.noiNhan.map(esc).join('; ')}.</p>
         </article>
-        ${src(`Thông báo số ${esc(VB.so)} ngày ${viDate(VB.ngay)} của Liên đoàn Taekwondo Việt Nam; cập nhật trên trang ngày ${viDate(K.ngayCapNhat)}`)}`, '', 'alt'),
+        ${src(`Thông báo số ${esc(VB.so)} ngày ${viDate(VB.ngay)} của Liên đoàn Taekwondo Việt Nam; cập nhật trên trang ngày ${viDate(K.ngayCapNhat)}`)}`),
     ].join(''),
   });
 }
@@ -1556,5 +1560,9 @@ fs.writeFileSync(path.join(DIST, '.nojekyll'), '', 'utf8');
   buildChatKb({ dist: DIST, siteUrl: SITE_URL, log: true, docsDir: path.join(HERE, 'data', 'kb-docs'), site: { ten: cfg.tenTiengViet, vietTat: cfg.tenVietTat, diaChi: cfg.diaChi, dienThoai: cfg.dienThoai, email: cfg.email, url: SITE_URL },
     extraChunks: [{ p: '/lien-he', pt: 'Liên hệ', h: 'Thông tin liên hệ Văn phòng Liên đoàn', t: lienHe }] });
 }
+
+// ban dung cho khoahlv.tkdai.vn: thay trang chu bang trang khoa HLV (sau khi da dung xong co so kien thuc LinhKate)
+// lien ket <a href="/..."> (menu, Trang chu, chan trang) tro ve tkdai.vn; tep tinh (css, js, anh, font) van lay tai cho
+if (KHOA_HLV_SITE) fs.writeFileSync(path.join(DIST, 'index.html'), fs.readFileSync(path.join(DIST, 'khoa-hlv-2026.html'), 'utf8').replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, '$1https://tkdai.vn/'), 'utf8');
 
 console.log(JSON.stringify({ out: path.relative(HERE, DIST) || '.', base: BASE || '/', siteUrl: SITE_URL, hash: HASH, pages: built.map(b => b.path), news: news.length }, null, 1));

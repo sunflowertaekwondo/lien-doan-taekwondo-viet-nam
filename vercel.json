@@ -8,8 +8,7 @@
   "trailingSlash": false,
   "functions": { "api/chat.js": { "maxDuration": 30 } },
   "redirects": [
-    { "source": "/:path(.*)", "has": [{ "type": "host", "value": "lien-doan-taekwondo-viet-nam.vercel.app" }], "destination": "https://tkdai.vn/:path", "permanent": true },
-    { "source": "/:path(.*)", "has": [{ "type": "host", "value": "khoahlv.tkdai.vn" }], "destination": "https://tkdai.vn/khoa-hlv-2026", "permanent": false }
+    { "source": "/:path(.*)", "has": [{ "type": "host", "value": "lien-doan-taekwondo-viet-nam.vercel.app" }], "destination": "https://tkdai.vn/:path", "permanent": true }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

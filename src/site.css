@@ -1294,3 +1294,16 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
   .kh-hero, .kh-count, .kh-ev-n, .kh-lop-n, .kh-step-n, .kh-reg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .kh-ev, .kh-lop, .kh-day, .kh-step, .kh-link { break-inside: avoid; }
 }
+/* anh khoa truoc: anh luu niem o Tong quan + bo anh (kh-photo, kh-gal) */
+.kh-photo { max-width: 1100px; margin: 0 auto var(--sp-8); }
+.kh-photo img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
+.kh-photo figcaption { margin-top: var(--sp-3); text-align: center; font-size: var(--fs-sm); color: var(--muted); }
+.kh-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.kh-gal-i { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-lg); box-shadow: var(--shadow-1); background: var(--c-navy-900); }
+.kh-gal-i a { display: block; }
+.kh-gal-i img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform var(--dur) var(--ease-out); }
+.kh-gal-i a:hover img, .kh-gal-i a:focus-visible img { transform: scale(1.04); }
+.kh-gal-i figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--sp-8) var(--sp-4) var(--sp-3); background: linear-gradient(transparent, rgba(11, 31, 77, .9)); color: #fff; font-size: var(--fs-sm); font-weight: 600; pointer-events: none; }
+@media (max-width: 720px) { .kh-gal { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .kh-gal-i img { transition: none; } }
+@media print { .kh-gal-i, .kh-photo { break-inside: avoid; } }

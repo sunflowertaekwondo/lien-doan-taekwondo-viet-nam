@@ -86,6 +86,48 @@
    "ghiChu": "Trang “Học & Thi” của Liên đoàn: đăng nhập bằng mã định danh VTF (ID)."
   }
  },
+ "hinhAnh": {
+  "_ghi_chu": "Anh do nguoi quan tri trang gui ngay 09/12/2026 (6 anh; anh 8.jpg la ban nho cua anh luu niem nen bo). Anh luu niem co bang ron ghi '14 - 20/12/2025' nen ghi ro la khoa nam 2025; 4 anh con lai kich thuoc 590px, khong ghi nam vi anh khong the hien, chi goi la 'cac khoa truoc'. Chu thich chi ta nhung gi thay tren anh.",
+  "tieuBieu": {
+   "file": "khoa-hlv-2025-anh-luu-niem",
+   "w": 1600,
+   "h": 1066,
+   "alt": "Ảnh lưu niệm hai hàng người mặc vest đứng trên sân khấu trước băng rôn Khóa đào tạo - Bồi dưỡng Huấn luyện viên, Hướng dẫn viên, Tuyển chọn Hội đồng Kỹ thuật, Giám sát, Giám khảo, Kỳ thi thăng đẳng Taekwondo quốc gia, Thành phố Hồ Chí Minh, 14 - 20/12/2025.",
+   "chuThich": "Chụp ảnh lưu niệm tại Khóa đào tạo - Bồi dưỡng Huấn luyện viên, Hướng dẫn viên, Tuyển chọn Hội đồng Kỹ thuật, Giám sát, Giám khảo và Kỳ thi thăng đẳng Taekwondo quốc gia năm 2025 (Thành phố Hồ Chí Minh, 14 - 20/12/2025)"
+  },
+  "tieuDe": "Hình ảnh các khóa trước",
+  "moTa": "Một số hình ảnh tại các khóa đào tạo, bồi dưỡng huấn luyện viên và kỳ thi thăng đẳng Taekwondo quốc gia những năm trước (bấm vào hình để xem cỡ lớn).",
+  "thuVien": [
+   {
+    "file": "khoa-hlv-nam-truoc-1",
+    "w": 590,
+    "h": 266,
+    "alt": "Toàn cảnh nhà thi đấu: hàng trăm học viên mặc võ phục trắng ngồi trên sàn, hướng về sân khấu có băng rôn khóa đào tạo, bồi dưỡng huấn luyện viên và hai màn hình trình chiếu.",
+    "chuThich": "Học viên nghe giảng trước sân khấu chính"
+   },
+   {
+    "file": "khoa-hlv-nam-truoc-2",
+    "w": 590,
+    "h": 327,
+    "alt": "Hàng trăm học viên mặc võ phục trắng đứng thành hàng thực hành kỹ thuật trên thảm xanh trong nhà thi đấu, phía sau là khán đài nhiều màu.",
+    "chuThich": "Học viên thực hành kỹ thuật trên sàn tập"
+   },
+   {
+    "file": "khoa-hlv-nam-truoc-3",
+    "w": 590,
+    "h": 393,
+    "alt": "Giảng viên mặc võ phục vàng cầm micro giảng bài trên sân khấu đỏ, phía sau là bàn chủ tọa phủ khăn xanh và màn hình lớn chiếu khán phòng.",
+    "chuThich": "Giảng viên hướng dẫn trên sân khấu"
+   },
+   {
+    "file": "khoa-hlv-nam-truoc-4",
+    "w": 590,
+    "h": 443,
+    "alt": "Học viên mặc võ phục trắng ngồi kín sàn nhà thi đấu, nhìn về phía băng rôn ở cuối sân, hai bên là khán đài ghế đỏ.",
+    "chuThich": "Học viên tập trung tại nhà thi đấu"
+   }
+  ]
+ },
  "doiTuong": [
   "Cán bộ quản lý phong trào, hội viên đang sinh hoạt tại các tổ chức thành viên của Liên đoàn Taekwondo Việt Nam; người nước ngoài đang học tập, công tác, sinh sống tại Việt Nam có văn bằng đẳng Taekwondo Kukkiwon.",
   "Thành viên Hội đồng Kỹ thuật VTF, các huấn luyện viên từ 6 đẳng trở lên tham dự kiểm tra chuyên môn nghiệp vụ tuyển chọn giám sát, giám khảo cho các kỳ thi thăng đẳng Taekwondo quốc gia năm 2027.",

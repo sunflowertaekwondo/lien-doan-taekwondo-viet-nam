@@ -8,8 +8,8 @@ import { systemPrompt, chatMessages, parseAnswer, renderChunk, NAME, NO_INFO } f
 import { allowedFacts, guardAnswer, snapToCanon } from './_lib/guard.mjs';
 import { plain, clip, tokens } from './_lib/text.mjs';
 
-const ORIGIN_OK = /^https?:\/\/(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|(www\.)?tkdai\.vn|lien-doan-taekwondo-viet-nam[a-z0-9-]*\.vercel\.app)$/i;
-const HOST_OK = /^(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|(www\.)?tkdai\.vn|[a-z0-9-]+\.vercel\.app)$/i;
+const ORIGIN_OK = /^https?:\/\/(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|(www\.|khoahlv\.)?tkdai\.vn|lien-doan-taekwondo-viet-nam[a-z0-9-]*\.vercel\.app)$/i;
+const HOST_OK = /^(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|(www\.|khoahlv\.)?tkdai\.vn|[a-z0-9-]+\.vercel\.app)$/i;
 const num = (v, d) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : d; };
 const cfg = env => ({
   key: (env.KIRA_API_KEY || '').trim(),
