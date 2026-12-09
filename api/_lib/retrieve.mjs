@@ -61,6 +61,8 @@ const SYN = [
   [/(?=.*(khai mac|bo song sai gon|khu vuc su kien))(?=.*(\bxe\b|do xe|gui xe|bai giu|bai do))/, 'bai giu xe khan gia o to xe gan may khu vuc xe vip cac doan nhan vien so do khu vuc su kien'],
   [/(?=.*(khai mac|bo song sai gon|khu vuc su kien))(?=.*(\bwc\b|ve sinh|tram y te|cap cuu|pccc|y te))/, 'chu thich tren so do wc nha ve sinh tram y te xe cap cuu khu vuc xe mau xe y te pccc tien ich an toan'],
   [/(?=.*(\bmuon\b|\btre\b|sau thoi gian))(?=.*(vong tay|khai mac|khan gia))/, 'khan gia vui long co mat dung gio btc tu choi giai quyet cac truong hop den sau thoi gian quy dinh doi vong tay'],
+  // khoa dao tao, boi duong HLV toan quoc 2026: ho so nop cho khoa hoc (doan "Ho so" bi gop vao doan Buoc 2 nen can goi y tu)
+  [/(?=.*\bho so\b)(?=.*(\bkhoa\b|\bhlv\b|huan luyen vien|huong dan vien|\blop\b|tuyen chon|\bgsgk\b|\bhdkt\b))/, 'ho so danh sach tham du theo don vi dong dau tron ban photo van bang hoc luc van bang dang vtf anh mau 3 x 4 cm the huan luyen vien'],
   // the Dai hoi o cua vao nha thi dau ("the" mat dau thanh trung voi "the thao", nen can them tu goi y)
   [/(?=.*\bthe\b)(?=.*(nha thi dau|khan dai|kiem soat|cua vao|vao cua|loi vao))/, 'xuat trinh deo the dai hoi chinh thuc cua kiem soat khu vuc quy dinh'],
   [/quyen rieng tu|du lieu ca nhan|bao mat|thong tin ca nhan/, 'quyen rieng tu du lieu ca nhan'],
@@ -75,6 +77,7 @@ const SYN = [
 const INTENT = [
   [/le phi|tien thi|hoc phi|phi thi|chi phi|bao nhieu tien|gia tien|muc thu|nop bao nhieu/, /\d{1,3}(?:\.\d{3})+\s*(?:đồng|đ)\b/, 12],
   [/\bkhi nao\b|\bbao gio\b|ngay nao|thoi gian|\blich\b/, /\b\d{1,2}\/\d{1,2}(?:\/\d{4})?\b|\bngày \d{1,2} tháng \d{1,2}\b/, 4],
+  [/(?=.*\b2026\b)(?=.*(\bkhoa\b|\bhlv\b|huan luyen vien))(?=.*(o dau|dia diem|khi nao|bao gio|thoi gian|dien ra))/, /Tân Sơn Nhất/, 6],
   [/\bso do\b.*\bkhan dai\b|\bkhan dai\b.*\bso do\b|phan khu khan dai/, /Khán đài Xanh dương/, 8],
   [/\bdang nhap\b|\btai khoan\b|\bmat khau\b/, /Tên đăng nhập/, 10],
 ];

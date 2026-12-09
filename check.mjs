@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const BASE = (process.argv[2] || 'http://localhost:8700').replace(/\/$/, '');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CHROME = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome');
-const PAGES = ['/', '/gioi-thieu', '/quyen-han-nhiem-vu', '/co-cau-to-chuc', '/lich-thi-dau', '/dai-hoi-the-thao-toan-quoc-2026', '/hoi-vien', '/dieu-le', '/van-ban', '/tin-tuc', '/lien-he', '/quyen-rieng-tu'];
+const PAGES = ['/', '/gioi-thieu', '/quyen-han-nhiem-vu', '/co-cau-to-chuc', '/lich-thi-dau', '/dai-hoi-the-thao-toan-quoc-2026', '/khoa-hlv-2026', '/hoi-vien', '/dieu-le', '/van-ban', '/tin-tuc', '/lien-he', '/quyen-rieng-tu'];
 const ORIGIN = new URL(BASE).origin, basePath = new URL(BASE).pathname.replace(/\/$/, '');
 const results = [];
 const check = (name, ok, info = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`); };
@@ -392,6 +392,56 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
     && r.links >= 3 && r.kdPointer && missing.length === 0;
   check('Mục Hướng dẫn lối vào nhà thi đấu: khớp dữ liệu từng chữ, 3 tuyến (đỏ, xanh, vàng) kèm bản đồ, video tải và tua được (Range), liên kết từ Khán đài, Chương trình và lộ trình', ok,
     missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ tab: r.tab, routes: r.routes.length, imgs: r.imgs.length, imgOk, posterOk, videoOk, links: r.links, kdPointer: r.kdPointer }));
+  await ctx.close();
+}
+
+// trang Khoa dao tao, boi duong HLV toan quoc 2026: khop data/khoa-hlv-2026.json tung chu, 3 su kien, 4 lien ket tkdvn1996.net dung dich (mo tab moi), 5 lop, 2 bang phi, 2 buoc dang ky + dem nguoc, 7 ngay lich (khong ghi thu), bo Ong/Ba, ten mien phu khoahlv.tkdai.vn chuyen huong trong vercel.json
+{
+  const K = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'khoa-hlv-2026.json'), 'utf8'));
+  const VJ = JSON.parse(fs.readFileSync(path.join(HERE, 'vercel.json'), 'utf8'));
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.route(/kaspersky-labs|kis\.v2\.scr/, r => r.abort());
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/khoa-hlv-2026', { waitUntil: 'load' });
+  const r = await page.evaluate(() => {
+    const flat = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+    const tabs = [...document.querySelectorAll('nav.tabs a')].map(x => x.getAttribute('href').slice(1));
+    const secs = [...document.querySelectorAll('main section[id]')].map(x => x.id);
+    return {
+      h1: flat(document.querySelector('h1')),
+      tabsOk: tabs.length === 8 && secs.filter(s => tabs.includes(s)).join(',') === tabs.join(','),
+      events: document.querySelectorAll('.kh-ev').length,
+      ext: [...document.querySelectorAll('main a[href^="https://tkdvn1996.net/"]')].map(a => ({ href: a.getAttribute('href'), blank: a.target === '_blank', rel: a.rel })),
+      lops: [...document.querySelectorAll('.kh-lop')].map(x => x.id),
+      fees: [...document.querySelectorAll('.kh-fee tbody tr')].length,
+      counts: [...document.querySelectorAll('.kh-count')].map(x => ({ han: x.dataset.han, t: x.textContent.trim(), hidden: x.hidden })),
+      days: [...document.querySelectorAll('.kh-day')].map(x => x.id),
+      dayHeads: [...document.querySelectorAll('.kh-day-h')].map(flat).join(' | '),
+      text: flat(document.querySelector('main')),
+    };
+  });
+  const norm = t => String(t).replace(/\s+/g, ' ').trim();
+  const nd = x => typeof x === 'string' ? [x] : [x.t, ...x.y];
+  const want = [K.tieuDe, K.tieuDePhu, K.kyNiem, K.thoiGian, K.diaDiem.ten, K.diaDiem.diaChi, ...K.doiTuong, ...K.dieuKienChung,
+    ...K.lop.flatMap(l => [l.ten, l.duocCap, l.noiDung, ...l.the.flat()]), K.kinhPhi.lienDoan, K.kinhPhi.diaPhuong,
+    ...[K.kinhPhi.khoaHoc, K.kinhPhi.thiDang].flatMap(t => [t.tieuDe, ...t.cot, ...t.dong.flat()]), ...K.noiDung.lyThuyet, ...K.noiDung.thucHanh,
+    ...K.giangVien.moi, ...K.giangVien.lienDoan, ...K.dangKy.buoc.flatMap(s => [s.ten, s.hanChu, ...s.noiDung]), ...K.dangKy.hoSo, K.dangKy.luuY, K.dangKy.mangTheo,
+    K.dangKy.hotline.so, K.dangKy.hotline.ten, ...K.lich.flatMap(d => [d.nhom, ...d.dong.flatMap(x => [...x.gio, ...x.noiDung.flatMap(nd), ...x.nguoi])]),
+    ...K.vanBan.trichYeu, ...K.vanBan.canCu, K.vanBan.moDau, ...K.vanBan.ketLuan, K.vanBan.nguoiKy, ...K.vanBan.noiNhan,
+    ...K.suKien.flatMap(s => [s.ten, s.moc]), ...Object.values(K.lienKet).flatMap(l => [l.nhan, l.ghiChu || ''])].filter(Boolean).map(norm);
+  const missing = want.filter(w => !r.text.includes(w));
+  const urls = Object.values(K.lienKet).map(l => l.url);
+  const extOk = urls.every(u => r.ext.some(a => a.href === u)) && r.ext.every(a => urls.includes(a.href) && a.blank && /noopener/.test(a.rel))
+    && urls.every(u => /^https:\/\/tkdvn1996\.net\/(dangky\/khoahoc|khoahoc\?id=1[01]|thi)$/.test(u));
+  const honor = /(^|[\s(,;])(Ông|Bà|Cô|Thầy) [A-ZĐÂÊÔƠƯ]/.test(r.text);
+  const noWeekday = !/(Thứ [2-7]|Thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|CN|Chủ nhật)/.test(r.dayHeads);
+  const countOk = r.counts.length >= 3 && r.counts.every(c => !c.hidden && /^(Còn \d+ ngày|Hạn chót: (ngày mai|hôm nay)|Đã hết hạn)$/.test(c.t));
+  const redirect = (VJ.redirects || []).find(x => (x.has || []).some(h => h.type === 'host' && h.value === K.tenMien));
+  const redirOk = Boolean(redirect) && redirect.destination === 'https://tkdai.vn/khoa-hlv-2026' && redirect.permanent === false && redirect.source === '/:path(.*)';
+  const ok = r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
+    && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && noWeekday && !honor && redirOk && missing.length === 0;
+  check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch (không ghi thứ), không có Ông/Bà, khoahlv.tkdai.vn chuyển hướng tới trang', ok,
+    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, noWeekday, honor, redirOk }));
   await ctx.close();
 }
 

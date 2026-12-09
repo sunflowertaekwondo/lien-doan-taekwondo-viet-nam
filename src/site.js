@@ -311,6 +311,19 @@
     else { t.textContent = 'Đã diễn ra'; el.classList.remove('is-live'); }
   });
 
+  // ---- Khoa HLV: dem nguoc toi han chot (gio Viet Nam); khong co JS thi chi hien dong han chot co san ----
+  $$('.kh-count[data-han]').forEach(function (el) {
+    var han = Date.parse(el.dataset.han);
+    if (isNaN(han)) return;
+    var vnNow = new Date(now + 7 * 36e5), vnH = new Date(han + 7 * 36e5);
+    var days = Math.round((Date.UTC(vnH.getUTCFullYear(), vnH.getUTCMonth(), vnH.getUTCDate()) - Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate())) / 864e5);
+    if (now > han) { el.textContent = 'Đã hết hạn'; el.classList.add('is-over'); }
+    else if (days > 1) el.textContent = 'Còn ' + days + ' ngày';
+    else if (days === 1) el.textContent = 'Hạn chót: ngày mai';
+    else el.textContent = 'Hạn chót: hôm nay';
+    el.hidden = false;
+  });
+
   // ---- loc danh sach (vd 50 trong tai) theo ten / don vi; go khong dau van tim duoc ----
   var foldText = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); };
   $$('.roster-filter').forEach(function (inp) {

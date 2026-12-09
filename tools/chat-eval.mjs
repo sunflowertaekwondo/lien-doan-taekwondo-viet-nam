@@ -4,6 +4,7 @@ import path from 'node:path';
 import { buildIndex, search } from '../api/_lib/retrieve.mjs';
 
 const DH = '/dai-hoi-the-thao-toan-quoc-2026';
+const KH = '/khoa-hlv-2026';
 export const CASES = [
   ['Điều kiện để gia nhập hội viên Liên đoàn là gì?', ['/hoi-vien']],
   ['Thủ tục đăng ký hội viên cá nhân như thế nào', ['/hoi-vien']],
@@ -160,6 +161,18 @@ export const CASES = [
   ['Ai vô địch quyền cá nhân nam?', [DH], 'Nguyễn Xuân Thành', 'quyen-ca-nhan-nam'],
   ['Quyền đôi nam nữ ai giành HCV?', [DH], 'Châu Tuyết Vân', 'quyen-doi-nam-nu'],
   ['quyen dong doi nu don vi nao vo dich?', [DH], 'Lâm Đồng', 'quyen-dong-doi-nu'],
+  // Khoa dao tao, boi duong HLV toan quoc 2026 (Thong bao 189/TB-VTF)
+  ['Khóa đào tạo bồi dưỡng HLV toàn quốc 2026 diễn ra khi nào, ở đâu?', [KH], 'Tân Sơn Nhất'],
+  ['Hạn đăng ký khóa HLV 2026 là khi nào?', [KH], '23:00 ngày 17 tháng 12 năm 2026'],
+  ['Học phí lớp huấn luyện viên cao cấp khóa HLV 2026 bao nhiêu?', [KH], '3.300.000 đồng'],
+  ['Điều kiện tham dự lớp huấn luyện viên nâng cao là gì?', [KH], 'Từ 25 tuổi trở lên'],
+  ['Đăng ký khóa học HLV ở đâu, đăng ký chung hay riêng?', [KH], 'đăng ký riêng cho 2 sự kiện'],
+  ['Kiểm tra danh sách tuyển chọn HĐKT giám sát giám khảo ở đâu?', [KH], 'Kiểm tra danh sách và kết quả tham dự tuyển chọn HĐKT-GSGK'],
+  ['Lệ phí thi thăng 5 đẳng tháng 12 năm 2026 bao nhiêu?', [KH], '1.200.000 đồng'],
+  ['Ngày 22/12 khóa HLV học gì?', [KH], 'Dinh dưỡng & Bệnh béo phì'],
+  ['Hồ sơ tham dự khóa HLV gồm những gì?', [KH], 'ảnh màu 3 x 4 cm'],
+  ['Giảng viên khóa HLV 2026 là ai?', [KH], 'Lê Thanh Liêm'],
+  ['Thi cuối khóa HLV trực tuyến vào đâu?', [KH], 'Học & Thi'],
 ];
 
 export function runEval(dist, { k = 5, verbose = false } = {}) {

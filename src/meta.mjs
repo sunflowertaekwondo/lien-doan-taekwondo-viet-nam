@@ -22,6 +22,8 @@ export const PAGES = [
     desc: `Lịch thi đấu Taekwondo Việt Nam: Đại hội Thể thao toàn quốc X (${dhNgay}) và ${LICH.giai.length + (LICH.khac || []).length} sự kiện năm ${LICH.nam}${duKien}: giải, kỳ thi, khóa đào tạo và giải quốc tế.` },
   { path: '/dai-hoi-the-thao-toan-quoc-2026', file: 'dai-hoi-the-thao-toan-quoc-2026.html', og: 'dai-hoi-x-2026', title: 'Đại hội Thể thao toàn quốc lần thứ X – Taekwondo', ogTitle: 'Taekwondo tại Đại hội Thể thao toàn quốc X',
     desc: 'Môn Taekwondo tại Đại hội Thể thao toàn quốc lần thứ X năm 2026 (23–30/11, Nhà thi đấu An Hội Đông, TP.HCM): chương trình, nội dung, check-in, đăng ký.' },
+  { path: '/khoa-hlv-2026', file: 'khoa-hlv-2026.html', og: 'khoa-hlv-2026', title: 'Khóa đào tạo, bồi dưỡng huấn luyện viên Taekwondo toàn quốc năm 2026', ogTitle: 'Khóa đào tạo, bồi dưỡng HLV Taekwondo toàn quốc 2026',
+    desc: 'Khóa đào tạo, bồi dưỡng HLV Taekwondo toàn quốc 2026 (19–25/12, TP.HCM): đối tượng, điều kiện, kinh phí, lịch hoạt động, đăng ký, tra cứu danh sách và kết quả.' },
   { path: '/hoi-vien', file: 'hoi-vien.html', og: 'hoi-vien', title: 'Hội viên', ogTitle: 'Hội viên Liên đoàn',
     desc: 'Hội viên Liên đoàn Taekwondo Việt Nam: tiêu chuẩn hội viên tổ chức và cá nhân, quyền, nghĩa vụ, hồ sơ và thủ tục gia nhập, hỏi đáp theo Điều lệ nhiệm kỳ VI.' },
   { path: '/dieu-le', file: 'dieu-le.html', og: 'dieu-le', title: 'Điều lệ Liên đoàn', ogTitle: 'Điều lệ Liên đoàn',
