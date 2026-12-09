@@ -79,3 +79,23 @@ export function parseAnswer(raw) {
   text = text.replace(/\s*\[(\d{1,2})\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
   return { answer: text, used: [...new Set(used)], hasLine };
 }
+
+// cau tra loi bi cat ngang vi mo hinh het gioi han token (vd. "...ngay 17 thang 12 nam 202"): bo phan dang viet do o cuoi,
+// chi giu toi het cau hoac het dong tron ven cuoi cung. Dau ket cau: . ! ? … dung truoc khoang trang (khong tinh "TP.HCM", "700.000đ").
+const SENT_END = /[.!?…][)\]"'”»*_]*(?=\s|$)/g;
+const BULLET_ONLY = /(?:^|\n)[ \t]*(?:[-*•+]|\d{1,2}[.)])[ \t]*$/;   // dong cuoi chi con dau gach dau dong / so thu tu
+const cutOnce = text => {
+  let end = 0;
+  for (const m of text.matchAll(SENT_END)) end = m.index + m[0].length;
+  return text.slice(0, Math.max(end, text.lastIndexOf('\n'))).trimEnd();
+};
+export function trimToSentence(raw) {
+  let out = cutOnce(String(raw ?? '').replace(/\r/g, '').trimEnd());
+  for (let i = 0; i < 6 && out; i++) {
+    if (BULLET_ONLY.test(out)) out = out.replace(/(?:^|\n)[^\n]*$/, '').trimEnd();
+    else if (/:\s*$/.test(out)) out = cutOnce(out.replace(/:\s*$/, ''));   // cau dan "... nhu sau:" ma phan liet ke da bi cat het
+    else break;
+  }
+  if ((out.match(/\*\*/g) || []).length % 2) out = out.replace(/\*\*(?![\s\S]*\*\*)/, '');   // dau ** mo ma chua dong
+  return out.trim();
+}

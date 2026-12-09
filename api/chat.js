@@ -4,7 +4,7 @@
 // - GET  /api/chat  -> { ready } (website chi hien nut chat khi ready = true)
 // - POST /api/chat  { messages: [{role, content}] } -> { ok, answer, sources, links, images }
 import { buildIndex, search } from './_lib/retrieve.mjs';
-import { systemPrompt, chatMessages, parseAnswer, renderChunk, NAME, NO_INFO } from './_lib/prompt.mjs';
+import { systemPrompt, chatMessages, parseAnswer, renderChunk, trimToSentence, NAME, NO_INFO } from './_lib/prompt.mjs';
 import { allowedFacts, guardAnswer, snapToCanon } from './_lib/guard.mjs';
 import { plain, clip, tokens } from './_lib/text.mjs';
 
@@ -18,7 +18,8 @@ const cfg = env => ({
   base: (env.KIRA_BASE_URL || 'https://kiraai.vn/api/v1').replace(/\/$/, ''),
   model: env.KIRA_MODEL || 'kira-3.5-flash',
   rpm: num(env.CHAT_RPM, 10), perDay: num(env.CHAT_DAILY_PER_IP, 60), cap: num(env.CHAT_DAILY_CAP, 3000),
-  maxTokens: num(env.CHAT_MAX_TOKENS, 600),
+  // mo hinh co "suy nghi" truoc khi viet (vd. kira-2.5-flash) tinh ca phan suy nghi vao gioi han nay: 600 lam cau tra loi bi cat ngang giua cau
+  maxTokens: num(env.CHAT_MAX_TOKENS, 1500),
   budget: num(env.CHAT_TIMEOUT_MS, 27000),      // tong thoi gian cho phep (Vercel Function toi da 30 giay)
   attempt: num(env.CHAT_ATTEMPT_MS, 13000),     // thoi gian toi da cho moi lan goi; cham hon thi thu lai 1 lan
   fallback: String(env.KIRA_FALLBACK_MODELS ?? 'kira-2.5-flash,kira-flash').split(',').map(x => x.trim()).filter(Boolean),   // mo hinh du phong khi mo hinh chinh loi
@@ -79,6 +80,14 @@ const uniq = (arr, f) => { const s = new Set(); return arr.filter(x => { const k
 const srcTitle = c => c.pt + (c.h && c.h !== c.pt ? ' › ' + c.h : '');
 const srcUrl = c => c.p + (c.a ? '#' + c.a : '');
 const textOf = r => { let t = r?.choices?.[0]?.message?.content; if (Array.isArray(t)) t = t.map(p => (typeof p === 'string' ? p : p?.text || '')).join(''); return typeof t === 'string' ? t : ''; };
+// Kira dung vi het gioi han token (finish_reason "length"): cau tra loi bi cat ngang. Khong co ly do dung thi coi la bi cat khi
+// da dung het so token, hoac khi thieu dong NGUON (luon o cuoi) va dung giua chung mot cau.
+const isCut = (data, text, maxTok) => {
+  const f = String(data?.choices?.[0]?.finish_reason ?? '').toLowerCase();
+  if (f) return f === 'length' || f === 'max_tokens';
+  return Number(data?.usage?.completion_tokens) >= maxTok || (!parseAnswer(plain(text)).hasLine && !/[.!?…)\]"'”»*_ạ]\s*$/.test(text));
+};
+const MORE = '\n\nAnh/chị xem đầy đủ thông tin ở các liên kết bên dưới ạ.';   // noi them khi phai cat bot phan cuoi bi cut
 
 export function createHandler(deps = {}) {
   const env = deps.env || process.env;
@@ -132,19 +141,20 @@ export function createHandler(deps = {}) {
     // Thuc te: Kira dong thoi co luc bao "Unable to connect to the AI model server" (500) vai phut. Thu toi da 3 lan, lan sau doi sang mo hinh du phong.
     const models = [...new Set([c.model, ...c.fallback])];
     let usedModel = c.model, lastErr = null;
-    // tra ve { raw } hoac { sent: true } khi da tra loi khach (loi het so du / khoa sai / qua tai)
+    // tra ve { raw, cut } hoac { sent: true } khi da tra loi khach (loi het so du / khoa sai / qua tai)
+    // cut = true: moi lan goi deu bi cat ngang vi het token, raw la ban da cat gon ve het cau tron ven cuoi cung
     const callKira = async messages => {
-      let raw = '';
+      let raw = '', best = null, tokens = c.maxTokens, sticky = '';
       for (let attempt = 1; attempt <= 3 && !raw; attempt++) {
         const left = c.budget - (Date.now() - t0);
-        if (left < 3000) break;
+        if (left < (best ? 8000 : 3000)) break;   // da co ban cat gon: chi hoi lai khi con du thoi gian
         if (attempt > 1) await new Promise(r => setTimeout(r, c.backoff * (attempt - 1)));
-        const model = models[Math.min(attempt - 1, models.length - 1)];
+        const model = sticky || models[Math.min(attempt - 1, models.length - 1)];
         try {
           const r = await doFetch(`${c.base}/chat/completions`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${c.key}` },
-            body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: c.maxTokens, stream: false }),
+            body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: tokens, stream: false }),
             signal: AbortSignal.timeout(Math.min(c.attempt, left)),
           });
           const data = await r.json().catch(() => null);
@@ -157,18 +167,27 @@ export function createHandler(deps = {}) {
             if (r.status < 500 && ![400, 404, 422].includes(r.status)) break;      // loi tu phia yeu cau khac: thu lai vo ich; 400/404/422 co the do mo hinh nay -> thu mo hinh khac
             continue;
           }
-          raw = textOf(data).trim();
-          if (raw) usedModel = model; else { console.error(`chat: Kira tra noi dung rong (lan ${attempt}, ${model})`); lastErr = { status: 'empty' }; }
+          const text = textOf(data).trim();
+          if (!text) { console.error(`chat: Kira tra noi dung rong (lan ${attempt}, ${model})`); lastErr = { status: 'empty' }; continue; }
+          // bi cat sau khi da viet xong dong NGUON thi phan tra loi van tron ven
+          if (!isCut(data, text, tokens) || parseAnswer(plain(text)).hasLine) { raw = text; usedModel = model; continue; }
+          // het gioi han token giua cau tra loi: giu ban cat gon, hoi lai chinh mo hinh nay voi gioi han gap doi
+          const kept = trimToSentence(text);
+          console.error(`chat: Kira cat ngang cau tra loi vi het ${tokens} token (lan ${attempt}, ${model}), giu ${kept.length}/${text.length} ky tu`);
+          if (kept.length >= 20 && kept.length > (best?.text.length || 0)) best = { text: kept, model };
+          sticky = model; tokens = Math.min(tokens * 2, Math.max(4096, c.maxTokens));
+          lastErr = { status: 'length' };
         } catch (e) {
           console.error(`chat: loi goi Kira (lan ${attempt}, ${model}):`, e.name, e.message);
           lastErr = { status: e.name === 'TimeoutError' ? 'timeout' : 'network' };
         }
       }
-      return { raw };
+      if (!raw && best) { usedModel = best.model; return { raw: best.text, cut: true }; }
+      return { raw, cut: false };
     };
     let call = await callKira(chatMessages({ system: systemPrompt({ site, now: new Date(now()), chunks }), history, question: last.content }));
     if (call.sent) return;
-    let raw = call.raw;
+    let raw = call.raw, cut = call.cut;
     if (!raw) return send(lastErr?.status === 'timeout' ? 504 : 502, { ok: false, code: lastErr?.status === 'timeout' ? 'timeout' : 'upstream', answer: SAY.fail + contactLine(site) });
     // mo hinh doi khi tu choi nham ("chua co thong tin") du da tim duoc doan phu hop:
     //  1) hoi lai 1 lan, dua thang cac doan lien quan nhat vao tin nhan cua khach (chi khi con du thoi gian)
@@ -180,12 +199,12 @@ export function createHandler(deps = {}) {
       msgs2[msgs2.length - 1].content = `${last.content}\n\n[Các đoạn sau của website chắc chắn liên quan tới câu hỏi trên; hãy dựa vào chúng để trả lời]\n` + chunks.slice(0, 3).map(renderChunk).join(`\n\n`);
       const again = await callKira(msgs2);
       if (again.sent) return;
-      if (again.raw) { raw = again.raw; via = 'retry'; }
+      if (again.raw) { raw = again.raw; cut = again.cut; via = 'retry'; }
     }
     if (strong && isRefusal(parseAnswer(plain(raw)))) {
       const pick = chunks.filter((x, i) => top[i].score >= top[0].score * 0.6).slice(0, 2);
       raw = `Dạ, em gửi anh/chị thông tin liên quan trên website ạ:\n` + pick.map(x => `**${x.h || x.pt}**\n${clip(x.t, 520)}`).join(`\n\n`) + `\nNGUỒN: ${pick.map((x, i) => i + 1).join(', ')}`;
-      via = 'extract';
+      via = 'extract'; cut = false;
       console.error('chat: mo hinh tu choi nham, da tu trich lai noi dung website');
     }
 
@@ -205,7 +224,8 @@ export function createHandler(deps = {}) {
     const qTok = new Set(tokens(last.content).filter(t => t.length > 1));   // hinh nao co chu thich khop cau hoi nhat thi dua len truoc
     const rank = alt => tokens(alt).filter(t => qTok.has(t)).length;
     const images = uniq(used.flatMap(x => x.i.map(i => ({ src: i.s, alt: i.a, url: srcUrl(x) }))), i => i.src).sort((x, y) => rank(y.alt) - rank(x.alt)).slice(0, 2);
-    return send(200, { ok: true, answer: guarded.answer, sources, links, images, model: usedModel, via, topScore: Math.round((top[0]?.score || 0) * 10) / 10 });
+    const answer = guarded.answer + (cut && (sources.length || links.length) ? MORE : '');
+    return send(200, { ok: true, answer, sources, links, images, model: usedModel, via, ...(cut ? { cut: true } : {}), topScore: Math.round((top[0]?.score || 0) * 10) / 10 });
   };
 }
 

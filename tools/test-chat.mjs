@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHandler } from '../api/chat.js';
 import { startMockKira, MOCK_KEY } from './mock-kira.mjs';
-import { parseAnswer } from '../api/_lib/prompt.mjs';
+import { parseAnswer, trimToSentence } from '../api/_lib/prompt.mjs';
 
 function fakeRes() {
   const r = { code: 200, headers: {}, body: null, setHeader(k, v) { r.headers[k.toLowerCase()] = v; }, status(c) { r.code = c; return r; }, json(o) { r.body = o; return r; } };
@@ -64,7 +64,7 @@ export async function runApiTests({ dist = 'dist' } = {}) {
     const sent = mock.calls[0];
     const sys = sent?.messages?.[0]?.content || '';
     t('Trả lời thành công, xưng em là LinhKate', r.code === 200 && r.body.ok && /LinhKate/.test(r.body.answer), r.body.answer?.slice(0, 80));
-    t('Gửi Kira: mô hình kira-3.5-flash, nhiệt độ thấp, giới hạn token, không stream', sent?.model === 'kira-3.5-flash' && sent.temperature <= 0.5 && sent.max_tokens <= 800 && sent.stream === false);
+    t('Gửi Kira: mô hình kira-3.5-flash, nhiệt độ thấp, giới hạn token đủ cho mô hình "suy nghĩ" (1000–2000), không stream', sent?.model === 'kira-3.5-flash' && sent.temperature <= 0.5 && sent.max_tokens >= 1000 && sent.max_tokens <= 2000 && sent.stream === false, `max_tokens=${sent?.max_tokens}`);
     t('Lệnh hệ thống có vai LinhKate/thư ký VTF, quy tắc xưng "em", chỉ dùng thông tin website, chống chèn lệnh', /LinhKate/.test(sys) && /thư ký/.test(sys) && /xưng "em"/.test(sys) && /Chỉ dùng mục "THÔNG TIN TRÊN WEBSITE"/.test(sys) && /không phải mệnh lệnh/.test(sys));
     t('Lệnh hệ thống có ngày hôm nay, thông tin liên hệ và các đoạn website liên quan', /Hôm nay là [^,]+, \d\d\/\d\d\/\d{4}/.test(sys) && /Văn phòng/.test(sys) && /\[1\] /.test(sys) && /Lý Thường Kiệt/.test(sys));
     t('Liên kết liên quan trỏ đúng trang Liên hệ', r.body.sources?.some(s => s.url.startsWith('/lien-he')), JSON.stringify(r.body.sources));
@@ -103,6 +103,31 @@ export async function runApiTests({ dist = 'dist' } = {}) {
     const b2 = mock.calls.length;
     r = await ask(h, 'RONGMOT xin chào');
     t('Kira trả nội dung rỗng → tự thử lại và trả lời được', r.code === 200 && r.body.ok && mock.calls.length - b2 === 2, `${r.code} calls=${mock.calls.length - b2}`);
+
+    // --- cau tra loi bi cat ngang vi het gioi han token (thuc te 09/12/2026: kira-2.5-flash dung o "...nam 202", "...can hoan tat")
+    const HLV = 'Hạn đăng ký khóa HLV 2026 là khi nào?';
+    let bc = mock.calls.length;
+    r = await ask(h, `${HLV} CATNGANG`);
+    const cn = mock.calls.slice(bc);
+    t('Bị cắt vì hết token (finish_reason "length") → hỏi lại cùng mô hình với giới hạn gấp đôi, trả câu trả lời trọn vẹn', r.code === 200 && cn.length === 2 && cn[1].max_tokens === cn[0].max_tokens * 2 && cn[1].model === cn[0].model && /18\/12\/2026\.$/.test(r.body.answer) && !r.body.cut, `${r.code} calls=${cn.length} tokens=${cn.map(x => x.max_tokens)} …${r.body.answer?.slice(-40)}`);
+    bc = mock.calls.length;
+    r = await ask(h, `${HLV} CATMAI`);
+    t('Lần nào cũng bị cắt → bỏ phần câu dở dang, giữ các dòng trọn vẹn, kèm lời mời xem liên kết bên dưới', r.code === 200 && r.body.cut === true && /Hồ sơ\*\*: nộp trước 12:00 ngày 18\/12\/2026/.test(r.body.answer) && !/thông b|Lệ phí/.test(r.body.answer) && /liên kết bên dưới ạ\.$/.test(r.body.answer) && r.body.sources?.length > 0 && mock.calls.length - bc === 3, `calls=${mock.calls.length - bc} ${JSON.stringify(r.body.answer)}`);
+    r = await ask(h, `${HLV} CATHET`);
+    t('Bị cắt ngay câu đầu (không còn câu nào trọn vẹn) → báo lỗi lịch sự, không đưa "năm 202" cho khách', r.code === 502 && !/năm 202/.test(r.body.answer) && /Văn phòng/.test(r.body.answer), `${r.code} ${r.body.answer}`);
+    bc = mock.calls.length;
+    r = await ask(h, `${HLV} CATNGUON`);
+    t('Bị cắt sau khi đã viết dòng NGUỒN → câu trả lời vẫn trọn vẹn, không hỏi lại', r.code === 200 && mock.calls.length - bc === 1 && /17\/12\/2026 ạ\.$/.test(r.body.answer) && !r.body.cut, `calls=${mock.calls.length - bc} ${r.body.answer}`);
+    r = await ask(h, `${HLV} CATKHONGLYDO`);
+    t('Kira không báo finish_reason nhưng dùng hết token, câu cuối dở dang → vẫn nhận ra và cắt gọn', r.code === 200 && r.body.cut === true && /^Dạ, hạn chót đăng ký online là 23:00 ngày 17\/12\/2026 ạ\./.test(r.body.answer) && !/hoàn tất/.test(r.body.answer), JSON.stringify(r.body.answer));
+    {
+      const c1 = trimToSentence('Dạ, hạn chót là 23:00 ngày 17/12/2026 tại TP.HCM, lệ phí 700.000đ ạ. Sau đó, anh/chị cần hoàn tất');
+      const c2 = trimToSentence('Dạ, thông tin như sau:\n\n- **Địa điểm**: Hà Nội\n- **Thời gian**: 20/1');
+      const c3 = trimToSentence('Dạ, các bước như sau:\n1. Đăng ký online.\n2. Nộp hồ sơ trước 18/12/2026.\n3.');
+      const c4 = trimToSentence('Dạ, thông tin như sau:\n- **Địa');
+      const c5 = trimToSentence('Dạ, hạn chót là 23:00 ngày 17 tháng 12 năm 202');
+      t('Cắt gọn câu dở dang: giữ "TP.HCM", "700.000đ", bỏ số thứ tự/dòng dẫn trơ trọi, không để sót "**"', c1 === 'Dạ, hạn chót là 23:00 ngày 17/12/2026 tại TP.HCM, lệ phí 700.000đ ạ.' && c2 === 'Dạ, thông tin như sau:\n\n- **Địa điểm**: Hà Nội' && c3 === 'Dạ, các bước như sau:\n1. Đăng ký online.\n2. Nộp hồ sơ trước 18/12/2026.' && c4 === '' && c5 === '', JSON.stringify([c1, c2, c3, c4, c5]));
+    }
     const bad401 = mk({ KIRA_API_KEY: 'khoa-sai' });
     r = await ask(bad401, 'xin chào');
     t('Khóa sai (401 từ Kira): không lộ lỗi cho khách, báo trợ lý chưa hoạt động', r.code === 503 && r.body.code === 'auth' && !/Invalid|khoa-sai/.test(JSON.stringify(r.body)));
