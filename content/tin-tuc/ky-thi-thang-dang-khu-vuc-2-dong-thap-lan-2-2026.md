@@ -14,3 +14,11 @@ summary: Kỳ thi diễn ra ngày 13 tháng 12 năm 2026 tại Nhà thi đấu �
 
 - **Danh sách và kết quả tham dự:** [Xem danh sách và kết quả tham dự](https://tkdvn1996.net/kythidang?ma=2026_DTHA_K2L2)
 - **Đăng ký:** [Đăng ký dự thi](https://tkdvn1996.net/dangky/thidang?ma=2026_DTHA_K2L2)
+
+## Danh sách Hội đồng Kỹ thuật
+
+1. Nguyễn Minh Trí, 6 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám sát/Giám khảo
+2. Thiều Trọng Thanh Tâm, 7 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+3. Trần Tiến Khoa, 6 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+4. Trần Lê Dung, 7 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+5. Lương Văn Liêm, 7 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
