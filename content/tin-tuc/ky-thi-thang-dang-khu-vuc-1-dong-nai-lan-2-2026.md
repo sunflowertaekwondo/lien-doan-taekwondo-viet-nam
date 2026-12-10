@@ -17,8 +17,7 @@ summary: Kỳ thi diễn ra ngày 3 tháng 1 năm 2027 tại Nhà thi đấu Th�
 
 ## Danh sách Hội đồng Kỹ thuật
 
-1. Nguyễn Thanh Huy, 8 đẳng Kukkiwon – Phó Chủ tịch Hội đồng Kỹ thuật – Giám sát
-2. Ngô Thị Thùy Dung, 6 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-3. Nguyễn Văn Bình, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-4. Nguyễn Hoàng Huy, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
-5. Nguyễn Trường Hoàng, 7 đẳng Kukkiwon – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+1. Nguyễn Quốc Hùng, 5 đẳng VTF – Ủy viên Ban Chấp hành VTF – Giám sát
+2. Nguyễn Văn Bình, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+3. Trần Tiến Khoa, 6 đẳng – Ủy viên Hội đồng Kỹ thuật – Giám khảo
+4. Nguyễn Văn Bình, 7 đẳng VTF – Ủy viên Hội đồng Kỹ thuật – Giám khảo
