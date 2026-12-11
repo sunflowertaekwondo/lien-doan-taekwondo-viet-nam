@@ -234,6 +234,160 @@
    "Các chuyên gia là thành viên Hội đồng Kỹ thuật VTF"
   ]
  },
+ "huongDanDangKy": {
+  "_ghi_chu": "Ban trinh chieu Google Slides 'Huong dan dang ky Khoa Dao tao HLV 2026' (9 trang, chu so huu dungtkd1995, nguoi quan tri trang gui ngay 11/12/2026, id 132YFtjBb4-sUCaLx4GtuwpZvPAc6CsVkd_suY7OaBKg). Chu chep dung ban trinh chieu; chi bo 'Co' truoc ten (hotline 'Co Thuy Dung' -> 'Thuy Dung'). Ban trinh chieu KHONG co link form cua Buoc 3 (trang 6 de trong) -> trang khong ghi link, cho nguoi quan tri cung cap. Khac Thong bao 189: (1) 04 anh 3x4 (TB ghi 02); (2) le phi nop cho Thay/Co chu quan truoc 14/12, chu quan chot DS va dong phi online 14-17/12 (TB ghi hoan tat ho so, dong tien truoc 12:00 18/12 tai VP); (3) HLV hoc lai lop cu chi nop photo The HLV. Nguoi quan tri yeu cau cap nhat theo ban huong dan nen muc Dang ky hien quy trinh 6 buoc; han dang ky online 23:00 17/12 cua TB van giu (khong mau thuan). Hinh minh hoa Buoc 2 cat tu anh trong trang 4 (bo thanh trinh duyet; du lieu mau da che).",
+  "ten": "Hướng dẫn đăng ký Khóa Đào tạo HLV",
+  "moTa": "Quy trình 6 bước đăng ký trực tuyến, rà soát thông tin hội viên, chốt danh sách và nộp hồ sơ giấy",
+  "capNhat": "2026-12-11",
+  "buoc": [
+   {
+    "so": 1,
+    "ngan": "Đăng ký Online",
+    "tomTat": "Gửi thông tin tại cổng đăng ký khóa học VTF.",
+    "nhom": "Bước 1 • Cổng đăng ký khóa học",
+    "ten": "Điền thông tin đăng ký online",
+    "link": {
+     "url": "https://tkdvn1996.net/dangky/khoahoc",
+     "nhan": "Mở cổng đăng ký khóa học"
+    },
+    "y": [
+     "Chọn đúng lớp tập huấn, lớp dự thi HĐKT/GS/GK"
+    ]
+   },
+   {
+    "so": 2,
+    "ngan": "Cập nhật Hội viên",
+    "tomTat": "Kiểm tra Gmail thi và thông tin in chứng nhận.",
+    "nhom": "Bước 2 • Cổng thông tin hội viên",
+    "ten": "Kiểm tra & bổ sung hồ sơ",
+    "link": {
+     "url": "https://tkdvnhoivien.netlify.app/#/thong-tin",
+     "nhan": "Mở cổng thông tin hội viên"
+    },
+    "y": [
+     "Gmail cá nhân: Dùng đăng nhập bài thi.",
+     "Thông tin cá nhân: Dùng in giấy chứng nhận."
+    ],
+    "luuYTieuDe": "Lưu ý khi kiểm tra hồ sơ",
+    "luuY": [
+     [
+      "Gmail cá nhân",
+      "Bắt buộc chính xác để nhận link đăng nhập thi lý thuyết."
+     ],
+     [
+      "Họ tên, Ngày sinh, CCCD, Địa chỉ",
+      "Dữ liệu xuất trực tiếp lên Giấy chứng nhận."
+     ],
+     [
+      "Mã chuyên môn",
+      "Rà soát Mã Kukkiwon, Mã HLV, Trọng tài, Giám khảo."
+     ]
+    ],
+    "viSao": {
+     "tieuDe": "Vì sao cần rà soát kỹ ở Bước 2?",
+     "noiDung": [
+      "Hệ thống tự động trích xuất Họ tên, Ngày sinh, Số CCCD và Địa chỉ từ hồ sơ hội viên để in phôi chứng nhận.",
+      "Nếu sai lệch thông tin, Thầy/Cô cần khai báo điều chỉnh ngay ở Bước 3 trước khi chốt danh sách."
+     ]
+    },
+    "hinh": {
+     "file": "khoa-hlv-2026-cong-hoi-vien-minh-hoa",
+     "w": 663,
+     "h": 361,
+     "alt": "Minh họa trang Hồ sơ Hội viên trên VTF Portal với thông tin mẫu đã che: mã định danh V-xxxxx, họ tên Nguyễn Văn A, khối Thông tin cá nhân (ngày sinh, giới tính, CCCD, trình độ văn hóa, email, địa chỉ) và khối Thông tin chuyên môn (Mã Kukkiwon, Mã HLV, Mã Trọng tài, Mã Giám khảo).",
+     "chuThich": "Minh họa Bước 2: các trường bắt buộc kiểm tra trên VTF Portal (đã bảo mật thông tin mẫu)"
+    }
+   },
+   {
+    "so": 3,
+    "ngan": "Nộp ảnh hồ sơ",
+    "tomTat": "Điền form xác nhận và tải tệp hồ sơ lên.",
+    "nhom": "Xác nhận & tải tệp",
+    "ten": "Điền form cập nhật & Nộp ảnh hồ sơ",
+    "con": [
+     [
+      "Thông tin định danh",
+      "Nhập Đơn vị, Mã HV (V-000xxx) và Họ tên."
+     ],
+     [
+      "Chọn Đã đúng / Cập nhật",
+      "Chọn \"Đã đúng\" hoặc nhập nội dung cần sửa."
+     ],
+     [
+      "Tải ảnh / File hồ sơ",
+      "Up ảnh văn bằng, thẻ HLV, ảnh 3×4 cm."
+     ]
+    ]
+   },
+   {
+    "so": 4,
+    "ngan": "Nộp lệ phí đơn vị",
+    "tomTat": "Đóng phí cho Thầy/Cô chủ quản trước 14/12.",
+    "nhom": "Hoàn tất & theo dõi duyệt",
+    "ten": "Nộp lệ phí tham dự",
+    "han": "2026-12-13T23:59:59+07:00",
+    "hanChu": "Trước 14/12/2026",
+    "noiDung": [
+     "Liên hệ Thầy/Cô chủ quản đơn vị để nộp lệ phí tham dự."
+    ]
+   },
+   {
+    "so": 5,
+    "ngan": "Chốt DS & Duyệt",
+    "tomTat": "Chủ quản chốt DS (14–17/12) và xem Trạng thái.",
+    "nhom": "Hoàn tất & theo dõi duyệt",
+    "ten": "Chốt danh sách & Xem trạng thái",
+    "han": "2026-12-17T23:59:59+07:00",
+    "hanChu": "14 – 17/12/2026",
+    "noiDung": [
+     "Chủ quản đơn vị chốt danh sách lớp & đóng phí online (19h–24h; TP.HCM theo CLB)."
+    ],
+    "traCuu": "Tra cứu cột \"Trạng thái\" tại:",
+    "links": [
+     "dsKhoaHlv",
+     "dsHdkt"
+    ]
+   },
+   {
+    "so": 6,
+    "ngan": "Nộp hồ sơ giấy",
+    "tomTat": "Nộp đủ hồ sơ + 4 ảnh thẻ về VP Liên đoàn.",
+    "nhom": "Hoàn tất bản cứng",
+    "ten": "Nộp hồ sơ giấy đầy đủ về Văn phòng VTF",
+    "hoSoTieuDe": "Danh mục hồ sơ bản giấy",
+    "hoSo": [
+     [
+      "Nộp đủ 04 ảnh thẻ 3×4 cm",
+      "Phía sau mỗi tấm ảnh bắt buộc ghi rõ Mã HV (V-000xxx) và Họ tên để tránh thất lạc khi in thẻ và văn bằng."
+     ],
+     [
+      "Danh sách đơn vị",
+      "Bản chính có đóng dấu tròn cơ quan chủ quản."
+     ],
+     [
+      "Văn bằng học lực",
+      "01 bản photo (THCS / THPT / ĐH...)."
+     ],
+     [
+      "Văn bằng đẳng VTF",
+      "01 bản photo."
+     ]
+    ],
+    "luuY": "HLV học lại lớp cũ chỉ cần nộp photo Thẻ HLV, không cần nộp văn bằng học lực và đẳng.",
+    "noiNhan": "VP Liên đoàn Taekwondo Việt Nam (219 Lý Thường Kiệt, P. Phú Thọ, TP.HCM).",
+    "anhTieuDe": "Lưu ý bắt buộc về ảnh thẻ",
+    "mauAnh": "V-000XXX – NGUYỄN VĂN A"
+   }
+  ],
+  "ketThuc": "Chúc Quý Thầy/Cô hoàn thành tốt khóa tập huấn!",
+  "nhacNho": "Vui lòng hoàn tất rà soát thông tin cá nhân và nộp lệ phí cho chủ quản đơn vị đúng thời hạn",
+  "hoTro": {
+   "nhan": "Hỗ trợ trực tiếp & chốt danh sách",
+   "so": "0396999901",
+   "soChu": "0396 999 901",
+   "ten": "Thùy Dung"
+  }
+ },
  "dangKy": {
   "buoc": [
    {

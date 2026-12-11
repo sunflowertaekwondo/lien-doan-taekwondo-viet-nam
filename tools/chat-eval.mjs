@@ -170,9 +170,17 @@ export const CASES = [
   ['Kiểm tra danh sách tuyển chọn HĐKT giám sát giám khảo ở đâu?', [KH], 'Kiểm tra danh sách và kết quả tham dự tuyển chọn HĐKT-GSGK'],
   ['Lệ phí thi thăng 5 đẳng tháng 12 năm 2026 bao nhiêu?', [KH], '1.200.000 đồng'],
   ['Ngày 22/12 khóa HLV học gì?', [KH], 'Dinh dưỡng & Bệnh béo phì'],
-  ['Hồ sơ tham dự khóa HLV gồm những gì?', [KH], 'ảnh màu 3 x 4 cm'],
+  ['Hồ sơ tham dự khóa HLV gồm những gì?', [KH], '04 ảnh thẻ'],
   ['Giảng viên khóa HLV 2026 là ai?', [KH], 'Lê Thanh Liêm'],
   ['Thi cuối khóa HLV trực tuyến vào đâu?', [KH], 'Học & Thi'],
+  // quy trinh 6 buoc dang ky khoa HLV (ban huong dan 11/12/2026)
+  ['Đăng ký khóa HLV gồm mấy bước?', [KH], 'Quy trình 6 bước'],
+  ['Kiểm tra, cập nhật thông tin hội viên và Gmail để thi ở đâu?', [KH], 'Cổng thông tin hội viên'],
+  ['Nộp lệ phí khóa HLV cho ai, trước ngày nào?', [KH], 'chủ quản'],
+  ['Cần nộp mấy ảnh thẻ cho khóa HLV?', [KH], '04 ảnh thẻ'],
+  ['Phía sau ảnh thẻ phải ghi gì?', [KH], 'Mã HV'],
+  ['HLV học lại lớp cũ cần nộp hồ sơ gì?', [KH], 'photo Thẻ HLV'],
+  ['Chủ quản đơn vị chốt danh sách khóa HLV khi nào?', [KH], '14 – 17/12/2026'],
 ];
 
 export function runEval(dist, { k = 5, verbose = false } = {}) {

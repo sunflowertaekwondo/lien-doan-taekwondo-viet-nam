@@ -606,7 +606,7 @@ const purposes = [
     body: [
       khLive && (c => sec('khoa-hlv', 'Khóa đào tạo, bồi dưỡng HLV toàn quốc 2026', `<div class="dh-banner" data-end="${KHN.ketThuc}T23:59:59+07:00">
           <div class="dh-date"><b>${khRangeTop}</b><span>Khóa HLV toàn quốc</span></div>
-          <div class="dh-text"><p><strong>${esc(KHN.diaDiem.ten)}</strong><br>${esc(KHN.diaDiem.diaChi)}</p><p>${esc(KHN.tieuDePhu)}.</p><p>Hạn đăng ký online: ${esc(KHN.dangKy.buoc[0].hanChu)}; hoàn tất hồ sơ, đóng tiền trước ${esc(KHN.dangKy.buoc[1].hanChu)}.</p></div>
+          <div class="dh-text"><p><strong>${esc(KHN.diaDiem.ten)}</strong><br>${esc(KHN.diaDiem.diaChi)}</p><p>${esc(KHN.tieuDePhu)}.</p><p>Hạn đăng ký online: ${esc(KHN.dangKy.buoc[0].hanChu)}; nộp lệ phí cho Thầy/Cô chủ quản đơn vị ${esc(KHN.huongDanDangKy.buoc[3].hanChu.toLowerCase())}; chủ quản chốt danh sách ${esc(KHN.huongDanDangKy.buoc[4].hanChu)}.</p></div>
           <div class="btns"><a class="btn btn-red" href="${KH_PATH}">Xem thông tin khóa học ${icon('arrow-right')}</a></div>
         </div>`, '', c)),
       dhLive && (c => sec('dai-hoi', `${DH.tenNgan} – ${DH.batDau.slice(0, 4)}`, `<div class="dh-banner" data-end="${DH.ketThuc}T23:59:59+07:00">
@@ -997,7 +997,7 @@ const checkInTable = () => {
   const K = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'khoa-hlv-2026.json'), 'utf8'));
   const KH_PATH = '/khoa-hlv-2026', m = metaFor(KH_PATH);
   const crumbs = [['Lịch thi đấu', '/lich-thi-dau'], ['Khóa HLV toàn quốc 2026', null]];
-  const L = K.lienKet, DK = K.dangKy, VB = K.vanBan, KP = K.kinhPhi, HA = K.hinhAnh;
+  const L = K.lienKet, DK = K.dangKy, VB = K.vanBan, KP = K.kinhPhi, HA = K.hinhAnh, HD = K.huongDanDangKy;
   const khRange = `${viDate(K.batDau).slice(0, 5)} – ${viDate(K.ketThuc)}`;
   const LINK_IC = { dangKy: 'file', dsKhoaHlv: 'search', dsHdkt: 'search', thi: 'book' };
   const linkCard = k => `<a class="kh-link kh-link-${k}" href="${esc(L[k].url)}" target="_blank" rel="noopener"><span class="kh-link-ic">${icon(LINK_IC[k])}</span><span class="kh-link-t"><strong>${esc(L[k].nhan)}</strong>${L[k].ghiChu ? `<small>${esc(L[k].ghiChu)}</small>` : ''}</span>${icon('external')}</a>`;
@@ -1044,7 +1044,7 @@ const checkInTable = () => {
         <div class="kh-links">${['dangKy', 'dsKhoaHlv', 'dsHdkt', 'thi'].map(linkCard).join('')}</div>
         <div class="grid g2 kh-where">
           <div class="card"><h3>${icon('pin')} Địa điểm</h3><p><strong>${esc(K.diaDiem.ten)}</strong><br>${esc(K.diaDiem.diaChi)}</p><p class="more"><a class="ref" href="${mapsUrl(`${K.diaDiem.ten}, ${K.diaDiem.diaChi}`)}" target="_blank" rel="noopener">${icon('pin')}Xem bản đồ</a></p></div>
-          <div class="card"><h3>${icon('phone')} ${esc(DK.hotline.nhan)}</h3><p><a class="kh-tel" href="tel:${esc(DK.hotline.so)}">${esc(DK.hotline.so)}</a> (${esc(DK.hotline.ten)})</p><p>Đăng ký online trước <strong>${esc(DK.buoc[0].hanChu)}</strong>; hoàn tất hồ sơ, đóng tiền trước <strong>${esc(DK.buoc[1].hanChu)}</strong>.</p></div>
+          <div class="card"><h3>${icon('phone')} ${esc(DK.hotline.nhan)}</h3><p><a class="kh-tel" href="tel:${esc(DK.hotline.so)}">${esc(DK.hotline.so)}</a> (${esc(DK.hotline.ten)})</p><p>Đăng ký online trước <strong>${esc(DK.buoc[0].hanChu)}</strong>; nộp lệ phí cho Thầy/Cô chủ quản đơn vị <strong>${esc(HD.buoc[3].hanChu.toLowerCase())}</strong>; chủ quản chốt danh sách <strong>${esc(HD.buoc[4].hanChu)}</strong>. Xem <a href="#dang-ky">quy trình 6 bước đăng ký</a>.</p></div>
         </div>`, `Thông báo số ${esc(VB.so)} ngày ${viDate(VB.ngay)} của Liên đoàn Taekwondo Việt Nam: ${esc(K.thoiGian)}.`),
       sec('doi-tuong', 'Đối tượng và điều kiện tham dự', `<h3 class="sub-h">Đối tượng</h3>
         <ul class="bullets">${K.doiTuong.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -1070,15 +1070,34 @@ const checkInTable = () => {
           <div class="kh-reg-t"><strong>${esc(L.dangKy.nhan)}</strong><p>${esc(L.dangKy.ghiChu)}</p></div>
           ${extA(L.dangKy.url, esc(L.dangKy.ngan))}
         </div>
-        <ol class="kh-steps">${DK.buoc.map(b => `<li class="kh-step"><span class="kh-step-n" aria-hidden="true">${b.so}</span><div><h3>Bước ${b.so}: ${esc(b.ten)}</h3>
-          <p class="kh-han">${icon('clock')}<span>Hạn chót: <strong>${esc(b.hanChu)}</strong></span>${count(b)}</p>
-          ${b.noiDung.map(p => `<p>${esc(p)}</p>`).join('')}</div></li>`).join('')}</ol>
+        <h3 class="sub-h">Quy trình 6 bước đăng ký & hoàn tất hồ sơ tham dự</h3>
+        <ol class="kh-flow">${HD.buoc.map(b => `<li><a href="#dk-b${b.so}"><span class="kh-flow-n">B${b.so}</span><strong>${esc(b.ngan)}</strong><small>${esc(b.tomTat)}</small></a></li>`).join('')}</ol>
+        <div class="kh-dks">${HD.buoc.map(b => `<article class="kh-dk" id="dk-b${b.so}" aria-labelledby="h-dk-b${b.so}">
+          <div class="kh-dk-h"><span class="kh-dk-n" aria-hidden="true">${b.so}</span><div><p class="kh-dk-tag">${esc(b.nhom)}</p><h3 id="h-dk-b${b.so}">Bước ${b.so}: ${esc(b.ten)}</h3></div></div>
+          <div class="kh-dk-b">
+            ${b.hanChu ? `<p class="kh-han">${icon('clock')}<span>Thời hạn: <strong>${esc(b.hanChu)}</strong></span>${count(b)}</p>` : ''}
+            ${b.so === 1 ? `<p class="kh-han">${icon('clock')}<span>Hạn chót đăng ký online (Thông báo ${esc(VB.so)}): <strong>${esc(DK.buoc[0].hanChu)}</strong></span>${count(DK.buoc[0])}</p>` : ''}
+            ${(b.noiDung || []).map(p => `<p>${esc(p)}</p>`).join('')}
+            ${b.y ? `<ul class="bullets">${b.y.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+            ${b.link ? `<div class="btns">${extA(b.link.url, esc(b.link.nhan))}</div><p class="kh-url">${esc(b.link.url)}</p>` : ''}
+            ${b.luuY && b.luuYTieuDe ? `<div class="kh-dk-2"><div><strong class="kh-dk-st">${esc(b.luuYTieuDe)}</strong><ul class="kh-chk">${b.luuY.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul>
+              <div class="kh-why"><strong>${esc(b.viSao.tieuDe)}</strong>${b.viSao.noiDung.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>
+              <figure class="kh-dk-fig"><a href="/img/${b.hinh.file}.webp" target="_blank" rel="noopener"><img src="/img/${b.hinh.file}.webp" width="${b.hinh.w}" height="${b.hinh.h}" alt="${esc(b.hinh.alt)}" loading="lazy"></a><figcaption>${esc(b.hinh.chuThich)}</figcaption></figure></div>` : ''}
+            ${b.con ? `<ol class="kh-dk-sub">${b.con.map(([k, v], i) => `<li><span class="kh-dk-sn" aria-hidden="true">${i + 1}</span><div><strong>${esc(k)}</strong><p>${esc(v)}</p></div></li>`).join('')}</ol>` : ''}
+            ${b.links ? `<p class="kh-small">${esc(b.traCuu)}</p><div class="kh-links">${b.links.map(linkCard).join('')}</div>` : ''}
+            ${b.hoSo ? `<div class="kh-dk-2"><div><strong class="kh-dk-st">${esc(b.hoSoTieuDe)}</strong><ul class="kh-chk">${b.hoSo.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul>
+              <p class="note">${icon('info')}<span><strong>Lưu ý:</strong> ${esc(b.luuY)}</span></p>
+              <p class="kh-dk-to">${icon('pin')}<span><strong>Nơi nhận:</strong> ${esc(b.noiNhan)}</span></p></div>
+              <div class="kh-photo-tag"><strong>${esc(b.anhTieuDe)}</strong><div class="kh-photo-back" aria-hidden="true"><span>Mặt sau ảnh 3×4</span><b>${esc(b.mauAnh)}</b></div><p>Mẫu ghi sau ảnh: <strong>${esc(b.mauAnh)}</strong></p></div></div>` : ''}
+          </div>
+        </article>`).join('')}</div>
         <div class="grid g2 top">
-          <div class="card"><h3>${icon('file')} Hồ sơ</h3><ul class="bullets">${DK.hoSo.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="kh-small"><strong>Lưu ý:</strong> ${esc(DK.luuY)}</p></div>
-          <div class="card"><h3>${icon('phone')} ${esc(DK.hotline.nhan)}</h3><p><a class="kh-tel" href="tel:${esc(DK.hotline.so)}">${esc(DK.hotline.so)}</a> (${esc(DK.hotline.ten)})</p><p class="kh-small"><strong>${esc(DK.mangTheo)}</strong></p></div>
+          <div class="card kh-help"><h3>${icon('phone')} ${esc(HD.hoTro.nhan)}</h3><p><a class="kh-tel" href="tel:${esc(HD.hoTro.so)}">${esc(HD.hoTro.soChu)}</a> (${esc(HD.hoTro.ten)})</p><p class="kh-small">${esc(HD.nhacNho)}.</p></div>
+          <div class="card"><h3>${icon('users')} Khi đến lớp</h3><p class="kh-small"><strong>${esc(DK.mangTheo)}</strong></p><p class="kh-small">${esc(HD.ketThuc)}</p></div>
         </div>
         <h3 class="sub-h">Sau khi đăng ký</h3>
-        <div class="kh-links">${['dsKhoaHlv', 'dsHdkt', 'thi'].map(linkCard).join('')}</div>`, '', 'alt'),
+        <div class="kh-links">${['dsKhoaHlv', 'dsHdkt', 'thi'].map(linkCard).join('')}</div>
+        ${src(`${esc(HD.ten)} 2026 của Liên đoàn Taekwondo Việt Nam (kèm Thông báo ${esc(VB.so)}), cập nhật trên trang ngày ${viDate(HD.capNhat)}`)}`, esc(HD.moTa) + '.', 'alt'),
       sec('lich-hoat-dong', 'Lịch hoạt động', `<p class="lv-where">${icon('pin')}<span><strong>${esc(K.diaDiem.ten)}</strong> (${esc(K.diaDiem.diaChi)})</span></p>
         <div class="kh-days">${K.lich.map(d => `<article class="kh-day" id="lich-${d.ngay.slice(8, 10)}-${d.ngay.slice(5, 7)}">
           <h3 class="kh-day-h"><b>${viDate(d.ngay).slice(0, 5)}</b> <span>${thu(d.ngay)}</span> <em>${esc(d.nhom)}</em></h3>

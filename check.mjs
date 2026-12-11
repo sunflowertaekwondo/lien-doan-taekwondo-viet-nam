@@ -423,13 +423,16 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
     };
   });
   // bieu trung ky niem 30 nam (tu tep PDF goc 'logo 30Y.pdf' cua nguoi quan tri) o phan dau trang
+  // quy trinh 6 buoc dang ky (ban huong dan 11/12/2026): du 6 the buoc, so do buoc tro dung the, link cong hoi vien
+  const dkOk = await page.evaluate(() => document.querySelectorAll('#dang-ky article.kh-dk').length === 6 && [...document.querySelectorAll('.kh-flow a')].map(a => a.getAttribute('href')).join() === '#dk-b1,#dk-b2,#dk-b3,#dk-b4,#dk-b5,#dk-b6' && Boolean(document.querySelector('#dk-b2 a[href="https://tkdvnhoivien.netlify.app/#/thong-tin"][target="_blank"]')));
   const emblemOk = Boolean(r.emblem) && r.emblem.src === '/img/vtf-30-nam-bieu-trung.webp' && r.emblem.altLen > 30 && (await page.request.get(BASE + r.emblem.src)).ok();
   const norm = t => String(t).replace(/\s+/g, ' ').trim();
   const nd = x => typeof x === 'string' ? [x] : [x.t, ...x.y];
   const want = [K.tieuDe, K.tieuDePhu, K.kyNiem, K.thoiGian, K.diaDiem.ten, K.diaDiem.diaChi, ...K.doiTuong, ...K.dieuKienChung,
     ...K.lop.flatMap(l => [l.ten, l.duocCap, l.noiDung, ...l.the.flat()]), K.kinhPhi.lienDoan, K.kinhPhi.diaPhuong,
     ...[K.kinhPhi.khoaHoc, K.kinhPhi.thiDang].flatMap(t => [t.tieuDe, ...t.cot, ...t.dong.flat()]), ...K.noiDung.lyThuyet, ...K.noiDung.thucHanh,
-    ...K.giangVien.moi, ...K.giangVien.lienDoan, ...K.dangKy.buoc.flatMap(s => [s.ten, s.hanChu, ...s.noiDung]), ...K.dangKy.hoSo, K.dangKy.luuY, K.dangKy.mangTheo,
+    ...K.giangVien.moi, ...K.giangVien.lienDoan, K.dangKy.buoc[0].hanChu, K.dangKy.mangTheo, K.huongDanDangKy.moTa, K.huongDanDangKy.ketThuc, K.huongDanDangKy.nhacNho, K.huongDanDangKy.hoTro.soChu, K.huongDanDangKy.hoTro.ten,
+    ...K.huongDanDangKy.buoc.flatMap(b => [b.ngan, b.tomTat, b.nhom, b.ten, b.hanChu, ...(b.y || []), ...(b.noiDung || []), ...(b.luuY && b.luuYTieuDe ? b.luuY.flat() : []), b.luuYTieuDe, ...(b.viSao ? [b.viSao.tieuDe, ...b.viSao.noiDung] : []), b.hinh && b.hinh.chuThich, ...(b.con || []).flat(), b.traCuu, b.hoSoTieuDe, ...(b.hoSo || []).flat(), typeof b.luuY === "string" ? b.luuY : "", b.noiNhan, b.anhTieuDe, b.mauAnh]),
     K.dangKy.hotline.so, K.dangKy.hotline.ten, ...K.lich.flatMap(d => [d.nhom, ...d.dong.flatMap(x => [...x.gio, ...x.noiDung.flatMap(nd), ...x.nguoi])]),
     ...K.vanBan.trichYeu, ...K.vanBan.canCu, K.vanBan.moDau, ...K.vanBan.ketLuan, K.vanBan.nguoiKy, ...K.vanBan.noiNhan,
     ...K.suKien.flatMap(s => [s.ten, s.moc]), ...Object.values(K.lienKet).flatMap(l => [l.nhan, l.ghiChu || ''])].filter(Boolean).map(norm);
@@ -456,10 +459,10 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   const vnToday = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
   const khHref = /href="[^"]*\/khoa-hlv-2026"/;
   const khLinksOk = vnToday > K.ketThuc || (khHref.test(homeHtml) && khHref.test(lichHtml));
-  const ok = emblemOk && khLinksOk && photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
+  const ok = dkOk && emblemOk && khLinksOk && photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
     && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && weekdayOk && !honor && redirOk && missing.length === 0;
   check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch đúng thứ theo lịch 2026, không có Ông/Bà, ảnh khóa trước, có liên kết từ trang chủ và Lịch thi đấu, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
-    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ emblemOk, khLinksOk, photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, weekdayOk, honor, redirOk }));
+    missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ dkOk, emblemOk, khLinksOk, photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, weekdayOk, honor, redirOk }));
   await ctx.close();
 }
 
