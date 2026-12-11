@@ -1087,7 +1087,7 @@ const checkInTable = () => {
             ${b.links ? `<p class="kh-small">${esc(b.traCuu)}</p><div class="kh-links">${b.links.map(linkCard).join('')}</div>` : ''}
             ${b.hoSo ? `<div class="kh-dk-2"><div><strong class="kh-dk-st">${esc(b.hoSoTieuDe)}</strong><ul class="kh-chk">${b.hoSo.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul>
               <p class="note">${icon('info')}<span><strong>Lưu ý:</strong> ${esc(b.luuY)}</span></p>
-              <p class="kh-dk-to">${icon('pin')}<span><strong>Nơi nhận:</strong> ${esc(b.noiNhan)}</span></p></div>
+              <p class="kh-dk-to">${icon('pin')}<span><strong>Nơi nhận:</strong> ${esc(b.noiNhan)}</span></p>${b.lienHe ? `<p class="kh-dk-to">${icon('phone')}<span><strong>${esc(b.lienHe.nhan)}:</strong> <a href="tel:${esc(b.lienHe.so)}">${esc(b.lienHe.soChu)}</a> (${esc(b.lienHe.ten)})</span></p>` : ''}</div>
               <div class="kh-photo-tag"><strong>${esc(b.anhTieuDe)}</strong><div class="kh-photo-back" aria-hidden="true"><span>Mặt sau ảnh 3×4</span><b>${esc(b.mauAnh)}</b></div><p>Mẫu ghi sau ảnh: <strong>${esc(b.mauAnh)}</strong></p></div></div>` : ''}
           </div>
         </article>`).join('')}</div>

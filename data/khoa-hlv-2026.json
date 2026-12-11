@@ -250,7 +250,7 @@
   ]
  },
  "huongDanDangKy": {
-  "_ghi_chu": "Ban trinh chieu Google Slides 'Huong dan dang ky Khoa Dao tao HLV 2026' (9 trang, chu so huu dungtkd1995, nguoi quan tri trang gui ngay 11/12/2026, id 132YFtjBb4-sUCaLx4GtuwpZvPAc6CsVkd_suY7OaBKg). Chu chep dung ban trinh chieu; chi bo 'Co' truoc ten (hotline 'Co Thuy Dung' -> 'Thuy Dung'). Ban trinh chieu khong co link form; ngay 11/12/2026 nguoi quan tri gui 3 link: Buoc 3 = link 1 (forms.gle/9MNtXPW2ZF8Mddk27; ban gui ghi 'Mdđk27' do bo go Telex, ban co 'đ' bao loi 400, ban 'dd' chuyen dung toi Google Form; form nay bat dang nhap Google nen khong doc duoc tieu de), Buoc 5 = link 2 (forms.gle/fUS6dpxPe9nxNFDk8, tieu de form '2. DANG KY KHUNG GIO CHOT DANH SACH ONLINE & DONG LE PHI VTF 2026'), Buoc 6 = link 3 (forms.gle/8VEgxaMakB1PDroS8, tieu de form '3. DANG KY KHUNG GIO NOP HO SO GIAY (BAN CUNG) VTF 2026'). Dong ghi chu duoi nut tom tat dung mo ta trong form (doc ngay 11/12/2026); khong chep so dien thoai lien he trong form 3. Khac Thong bao 189: (1) 04 anh 3x4 (TB ghi 02); (2) le phi nop cho Thay/Co chu quan truoc 14/12, chu quan chot DS va dong phi online 14-17/12 (TB ghi hoan tat ho so, dong tien truoc 12:00 18/12 tai VP); (3) HLV hoc lai lop cu chi nop photo The HLV. Nguoi quan tri yeu cau cap nhat theo ban huong dan nen muc Dang ky hien quy trinh 6 buoc; han dang ky online 23:00 17/12 cua TB van giu (khong mau thuan). Hinh minh hoa Buoc 2 cat tu anh trong trang 4 (bo thanh trinh duyet; du lieu mau da che).",
+  "_ghi_chu": "Ban trinh chieu Google Slides 'Huong dan dang ky Khoa Dao tao HLV 2026' (9 trang, chu so huu dungtkd1995, nguoi quan tri trang gui ngay 11/12/2026, id 132YFtjBb4-sUCaLx4GtuwpZvPAc6CsVkd_suY7OaBKg). Chu chep dung ban trinh chieu; chi bo 'Co' truoc ten (hotline 'Co Thuy Dung' -> 'Thuy Dung'). Ban trinh chieu khong co link form; ngay 11/12/2026 nguoi quan tri gui 3 link: Buoc 3 = link 1 (forms.gle/9MNtXPW2ZF8Mddk27; ban gui ghi 'Mdđk27' do bo go Telex, ban co 'đ' bao loi 400, ban 'dd' chuyen dung toi Google Form; form nay bat dang nhap Google nen khong doc duoc tieu de), Buoc 5 = link 2 (forms.gle/fUS6dpxPe9nxNFDk8, tieu de form '2. DANG KY KHUNG GIO CHOT DANH SACH ONLINE & DONG LE PHI VTF 2026'), Buoc 6 = link 3 (forms.gle/8VEgxaMakB1PDroS8, tieu de form '3. DANG KY KHUNG GIO NOP HO SO GIAY (BAN CUNG) VTF 2026'). Dong ghi chu duoi nut tom tat dung mo ta trong form (doc ngay 11/12/2026). Cung ngay nguoi quan tri dong y them vao Buoc 6 hai thong tin lay tu form 3: han chot 12h00 ngay 18/12/2026 (form 3 ghi 'Han chot tai VP Lien doan la 12h00 theo Thong bao 189/TB-VTF') va lien he nop ho so giay Tuan Anh 0974 53 85 32. Khac Thong bao 189: (1) 04 anh 3x4 (TB ghi 02); (2) le phi nop cho Thay/Co chu quan truoc 14/12, chu quan chot DS va dong phi online 14-17/12 (TB ghi hoan tat ho so, dong tien truoc 12:00 18/12 tai VP); (3) HLV hoc lai lop cu chi nop photo The HLV. Nguoi quan tri yeu cau cap nhat theo ban huong dan nen muc Dang ky hien quy trinh 6 buoc; han dang ky online 23:00 17/12 cua TB van giu (khong mau thuan). Hinh minh hoa Buoc 2 cat tu anh trong trang 4 (bo thanh trinh duyet; du lieu mau da che).",
   "ten": "Hướng dẫn đăng ký Khóa Đào tạo HLV",
   "moTa": "Quy trình 6 bước đăng ký trực tuyến, rà soát thông tin hội viên, chốt danh sách và nộp hồ sơ giấy",
   "capNhat": "2026-12-11",
@@ -379,6 +379,8 @@
     "tomTat": "Nộp đủ hồ sơ + 4 ảnh thẻ về VP Liên đoàn.",
     "nhom": "Hoàn tất bản cứng",
     "ten": "Nộp hồ sơ giấy đầy đủ về Văn phòng VTF",
+    "han": "2026-12-18T12:00:00+07:00",
+    "hanChu": "Trước 12h00 ngày 18/12/2026 (Thông báo 189/TB-VTF)",
     "link": {
      "url": "https://forms.gle/8VEgxaMakB1PDroS8",
      "nhan": "Đăng ký khung giờ nộp hồ sơ giấy",
@@ -405,6 +407,12 @@
     ],
     "luuY": "HLV học lại lớp cũ chỉ cần nộp photo Thẻ HLV, không cần nộp văn bằng học lực và đẳng.",
     "noiNhan": "VP Liên đoàn Taekwondo Việt Nam (219 Lý Thường Kiệt, P. Phú Thọ, TP.HCM).",
+    "lienHe": {
+     "nhan": "Liên hệ nộp hồ sơ giấy",
+     "ten": "Tuấn Anh",
+     "so": "0974538532",
+     "soChu": "0974 53 85 32"
+    },
     "anhTieuDe": "Lưu ý bắt buộc về ảnh thẻ",
     "mauAnh": "V-000XXX – NGUYỄN VĂN A"
    }
