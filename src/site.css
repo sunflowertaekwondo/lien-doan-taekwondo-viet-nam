@@ -1210,6 +1210,11 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 [data-theme="dark"] .kh-link-ic { background: var(--c-blue-700); }
 .kh-link-t strong { display: block; color: var(--heading); line-height: var(--lh-tight); }
 .kh-link-t small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); }
+#thi-thang-dang { scroll-margin-top: calc(var(--hdr) + 76px); }
+.kh-thi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin: 0 0 var(--sp-6); }
+.kh-thi-k { display: flex; flex-direction: column; gap: var(--sp-3); }
+.kh-thi-k h4 { margin: 0; font-size: var(--fs-lg); color: var(--heading); }
+@media (max-width: 900px) { .kh-thi { grid-template-columns: minmax(0, 1fr); } }
 .kh-link > .ic:last-child { flex: none; margin-left: auto; width: 18px; height: 18px; color: var(--muted); }
 .kh-where { margin-top: var(--sp-2); }
 .kh-tel { font-size: var(--fs-xl); font-weight: 800; }

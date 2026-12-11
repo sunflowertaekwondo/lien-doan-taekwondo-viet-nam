@@ -1032,7 +1032,7 @@ const checkInTable = () => {
     body: `
     <nav class="tabs" aria-label="Trong trang này"><div class="container"><a href="#tong-quan">Tổng quan</a><a href="#doi-tuong">Đối tượng, điều kiện</a><a href="#kinh-phi">Kinh phí</a><a class="hot" href="#dang-ky">Đăng ký, hồ sơ</a><a href="#lich-hoat-dong">Lịch hoạt động</a><a href="#noi-dung-khoa-hoc">Nội dung</a><a href="#giang-vien">Giảng viên</a><a href="#hinh-anh">Hình ảnh</a><a href="#van-ban">Văn bản</a></div></nav>` + [
       sec('tong-quan', 'Tổng quan', `<p class="kh-intro">${esc(VB.moDau)}</p>
-        <ol class="kh-events">${K.suKien.map(s => `<li class="kh-ev"><span class="kh-ev-n" aria-hidden="true">${s.so}</span><h3>${esc(s.ten)}</h3><p class="kh-ev-d">${icon('calendar')}<span>${esc(s.moc)}</span></p><div class="kh-ev-links">${s.lienKet.length ? s.lienKet.map(k => `<a href="${esc(L[k].url)}" target="_blank" rel="noopener">${esc(L[k].ngan)}${icon('external')}</a>`).join('') : `<a href="#lich-hoat-dong">Xem lịch hoạt động${icon('arrow-right')}</a>`}</div></li>`).join('')}</ol>
+        <ol class="kh-events">${K.suKien.map(s => `<li class="kh-ev"><span class="kh-ev-n" aria-hidden="true">${s.so}</span><h3>${esc(s.ten)}</h3><p class="kh-ev-d">${icon('calendar')}<span>${esc(s.moc)}</span></p><div class="kh-ev-links">${s.lienKet.length ? s.lienKet.map(k => `<a href="${esc(L[k].url)}" target="_blank" rel="noopener">${esc(L[k].ngan)}${icon('external')}</a>`).join('') : s.neo ? `<a href="${s.neo}">${esc(s.neoNhan)}${icon('arrow-right')}</a><a href="#lich-hoat-dong">Xem lịch hoạt động${icon('arrow-right')}</a>` : `<a href="#lich-hoat-dong">Xem lịch hoạt động${icon('arrow-right')}</a>`}</div></li>`).join('')}</ol>
         <figure class="kh-photo"><a href="/img/${HA.tieuBieu.file}.webp" target="_blank" rel="noopener"><picture><img src="/img/${HA.tieuBieu.file}.webp" width="${HA.tieuBieu.w}" height="${HA.tieuBieu.h}" alt="${esc(HA.tieuBieu.alt)}" loading="lazy"></picture></a><figcaption>${esc(HA.tieuBieu.chuThich)}</figcaption></figure>
         <ul class="cal-stats">
           <li><b>${khRange}</b><span>thời gian</span></li>
@@ -1097,7 +1097,12 @@ const checkInTable = () => {
         </div>
         <h3 class="sub-h">Sau khi đăng ký</h3>
         <div class="kh-links">${['dsKhoaHlv', 'dsHdkt', 'thi'].map(linkCard).join('')}</div>
-        ${src(`${esc(HD.ten)} 2026 của Liên đoàn Taekwondo Việt Nam (kèm Thông báo ${esc(VB.so)}), cập nhật trên trang ngày ${viDate(HD.capNhat)}`)}`, esc(HD.moTa) + '.', 'alt'),
+        ${src(`${esc(HD.ten)} 2026 của Liên đoàn Taekwondo Việt Nam (kèm Thông báo ${esc(VB.so)}), cập nhật trên trang ngày ${viDate(HD.capNhat)}`)}
+        <h3 class="sub-h" id="thi-thang-dang">${esc(K.thiDang.tieuDe)}</h3>
+        <ul class="kh-chk"><li>${icon('calendar')}<span><strong>Thời gian:</strong> ${esc(K.thiDang.thoiGian)}</span></li><li>${icon('pin')}<span><strong>Địa điểm:</strong> ${esc(K.thiDang.diaDiem)}</span></li></ul>
+        <p class="kh-small">${esc(K.thiDang.luuY)}</p>
+        <div class="kh-thi">${K.thiDang.ky.map(k => `<div class="kh-thi-k"><h4>${esc(k.ten)}</h4><a class="kh-link kh-link-dangKy" href="${esc(k.dangKy)}" target="_blank" rel="noopener"><span class="kh-link-ic">${icon('file')}</span><span class="kh-link-t"><strong>Đăng ký dự thi</strong></span>${icon('external')}</a><a class="kh-link" href="${esc(k.ds)}" target="_blank" rel="noopener"><span class="kh-link-ic">${icon('users')}</span><span class="kh-link-t"><strong>Danh sách và kết quả tham dự</strong></span>${icon('external')}</a></div>`).join('')}</div>
+        <p class="source">${icon('book')}<span>Thông tin kỳ thi thăng 4, 5, 6 đẳng cập nhật trên trang ngày ${viDate(K.thiDang.capNhat)}</span></p>`, esc(HD.moTa) + '.', 'alt'),
       sec('lich-hoat-dong', 'Lịch hoạt động', `<p class="lv-where">${icon('pin')}<span><strong>${esc(K.diaDiem.ten)}</strong> (${esc(K.diaDiem.diaChi)})</span></p>
         <div class="kh-days">${K.lich.map(d => `<article class="kh-day" id="lich-${d.ngay.slice(8, 10)}-${d.ngay.slice(5, 7)}">
           <h3 class="kh-day-h"><b>${viDate(d.ngay).slice(0, 5)}</b> <span>${thu(d.ngay)}</span> <em>${esc(d.nhom)}</em></h3>

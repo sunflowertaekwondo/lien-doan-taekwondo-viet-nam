@@ -58,10 +58,25 @@
   {
    "so": 3,
    "ten": "Kỳ thi thăng đẳng cấp cao (4, 5, 6 đẳng) Taekwondo quốc gia",
-   "moc": "Thi ngày 25/12/2026",
-   "lienKet": []
+   "moc": "Ngày 24, 25 tháng 12 năm 2026",
+   "lienKet": [],
+   "neo": "#thi-thang-dang",
+   "neoNhan": "Danh sách, kết quả và đăng ký thi"
   }
  ],
+ "thiDang": {
+  "_ghi_chu": "Thong tin nguoi quan tri gui ngay 11/12/2026 (giong bai tin /tin-tuc/ky-thi-thang-4-5-6-dang-quoc-gia-2026). Thoi gian ghi 'Ngay 24, 25 thang 12 nam 2026' theo nguoi quan tri; bang lich hoat dong (theo TB 189) van xep thi thang dang vao ngay 25/12. Dang ky thi thang dang rieng theo tung ky, khong qua trang dang ky khoa hoc.",
+  "tieuDe": "Kỳ thi thăng 4, 5, 6 đẳng Taekwondo quốc gia năm 2026",
+  "thoiGian": "Ngày 24, 25 tháng 12 năm 2026",
+  "diaDiem": "Trung tâm CUDVVH và TT phường Tân Sơn Nhất (Số 448 Hoàng Văn Thụ, phường Tân Sơn Nhất, TPHCM)",
+  "luuY": "Đăng ký dự thi riêng cho từng kỳ thi (4 đẳng, 5 đẳng, 6 đẳng) theo link bên dưới.",
+  "capNhat": "2026-12-11",
+  "ky": [
+   { "ten": "Kỳ thi thăng 4 đẳng", "ma": "2026_QGIA-4", "ds": "https://tkdvn1996.net/kythidang?ma=2026_QGIA-4", "dangKy": "https://tkdvn1996.net/dangky/thidang?ma=2026_QGIA-4" },
+   { "ten": "Kỳ thi thăng 5 đẳng", "ma": "2026_QGIA-5", "ds": "https://tkdvn1996.net/kythidang?ma=2026_QGIA-5", "dangKy": "https://tkdvn1996.net/dangky/thidang?ma=2026_QGIA-5" },
+   { "ten": "Kỳ thi thăng 6 đẳng", "ma": "2026_QGIA-6", "ds": "https://tkdvn1996.net/kythidang?ma=2026_QGIA-6", "dangKy": "https://tkdvn1996.net/dangky/thidang?ma=2026_QGIA-6" }
+  ]
+ },
  "lienKet": {
   "dangKy": {
    "url": "https://tkdvn1996.net/dangky/khoahoc",

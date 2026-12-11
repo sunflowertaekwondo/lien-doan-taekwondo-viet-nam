@@ -435,11 +435,11 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
     ...K.huongDanDangKy.buoc.flatMap(b => [b.ngan, b.tomTat, b.nhom, b.ten, b.hanChu, ...(b.y || []), ...(b.noiDung || []), ...(b.luuY && b.luuYTieuDe ? b.luuY.flat() : []), b.luuYTieuDe, ...(b.viSao ? [b.viSao.tieuDe, ...b.viSao.noiDung] : []), b.hinh && b.hinh.chuThich, ...(b.con || []).flat(), b.traCuu, b.hoSoTieuDe, ...(b.hoSo || []).flat(), typeof b.luuY === "string" ? b.luuY : "", b.noiNhan, b.anhTieuDe, b.mauAnh]),
     K.dangKy.hotline.so, K.dangKy.hotline.ten, ...K.lich.flatMap(d => [d.nhom, ...d.dong.flatMap(x => [...x.gio, ...x.noiDung.flatMap(nd), ...x.nguoi])]),
     ...K.vanBan.trichYeu, ...K.vanBan.canCu, K.vanBan.moDau, ...K.vanBan.ketLuan, K.vanBan.nguoiKy, ...K.vanBan.noiNhan,
-    ...K.suKien.flatMap(s => [s.ten, s.moc]), ...Object.values(K.lienKet).flatMap(l => [l.nhan, l.ghiChu || ''])].filter(Boolean).map(norm);
+    ...K.suKien.flatMap(s => [s.ten, s.moc]), K.thiDang.tieuDe, K.thiDang.thoiGian, K.thiDang.diaDiem, K.thiDang.luuY, ...K.thiDang.ky.map(k => k.ten), ...Object.values(K.lienKet).flatMap(l => [l.nhan, l.ghiChu || ''])].filter(Boolean).map(norm);
   const missing = want.filter(w => !r.text.includes(w));
-  const urls = Object.values(K.lienKet).map(l => l.url);
+  const urls = [...Object.values(K.lienKet).map(l => l.url), ...K.thiDang.ky.flatMap(k => [k.ds, k.dangKy])];
   const extOk = urls.every(u => r.ext.some(a => a.href === u)) && r.ext.every(a => urls.includes(a.href) && a.blank && /noopener/.test(a.rel))
-    && urls.every(u => /^https:\/\/tkdvn1996\.net\/(dangky\/khoahoc|khoahoc\?id=1[01]|thi)$/.test(u));
+    && urls.every(u => /^https:\/\/tkdvn1996\.net\/(dangky\/khoahoc|khoahoc\?id=1[01]|thi|kythidang\?ma=2026_QGIA-[456]|dangky\/thidang\?ma=2026_QGIA-[456])$/.test(u));
   const honor = /(^|[\s(,;])(Ông|Bà|Cô|Thầy) [A-ZĐÂÊÔƠƯ]/.test(r.text);
   // thu trong tuan tinh tu ngay (van ban goc ghi thu theo lich nam 2025: 19/12/2026 la Thu Bay, khong phai Thu 6)
   const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -459,7 +459,8 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   const vnToday = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
   const khHref = /href="[^"]*\/khoa-hlv-2026"/;
   const khLinksOk = vnToday > K.ketThuc || (khHref.test(homeHtml) && khHref.test(lichHtml));
-  const ok = dkOk && emblemOk && khLinksOk && photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
+  const thiOk = await page.evaluate(() => document.querySelectorAll('#thi-thang-dang ~ .kh-thi .kh-thi-k').length === 3 && Boolean(document.querySelector('.kh-ev a[href="#thi-thang-dang"]')));
+  const ok = thiOk && dkOk && emblemOk && khLinksOk && photosOk && r.h1 === K.tieuDe && r.tabsOk && r.events === K.suKien.length && extOk && r.lops.join(',') === K.lop.map(l => 'lop-' + l.id).join(',')
     && r.fees === K.kinhPhi.khoaHoc.dong.length + K.kinhPhi.thiDang.dong.length && countOk && r.days.length === K.lich.length && weekdayOk && !honor && redirOk && missing.length === 0;
   check('Trang Khóa HLV toàn quốc 2026: khớp dữ liệu từng chữ, 3 sự kiện, 4 liên kết tkdvn1996.net đúng đích, 5 lớp, 2 bảng phí, đếm ngược hạn chót, 7 ngày lịch đúng thứ theo lịch 2026, không có Ông/Bà, ảnh khóa trước, có liên kết từ trang chủ và Lịch thi đấu, khoahlv.tkdai.vn không bị chuyển hướng về tkdai.vn', ok,
     missing.length ? 'thiếu: ' + missing.slice(0, 3).join(' / ') : JSON.stringify({ dkOk, emblemOk, khLinksOk, photosOk, photos: r.photos.length, h1: r.h1 === K.tieuDe, tabsOk: r.tabsOk, events: r.events, extOk, lops: r.lops.length, fees: r.fees, countOk, counts: r.counts.map(c => c.t), days: r.days.length, weekdayOk, honor, redirOk }));
