@@ -1079,7 +1079,7 @@ const checkInTable = () => {
             ${b.so === 1 ? `<p class="kh-han">${icon('clock')}<span>Hạn chót đăng ký online (Thông báo ${esc(VB.so)}): <strong>${esc(DK.buoc[0].hanChu)}</strong></span>${count(DK.buoc[0])}</p>` : ''}
             ${(b.noiDung || []).map(p => `<p>${esc(p)}</p>`).join('')}
             ${b.y ? `<ul class="bullets">${b.y.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-            ${b.link ? `<div class="btns">${extA(b.link.url, esc(b.link.nhan))}</div><p class="kh-url">${esc(b.link.url)}</p>` : ''}
+            ${b.link ? `<div class="btns">${extA(b.link.url, esc(b.link.nhan))}</div><p class="kh-url">${esc(b.link.url)}</p>${b.link.ghiChu ? `<p class="kh-small kh-form-note">${esc(b.link.ghiChu)}</p>` : ''}` : ''}
             ${b.luuY && b.luuYTieuDe ? `<div class="kh-dk-2"><div><strong class="kh-dk-st">${esc(b.luuYTieuDe)}</strong><ul class="kh-chk">${b.luuY.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul>
               <div class="kh-why"><strong>${esc(b.viSao.tieuDe)}</strong>${b.viSao.noiDung.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>
               <figure class="kh-dk-fig"><a href="/img/${b.hinh.file}.webp" target="_blank" rel="noopener"><img src="/img/${b.hinh.file}.webp" width="${b.hinh.w}" height="${b.hinh.h}" alt="${esc(b.hinh.alt)}" loading="lazy"></a><figcaption>${esc(b.hinh.chuThich)}</figcaption></figure></div>` : ''}
