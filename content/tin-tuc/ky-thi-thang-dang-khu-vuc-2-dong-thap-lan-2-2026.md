@@ -20,5 +20,5 @@ summary: Kỳ thi diễn ra ngày 13 tháng 12 năm 2026 tại Nhà thi đấu �
 1. Nguyễn Minh Trí, 6 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám sát/Giám khảo
 2. Thiều Trọng Thanh Tâm, 7 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
 3. Trần Tiến Khoa, 6 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
-4. Trần Lê Dung, 7 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
+4. Võ Dũng Đức, 6 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
 5. Lương Văn Liêm, 7 đẳng – Ủy viên Hội đồng Kỹ thuật VTF – Giám khảo
