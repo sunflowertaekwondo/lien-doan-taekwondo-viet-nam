@@ -28,20 +28,20 @@ jobs:
         run: npm ci --no-audit --no-fund
       - id: pages
         uses: actions/configure-pages@v5
+      # Build + kiem tra dung ban ma tkdai.vn (Vercel) phuc vu: o goc "/", dia chi that https://tkdai.vn.
+      # (Truoc day build o duong dan con /ten-repo nen 3 kiem tra chi dung cho ban o goc luon FAIL.)
       - name: Build (ngày theo giờ Việt Nam)
         env:
-          SITE_BASE: ${{ steps.pages.outputs.base_path }}
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_URL: https://tkdai.vn
         run: BUILD_DATE=$(TZ=Asia/Ho_Chi_Minh date +%F) node build.mjs
       - name: Kiểm tra toàn bộ đúng bản sẽ đưa lên (giao diện, liên kết, SEO, ngoại tuyến, Điều lệ khớp PDF...)
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          EXPECT_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          EXPECT_SITE_URL: https://tkdai.vn
           CHROME_PATH: /usr/bin/google-chrome
         run: |
-          SERVE_DIR=dist SERVE_BASE="$BASE_PATH" node serve.mjs &
-          for i in $(seq 1 30); do curl -sf "http://localhost:8700$BASE_PATH/" > /dev/null && break; sleep 1; done
-          node check.mjs "http://localhost:8700$BASE_PATH"
+          SERVE_DIR=dist node serve.mjs &
+          for i in $(seq 1 30); do curl -sf "http://localhost:8700/" > /dev/null && break; sleep 1; done
+          node check.mjs "http://localhost:8700"
       # Website chi co MOT dia chi chinh (https://tkdai.vn, do Vercel phuc vu). Dia chi github.io chi con chuyen huong ve do (giu duong dan, ?query, #muc).
       # Van build + kiem tra ban day du o tren de phat hien loi som; chi cong bo ban chuyen huong len Pages.
       - name: Tạo bản chuyển hướng về tkdai.vn
