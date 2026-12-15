@@ -276,8 +276,9 @@
     "nhom": "Bước 2 • Cổng thông tin hội viên",
     "ten": "Kiểm tra & bổ sung hồ sơ",
     "link": {
-     "url": "https://tkdvnhoivien.netlify.app/#/thong-tin",
-     "nhan": "Mở cổng thông tin hội viên"
+     "url": "https://tkdvn1996.net/thi",
+     "nhan": "Mở trang Học & Thi của Liên đoàn",
+     "ghiChu": "Đăng nhập bằng mã định danh VTF (ID)."
     },
     "y": [
      "Gmail cá nhân: Dùng đăng nhập bài thi.",
@@ -320,9 +321,9 @@
     "nhom": "Xác nhận & tải tệp",
     "ten": "Điền form cập nhật & Nộp ảnh hồ sơ",
     "link": {
-     "url": "https://forms.gle/9MNtXPW2ZF8Mddk27",
-     "nhan": "Mở form cập nhật & nộp ảnh hồ sơ",
-     "ghiChu": "Form 1 – cần đăng nhập tài khoản Google để mở form."
+     "url": "https://vtf-kiemtra-thongtin.vercel.app/",
+     "nhan": "Mở Cổng dữ liệu VTF – Tra cứu thông tin hội viên",
+     "ghiChu": "Dành cho hội viên khóa 2026_BDĐT_QGIA và 2026_HĐKT_GSGK2; nhập mã VTF_TID để kiểm tra."
     },
     "con": [
      [
