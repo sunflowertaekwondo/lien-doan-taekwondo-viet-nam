@@ -606,7 +606,7 @@ const purposes = [
     body: [
       khLive && (c => sec('khoa-hlv', 'Khóa đào tạo, bồi dưỡng HLV toàn quốc 2026', `<div class="dh-banner" data-end="${KHN.ketThuc}T23:59:59+07:00">
           <div class="dh-date"><b>${khRangeTop}</b><span>Khóa HLV toàn quốc</span></div>
-          <div class="dh-text"><p><strong>${esc(KHN.diaDiem.ten)}</strong><br>${esc(KHN.diaDiem.diaChi)}</p><p>${esc(KHN.tieuDePhu)}.</p><p>Hạn đăng ký online: ${esc(KHN.dangKy.buoc[0].hanChu)}; nộp lệ phí cho Thầy/Cô chủ quản đơn vị ${esc(KHN.huongDanDangKy.buoc[3].hanChu.toLowerCase())}; chủ quản chốt danh sách ${esc(KHN.huongDanDangKy.buoc[4].hanChu)}.</p></div>
+          <div class="dh-text"><p><strong>${esc(KHN.diaDiem.ten)}</strong><br>${esc(KHN.diaDiem.diaChi)}</p><p>${esc(KHN.tieuDePhu)}.</p><p>Hạn đăng ký online: ${esc(KHN.dangKy.buoc[0].hanChu)}; chủ quản chốt danh sách ${esc(KHN.huongDanDangKy.buoc[4].hanChu)}.</p></div>
           <div class="btns"><a class="btn btn-red" href="${KH_PATH}">Xem thông tin khóa học ${icon('arrow-right')}</a></div>
         </div>`, '', c)),
       dhLive && (c => sec('dai-hoi', `${DH.tenNgan} – ${DH.batDau.slice(0, 4)}`, `<div class="dh-banner" data-end="${DH.ketThuc}T23:59:59+07:00">
@@ -1044,7 +1044,7 @@ const checkInTable = () => {
         <div class="kh-links">${['dangKy', 'dsKhoaHlv', 'dsHdkt', 'thi'].map(linkCard).join('')}</div>
         <div class="grid g2 kh-where">
           <div class="card"><h3>${icon('pin')} Địa điểm</h3><p><strong>${esc(K.diaDiem.ten)}</strong><br>${esc(K.diaDiem.diaChi)}</p><p class="more"><a class="ref" href="${mapsUrl(`${K.diaDiem.ten}, ${K.diaDiem.diaChi}`)}" target="_blank" rel="noopener">${icon('pin')}Xem bản đồ</a></p></div>
-          <div class="card"><h3>${icon('phone')} ${esc(DK.hotline.nhan)}</h3><p><a class="kh-tel" href="tel:${esc(DK.hotline.so)}">${esc(DK.hotline.so)}</a> (${esc(DK.hotline.ten)})</p><p>Đăng ký online trước <strong>${esc(DK.buoc[0].hanChu)}</strong>; nộp lệ phí cho Thầy/Cô chủ quản đơn vị <strong>${esc(HD.buoc[3].hanChu.toLowerCase())}</strong>; chủ quản chốt danh sách <strong>${esc(HD.buoc[4].hanChu)}</strong>. Xem <a href="#dang-ky">quy trình 6 bước đăng ký</a>.</p></div>
+          <div class="card"><h3>${icon('phone')} ${esc(DK.hotline.nhan)}</h3><p><a class="kh-tel" href="tel:${esc(DK.hotline.so)}">${esc(DK.hotline.so)}</a> (${esc(DK.hotline.ten)})</p><p>Đăng ký online trước <strong>${esc(DK.buoc[0].hanChu)}</strong>; chủ quản chốt danh sách <strong>${esc(HD.buoc[4].hanChu)}</strong>. Xem <a href="#dang-ky">quy trình 6 bước đăng ký</a>.</p></div>
         </div>`, `Thông báo số ${esc(VB.so)} ngày ${viDate(VB.ngay)} của Liên đoàn Taekwondo Việt Nam: ${esc(K.thoiGian)}.`),
       sec('doi-tuong', 'Đối tượng và điều kiện tham dự', `<h3 class="sub-h">Đối tượng</h3>
         <ul class="bullets">${K.doiTuong.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -1083,6 +1083,8 @@ const checkInTable = () => {
             ${b.luuY && b.luuYTieuDe ? `<div class="kh-dk-2"><div><strong class="kh-dk-st">${esc(b.luuYTieuDe)}</strong><ul class="kh-chk">${b.luuY.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul>
               <div class="kh-why"><strong>${esc(b.viSao.tieuDe)}</strong>${b.viSao.noiDung.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>
               <figure class="kh-dk-fig"><a href="/img/${b.hinh.file}.webp" target="_blank" rel="noopener"><img src="/img/${b.hinh.file}.webp" width="${b.hinh.w}" height="${b.hinh.h}" alt="${esc(b.hinh.alt)}" loading="lazy"></a><figcaption>${esc(b.hinh.chuThich)}</figcaption></figure></div>` : ''}
+            ${b.sau ? `<div><strong class="kh-dk-st">${esc(b.sauTieuDe)}</strong><ul class="kh-chk">${b.sau.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul></div>` : ''}
+            ${b.conTieuDe ? `<strong class="kh-dk-st">${esc(b.conTieuDe)}</strong>` : ''}
             ${b.con ? `<ol class="kh-dk-sub">${b.con.map(([k, v], i) => `<li><span class="kh-dk-sn" aria-hidden="true">${i + 1}</span><div><strong>${esc(k)}</strong><p>${esc(v)}</p></div></li>`).join('')}</ol>` : ''}
             ${b.links ? `<p class="kh-small">${esc(b.traCuu)}</p><div class="kh-links">${b.links.map(linkCard).join('')}</div>` : ''}
             ${b.hoSo ? `<div class="kh-dk-2"><div><strong class="kh-dk-st">${esc(b.hoSoTieuDe)}</strong><ul class="kh-chk">${b.hoSo.map(([k, v]) => `<li>${icon('check')}<span><strong>${esc(k)}:</strong> ${esc(v)}</span></li>`).join('')}</ul>
