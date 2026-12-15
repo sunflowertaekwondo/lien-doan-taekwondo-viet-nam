@@ -250,7 +250,7 @@
   ]
  },
  "huongDanDangKy": {
-  "_ghi_chu": "Cap nhat ngay 15/12/2026 theo ban trinh chieu Google Slides moi nhat 'Huong dan dang ky Khoa Dao tao HLV 2026' (id 132YFtjBb4-sUCaLx4GtuwpZvPAc6CsVkd_suY7OaBKg, 10 trang). Thay doi so voi ban 11/12: Buoc 2 = cap nhat hoi vien VA nop anh ho so tren vtf-kiemtra-thongtin.vercel.app (gom 3 muc con cu cua Buoc 3, muc 2 doi thanh 'Chon BAO LOI THONG TIN'); Buoc 3 = dang nhap thu he thong thi tkdvn1996.net/thi, 5 phut sau khi dien Buoc 2, dang nhap bang Gmail ca nhan; Buoc 4 = chu quan gui danh sach tong hop qua Zalo 0396 999 901 de Dung kiem tra ho so (bo buoc nop le phi truoc 14/12). Buoc 5, 6 giu nguyen noi dung; cac form 2, 3, han 18/12 va lien he Tuan Anh do nguoi quan tri gui ngay 11/12 van giu (ban trinh chieu khong co link form). Chi bo 'Co' truoc ten ('Co Thuy Dung' -> 'Thuy Dung'). Ten ngan Buoc 4 'Gui DS tong hop' rut gon tu cau trong ban trinh chieu.",
+  "_ghi_chu": "Cap nhat ngay 15/12/2026 theo ban trinh chieu Google Slides moi nhat 'Huong dan dang ky Khoa Dao tao HLV 2026' (id 132YFtjBb4-sUCaLx4GtuwpZvPAc6CsVkd_suY7OaBKg, 10 trang). Thay doi so voi ban 11/12: Buoc 2 = cap nhat hoi vien VA nop anh ho so tren vtf-kiemtra-thongtin.vercel.app (gom 3 muc con cu cua Buoc 3, muc 2 doi thanh 'Chon BAO LOI THONG TIN'); Buoc 3 = dang nhap thu he thong thi tkdvn1996.net/thi, 5 phut sau khi dien Buoc 2, dang nhap bang Gmail ca nhan; Buoc 4 = chu quan gui danh sach tong hop qua Zalo 0396 999 901 de Dung kiem tra ho so (bo buoc nop le phi truoc 14/12). Buoc 5, 6 giu nguyen noi dung; cac form 2, 3, han 18/12 va lien he Tuan Anh do nguoi quan tri gui ngay 11/12 van giu (ban trinh chieu khong co link form). Chi bo 'Co' truoc ten ('Co Thuy Dung' -> 'Thuy Dung'). Ten ngan Buoc 4 'Gui DS tong hop' rut gon tu cau trong ban trinh chieu. Doi chieu lai tung trang ngay 15/12/2026 theo yeu cau nguoi quan tri (\"ban dung nhat\"): ten ngan, tom tat cac buoc chep dung trang 2 (Buoc 4 trang 2 chi co mot cau, khong co tom tat rieng; tieu de Buoc 4 lay tieu de trang 8 \"Chot danh sach & Xem trang thai\"); bo tieu de tu dat \"Cap nhat Email de tham du thi cuoi khoa\" va dong ghi chu VTF_TID (khong co trong ban trinh chieu); nut Buoc 2 giu chu \"Link kiem tra thong tin\" theo yeu cau nguoi quan tri; hinh minh hoa Buoc 2 thay bang anh moi trong trang 4 (man hinh Tra cuu thong tin hoi vien tren vtf-kiemtra-thongtin.vercel.app; lay tu ban xuat pptx, bo thanh trinh duyet, che kin cac o du lieu ca nhan vi ban goc chi lam mo nhe).",
   "ten": "Hướng dẫn đăng ký Khóa Đào tạo HLV",
   "moTa": "Quy trình 6 bước đăng ký trực tuyến, cập nhật thông tin hội viên, thử hệ thống thi, chốt danh sách và nộp hồ sơ giấy",
   "capNhat": "2026-12-15",
@@ -271,14 +271,13 @@
    },
    {
     "so": 2,
-    "ngan": "Cập nhật Email để tham dự thi cuối khóa",
-    "tomTat": "Kiểm tra, cập nhật thông tin cá nhân và nộp hồ sơ trên cổng dữ liệu VTF.",
+    "ngan": "Cập nhật Hội viên và nộp ảnh Hồ sơ",
+    "tomTat": "Kiểm tra, cập nhật thông tin cá nhân và nộp hồ sơ trên link https://vtf-kiemtra-thongtin.vercel.app/",
     "nhom": "Bước 2 • Cập nhật hội viên & hồ sơ",
-    "ten": "Cập nhật Email để tham dự thi cuối khóa",
+    "ten": "Cập nhật thông tin & nộp ảnh hồ sơ",
     "link": {
      "url": "https://vtf-kiemtra-thongtin.vercel.app/",
-     "nhan": "Link kiểm tra thông tin",
-     "ghiChu": "Dành cho hội viên khóa 2026_BDĐT_QGIA và 2026_HĐKT_GSGK2; nhập mã VTF_TID để kiểm tra."
+     "nhan": "Link kiểm tra thông tin"
     },
     "y": [
      "Gmail cá nhân: Dùng đăng nhập bài thi.",
@@ -307,11 +306,11 @@
      ]
     },
     "hinh": {
-     "file": "khoa-hlv-2026-cong-hoi-vien-minh-hoa",
-     "w": 663,
-     "h": 361,
-     "alt": "Minh họa trang Hồ sơ Hội viên trên VTF Portal với thông tin mẫu đã che: mã định danh V-xxxxx, họ tên Nguyễn Văn A, khối Thông tin cá nhân (ngày sinh, giới tính, CCCD, trình độ văn hóa, email, địa chỉ) và khối Thông tin chuyên môn (Mã Kukkiwon, Mã HLV, Mã Trọng tài, Mã Giám khảo).",
-     "chuThich": "Minh họa Bước 2: các trường bắt buộc kiểm tra trên VTF Portal (đã bảo mật thông tin mẫu)"
+     "file": "khoa-hlv-2026-tra-cuu-hoi-vien-minh-hoa",
+     "w": 1200,
+     "h": 654,
+     "alt": "Minh họa trang Tra cứu thông tin hội viên (dành cho hội viên khóa 2026_BDĐT_QGIA & 2026_HĐKT_GSGK2) trên vtf-kiemtra-thongtin.vercel.app, dữ liệu mẫu đã che: ô nhập mã VTF_TID và nút Kiểm tra, dòng \"Hội viên hợp lệ thuộc danh sách khóa học\", nút Báo lỗi thông tin, Phần 1 Thông tin cá nhân (họ và tên, ngày sinh, giới tính, số CCCD, email, trình độ văn hóa) và Phần 2 Thông tin chuyên môn VTF (văn bằng Kukkiwon, mã Huấn luyện viên, mã Trọng tài, mã Giám sát giám khảo, mã GAL).",
+     "chuThich": "Minh họa Bước 2 (đã bảo mật thông tin mẫu): Tất cả các trường bắt buộc kiểm tra và cập nhật"
     },
     "conTieuDe": "Bước 2 (Tiếp): Điền form cập nhật & Nộp ảnh hồ sơ",
     "con": [
@@ -332,7 +331,7 @@
    {
     "so": 3,
     "ngan": "Đăng nhập vào hệ thống thi",
-    "tomTat": "5 phút sau khi điền link Bước 2, tiếp tục vào thử trang thi lý thuyết.",
+    "tomTat": "5 phút sau khi điền link Bước 2. Tiếp tục vào thử trang thi lý thuyết https://tkdvn1996.net/thi",
     "nhom": "Bước 3 • Trang thi lý thuyết",
     "ten": "Đăng nhập thử hệ thống thi",
     "link": {
@@ -354,12 +353,11 @@
    },
    {
     "so": 4,
-    "ngan": "Gửi DS tổng hợp",
-    "tomTat": "Sau Bước 1, 2, 3: chủ quản gửi danh sách qua Zalo 0396 999 901.",
+    "ngan": "Sau khi đã hoàn tất Bước 1, 2, 3 Thầy/Cô chủ quản gửi danh sách tổng hợp qua Zalo 0396 999 901 để Dung kiểm tra hồ sơ",
     "nhom": "Hoàn tất & theo dõi duyệt",
-    "ten": "Gửi danh sách tổng hợp để kiểm tra hồ sơ",
+    "ten": "Chốt danh sách & Xem trạng thái",
     "noiDung": [
-     "Sau khi đã hoàn tất Bước 1, 2, 3, Thầy/Cô chủ quản gửi danh sách tổng hợp qua Zalo 0396 999 901 để Dung kiểm tra hồ sơ."
+     "Bước 4 (Sau Bước 1, 2, 3): Thầy/Cô chủ quản gửi danh sách tổng hợp qua Zalo 0396 999 901 để Dung kiểm tra hồ sơ."
     ]
    },
    {

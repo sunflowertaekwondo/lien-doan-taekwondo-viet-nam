@@ -1071,7 +1071,7 @@ const checkInTable = () => {
           ${extA(L.dangKy.url, esc(L.dangKy.ngan))}
         </div>
         <h3 class="sub-h">Quy trình 6 bước đăng ký & hoàn tất hồ sơ tham dự</h3>
-        <ol class="kh-flow">${HD.buoc.map(b => `<li><a href="#dk-b${b.so}"><span class="kh-flow-n">B${b.so}</span><strong>${esc(b.ngan)}</strong><small>${esc(b.tomTat)}</small></a></li>`).join('')}</ol>
+        <ol class="kh-flow">${HD.buoc.map(b => `<li><a href="#dk-b${b.so}"><span class="kh-flow-n">B${b.so}</span><strong>${esc(b.ngan)}</strong>${b.tomTat ? `<small>${esc(b.tomTat)}</small>` : ''}</a></li>`).join('')}</ol>
         <div class="kh-dks">${HD.buoc.map(b => `<article class="kh-dk" id="dk-b${b.so}" aria-labelledby="h-dk-b${b.so}">
           <div class="kh-dk-h"><span class="kh-dk-n" aria-hidden="true">${b.so}</span><div><p class="kh-dk-tag">${esc(b.nhom)}</p><h3 id="h-dk-b${b.so}">Bước ${b.so}: ${esc(b.ten)}</h3></div></div>
           <div class="kh-dk-b">
