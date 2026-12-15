@@ -271,13 +271,13 @@
    },
    {
     "so": 2,
-    "ngan": "Cập nhật Hội viên và nộp ảnh Hồ sơ",
+    "ngan": "Cập nhật Email để tham dự thi cuối khóa",
     "tomTat": "Kiểm tra, cập nhật thông tin cá nhân và nộp hồ sơ trên cổng dữ liệu VTF.",
     "nhom": "Bước 2 • Cập nhật hội viên & hồ sơ",
-    "ten": "Cập nhật thông tin & nộp ảnh hồ sơ",
+    "ten": "Cập nhật Email để tham dự thi cuối khóa",
     "link": {
      "url": "https://vtf-kiemtra-thongtin.vercel.app/",
-     "nhan": "Mở Cổng dữ liệu VTF – Tra cứu thông tin hội viên",
+     "nhan": "Link kiểm tra thông tin",
      "ghiChu": "Dành cho hội viên khóa 2026_BDĐT_QGIA và 2026_HĐKT_GSGK2; nhập mã VTF_TID để kiểm tra."
     },
     "y": [
