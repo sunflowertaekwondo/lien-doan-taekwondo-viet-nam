@@ -2,6 +2,15 @@
  "_ghi_chu": "Van ban quan ly nha nuoc ve the duc the thao va quy dinh chuyen mon hien tren trang /van-ban (muc 'Van ban quan ly the thao'). Moi muc: so, ngay (yyyy-mm-dd), trichYeu, coQuan, pdf (ten tep trong data/docs, khong dau), trang (so trang cua PDF), ghiChu (CHI ghi dieu da neu trong chinh van ban, vd ngay co hieu luc; de \"\" neu khong co). Sap xep: moi nhat truoc. KHONG ghi tinh trang 'con hieu luc' khi chua doi chieu co so du lieu phap luat chinh thuc. Them van ban: chep PDF vao data/docs roi them mot muc o day, sau do node build.mjs.",
  "vanBan": [
   {
+   "so": "193/QĐ-VTF",
+   "ngay": "2026-12-31",
+   "trichYeu": "Quyết định về việc phong đẳng cấp vận động viên môn Taekwondo năm 2026 (kèm danh sách 822 vận động viên: 201 Kiện tướng, 241 Cấp 1 và 380 Cấp 2)",
+   "coQuan": "Liên đoàn Taekwondo Việt Nam",
+   "pdf": "qd-193-qd-vtf-phong-dang-cap-vdv-2026.pdf",
+   "trang": 21,
+   "ghiChu": ""
+  },
+  {
    "so": "033/QĐ-VTF",
    "ngay": "2026-03-23",
    "trichYeu": "Quyết định về việc ban hành Quy định tiêu chuẩn tuyển chọn huấn luyện viên, vận động viên đội tuyển, đội tuyển trẻ Taekwondo quốc gia",

@@ -181,6 +181,10 @@ export const CASES = [
   ['Phía sau ảnh thẻ phải ghi gì?', [KH], 'Mã HV'],
   ['HLV học lại lớp cũ cần nộp hồ sơ gì?', [KH], 'photo Thẻ HLV'],
   ['Chủ quản đơn vị chốt danh sách khóa HLV khi nào?', [KH], '14 – 17/12/2026'],
+  // phong dang cap VDV 2026 (Quyet dinh 193/QD-VTF ngay 31/12/2026)
+  ['Quyết định phong đẳng cấp vận động viên Taekwondo năm 2026', ['/van-ban', '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], '193/QĐ-VTF'],
+  ['Năm 2026 có bao nhiêu vận động viên được phong Kiện tướng?', ['/van-ban', '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], '201'],
+  ['Danh sách vận động viên được phong Cấp 1, Cấp 2 năm 2026 xem ở đâu?', ['/van-ban', '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], 'Cấp 2'],
 ];
 
 export function runEval(dist, { k = 5, verbose = false } = {}) {
