@@ -749,6 +749,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
   .dieu.is-hidden, .chuong.is-hidden { display: block !important; }
   .cal-tools, .roster-search { display: none !important; }
   .roster tr[hidden] { display: table-row !important; } /* ban in luon du danh sach, ke ca khi dang loc */
+  .tc-group[hidden] { display: block !important; }
   .event[hidden], .tl-month[hidden] { display: block !important; } /* ban in luon du lich, ke ca khi dang loc */
   .tl-h { position: static; }
   .cap, .cm-when, .ms-list time, .ms-list li.is-next .ms-state, .deadline, .dh-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1374,3 +1375,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
   .kh-dk-sub { grid-template-columns: minmax(0, 1fr); }
 }
 @media print { .kh-dk, .kh-flow li { break-inside: avoid; } }
+
+/* Bang tra cuu kem bai tin (danh sach phong dang cap VDV 2026) */
+.tc-group .sub-h { margin-top: var(--sp-6); }
+.tc-group .sub-h small { font-size: 1rem; font-weight: 500; color: var(--muted); }

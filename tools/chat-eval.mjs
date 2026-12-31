@@ -185,6 +185,8 @@ export const CASES = [
   ['Quyết định phong đẳng cấp vận động viên Taekwondo năm 2026', ['/van-ban', '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], '193/QĐ-VTF'],
   ['Năm 2026 có bao nhiêu vận động viên được phong Kiện tướng?', ['/van-ban', '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], '201'],
   ['Danh sách vận động viên được phong Cấp 1, Cấp 2 năm 2026 xem ở đâu?', ['/van-ban', '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], 'Cấp 2'],
+  ['Vận động viên Lò Tiến Đại có được phong đẳng cấp năm 2026 không?', ['/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], 'Lò Tiến Đại'],
+  ['Đặng Quách Kiến Phúc được phong cấp mấy?', ['/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026'], 'Đặng Quách Kiến Phúc'],
 ];
 
 export function runEval(dist, { k = 5, verbose = false } = {}) {

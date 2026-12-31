@@ -2,6 +2,7 @@
 title: Phong đẳng cấp cho 822 vận động viên Taekwondo năm 2026
 date: 2026-12-31
 category: Thông báo
+traCuu: phong-cap-2026
 summary: Ban Chấp hành Liên đoàn Taekwondo Việt Nam ban hành Quyết định số 193/QĐ-VTF ngày 31 tháng 12 năm 2026, phong đẳng cấp cho 822 vận động viên gồm 201 Kiện tướng, 241 Cấp 1 và 380 Cấp 2 quốc gia.
 ---
 
@@ -33,5 +34,7 @@ Danh sách kèm theo Quyết định ghi họ và tên, giới tính, nội dung
 - **III. Vận động viên Cấp 2:** trang 13 đến trang 21
 
 [Xem toàn văn Quyết định và danh sách (PDF, 21 trang)](/docs/qd-193-qd-vtf-phong-dang-cap-vdv-2026.pdf)
+
+Có thể [tra cứu tên vận động viên ngay trên trang này](#tra-cuu) theo họ tên hoặc đơn vị.
 
 Quyết định cũng được đăng tại mục [Văn bản quản lý thể thao](/van-ban#van-ban-the-thao) của trang Văn bản pháp lý, cùng Thông tư số 14/2025/TT-BVHTTDL và Phụ lục tiêu chuẩn phong đẳng cấp vận động viên (có tiêu chuẩn môn Taekwondo).

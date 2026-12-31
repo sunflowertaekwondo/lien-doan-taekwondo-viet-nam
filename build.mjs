@@ -1431,6 +1431,27 @@ const formNhanTin = () => vfForm('nhantin', 'nt', [
       + (FORMS_ON ? sec('nhan-tin', 'Đăng ký nhận tin', `<div class="vf-wrap">${formNhanTin()}</div>`, 'Để lại email để nhận tin tức, thông báo của Liên đoàn.', 'alt') : ''),
     });
   }
+  // Bang tra cuu kem bai tin: front matter "traCuu: <ten tep trong data/, khong .json>" (vd danh sach phong dang cap VDV 2026).
+  // Du lieu chep tu ban scan; build dung lai neu so dong / STT tung phan khong khop tong so trong van ban hoac con o trong, o [?].
+  const traCuuSec = name => {
+    if (!/^[a-z0-9-]+$/.test(String(name))) throw new Error(`traCuu "${name}": tên tệp không hợp lệ`);
+    const T = JSON.parse(fs.readFileSync(path.join(HERE, 'data', name + '.json'), 'utf8'));
+    for (const p of T.phan) {
+      if (p.ds.length !== p.tong || p.ds.some((r, i) => r[0] !== i + 1 || r.length !== T.cot.length || r.some(v => String(v).trim() === '' || /\[\?\]/.test(String(v)))))
+        throw new Error(`data/${name}.json: phần "${p.ten}" sai số dòng / STT hoặc còn ô trống, ô [?]`);
+    }
+    const tong = T.phan.reduce((s, p) => s + p.tong, 0);
+    const groups = T.phan.map(p => `<div class="tc-group" data-filter-group>
+          <h3 class="sub-h" id="pc-${p.id}">${esc(p.so)}. ${esc(p.ten)} <small>(${p.tong} vận động viên)</small></h3>
+          <table class="table docs-table roster" id="tc-${p.id}"><thead><tr>${T.cot.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${p.ds.map(r => `
+            <tr>${r.map((v, i) => `<td data-label="${esc(T.cot[i])}">${i === 1 ? `<strong>${esc(v)}</strong>` : esc(v)}</td>`).join('')}</tr>`).join('')}
+          </tbody></table>
+        </div>`).join('\n        ');
+    return sec('tra-cuu', T.tieuDe, `<label class="search roster-search" for="tc-q">${icon('search')}<span class="sr">Tìm vận động viên theo tên hoặc đơn vị</span><input id="tc-q" class="roster-filter" type="search" placeholder="Tìm theo họ tên hoặc đơn vị, ví dụ: Đà Nẵng" autocomplete="off" aria-controls="${T.phan.map(p => 'tc-' + p.id).join(' ')}" data-status="tc-status"></label>
+        <p id="tc-status" class="search-status" role="status"></p>
+        ${groups}
+        ${src(`danh sách kèm theo Quyết định số ${esc(T.nguon.so)} ngày ${viDate(T.nguon.ngay)} của Ban Chấp hành Liên đoàn Taekwondo Việt Nam, chép lại từ bản scan để tiện tra cứu. Nếu có khác biệt, <a href="/docs/${esc(T.nguon.pdf)}">bản PDF</a> là căn cứ chính thức`)}`, `${tong} vận động viên. Gõ họ tên hoặc đơn vị (có dấu hay không dấu đều được) để lọc danh sách.`, 'alt');
+  };
   for (const n of news) {
     const crumbs = [['Tin tức', '/tin-tuc'], [n.title, null]];
     const artLd = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, datePublished: n.date, dateModified: n.date, inLanguage: 'vi-VN', author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, mainEntityOfPage: abs(`/tin-tuc/${n.slug}`), ...(n.image ? { image: [/^https?:\/\//.test(n.image) ? n.image : abs(n.image)] } : {}) };
@@ -1443,7 +1464,7 @@ const formNhanTin = () => vfForm('nhantin', 'nt', [
       ${n.image ? `<figure class="lead-img"><img src="${esc(n.image)}" alt="${esc(n.imageAlt || '')}" width="1600" height="900"></figure>` : ''}
       ${n.html}
       <p class="more"><a class="ref" href="/tin-tuc">Quay lại danh sách tin</a></p>
-    </div></section>`,
+    </div></section>${n.traCuu ? traCuuSec(n.traCuu) : ''}`,
     });
   }
 }

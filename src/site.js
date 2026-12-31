@@ -327,12 +327,19 @@
   // ---- loc danh sach (vd 50 trong tai) theo ten / don vi; go khong dau van tim duoc ----
   var foldText = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); };
   $$('.roster-filter').forEach(function (inp) {
-    var table = doc.getElementById(inp.getAttribute('aria-controls')), out = doc.getElementById(inp.dataset.status);
-    if (!table) return;
+    // aria-controls co the ghi nhieu id bang (vd 3 phan Kien tuong / Cap 1 / Cap 2); bang nam trong [data-filter-group] thi an ca nhom khi khong con ai khop
+    var tables = (inp.getAttribute('aria-controls') || '').split(/\s+/).map(function (id) { return doc.getElementById(id); }).filter(Boolean), out = doc.getElementById(inp.dataset.status);
+    if (!tables.length) return;
     inp.addEventListener('input', function () {
       var raw = inp.value.trim(), q = foldText(raw).replace(/\s+/g, ' '), n = 0;
       // doc lai cac hang moi lan go (quan tri co the da them/xoa/sua nguoi trong bang)
-      $$('tbody tr', table).forEach(function (tr) { var ok = !q || foldText(tr.textContent).replace(/\s+/g, ' ').indexOf(q) !== -1; tr.hidden = !ok; if (ok) n++; });
+      tables.forEach(function (table) {
+        var nt = 0;
+        $$('tbody tr', table).forEach(function (tr) { var ok = !q || foldText(tr.textContent).replace(/\s+/g, ' ').indexOf(q) !== -1; tr.hidden = !ok; if (ok) nt++; });
+        n += nt;
+        var grp = table.closest('[data-filter-group]');
+        if (grp) grp.hidden = !nt;
+      });
       if (out) out.textContent = q ? (n ? 'Có ' + n + ' người khớp với “' + raw + '”.' : 'Không có ai khớp với “' + raw + '”.') : '';
     });
   });

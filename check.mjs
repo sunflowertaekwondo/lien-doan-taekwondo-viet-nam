@@ -628,6 +628,37 @@ check(`${internal.length} liên kết nội bộ (kể cả #anchor, PDF, RSS) �
   await ctx.close();
 }
 
+// bang tra cuu danh sach phong dang cap VDV 2026 (bai tin + data/phong-cap-2026.json): du dong tung phan, loc theo ten (go khong dau) / don vi, dien thoai khong tran ngang
+{
+  const PC = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'phong-cap-2026.json'), 'utf8'));
+  const URLP = '/tin-tuc/phong-dang-cap-van-dong-vien-taekwondo-nam-2026';
+  const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  const all = PC.phan.flatMap(p => p.ds);
+  const pick = PC.phan[2].ds[99], unit = PC.phan[0].ds[PC.phan[0].ds.length - 1][6];
+  const sameName = all.filter(r => fold(r.join(' ')).includes(fold(pick[1]))).length;
+  const sameUnit = all.filter(r => fold(r.join(' ')).includes(fold(unit))).length;
+  for (const [vp, size] of [['desktop', { width: 1280, height: 800 }], ['mobile', { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: size, ...(vp === 'mobile' ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}) });
+    await ctx.route(/kaspersky-labs|kis\.v2\.scr/, r => r.abort());
+    const page = await ctx.newPage();
+    const resp = await page.goto(BASE + URLP, { waitUntil: 'load' });
+    const count = () => page.evaluate(() => ({ rows: [...document.querySelectorAll('#tra-cuu tbody tr')].filter(tr => !tr.hidden).length, groups: [...document.querySelectorAll('#tra-cuu [data-filter-group]')].filter(g => !g.hidden).length, status: document.getElementById('tc-status').textContent }));
+    const r0 = await page.evaluate(() => ({ per: [...document.querySelectorAll('#tra-cuu table')].map(t => t.tBodies[0].rows.length), first: document.querySelector('#tra-cuu tbody tr td:nth-child(2)')?.textContent, over: document.documentElement.scrollWidth > innerWidth + 1 }));
+    await page.fill('#tc-q', fold(pick[1]));
+    const r1 = await count();
+    await page.fill('#tc-q', unit);
+    const r2 = await count();
+    await page.fill('#tc-q', 'zzqxw');
+    const r3 = await count();
+    await page.fill('#tc-q', '');
+    const r4 = await count();
+    const ok = resp.status() === 200 && r0.per.join() === PC.phan.map(p => p.tong).join() && r0.first === PC.phan[0].ds[0][1] && !r0.over
+      && r1.rows === sameName && r1.rows >= 1 && /Có \d+ người khớp/.test(r1.status) && r2.rows === sameUnit && r3.rows === 0 && r3.groups === 0 && r4.rows === all.length && r4.groups === PC.phan.length;
+    check(`Tra cứu phong đẳng cấp 2026 (${vp}): ${PC.phan.map(p => p.tong).join(' + ')} dòng, lọc theo tên không dấu / đơn vị, không tràn ngang`, ok, JSON.stringify({ per: r0.per, over: r0.over, ten: [pick[1], r1.rows, sameName], donVi: [unit, r2.rows, sameUnit], rong: r3, xoa: r4.rows }));
+    await ctx.close();
+  }
+}
+
 // toan van Dieu le khop tung tu voi ban trich tu PDF
 {
   const ctx = await b.newContext(); const page = await ctx.newPage();
